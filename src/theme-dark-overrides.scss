@@ -250,15 +250,6 @@ html.theme-dark app-public-trace .participant-card {
   border: 1px solid var(--st-border);
 }
 
-html.theme-dark app-public-trace .origin-map-card__map-wrap {
-  border-color: var(--st-border);
-}
-
-html.theme-dark app-public-trace .origin-map-card__cta {
-  background: rgba(15, 23, 42, 0.92);
-  color: #fff;
-}
-
 html.theme-dark app-public-trace .hero-share.mat-mdc-outlined-button,
 html.theme-dark app-public-trace .timeline-story__nav .mat-mdc-outlined-button {
   --mdc-outlined-button-label-text-color: var(--st-text);

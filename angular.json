@@ -47,9 +47,6 @@
               "src/styles.scss",
               "src/theme-dark-overrides.scss"
             ],
-            "allowedCommonJsDependencies": [
-              "leaflet"
-            ],
             "scripts": [],
             "server": "src/main.server.ts",
             "prerender": {

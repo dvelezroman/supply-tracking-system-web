@@ -179,68 +179,6 @@
         </mat-card-content>
       </mat-card>
 
-      @if (t.lot.origin.farm.name) {
-        @if (originMap(t); as map) {
-          <mat-card class="origin-map-card">
-            <mat-card-header>
-              <mat-icon mat-card-avatar>map</mat-icon>
-              <mat-card-title>{{ 'publicTrace.originMapTitle' | transloco }}</mat-card-title>
-              <mat-card-subtitle>{{ map.label }}</mat-card-subtitle>
-            </mat-card-header>
-            <mat-card-content>
-              <div class="origin-map-card__map-wrap">
-                <app-public-trace-origin-leaflet
-                  [centerLat]="map.centerLat"
-                  [centerLon]="map.centerLon"
-                  [zoom]="map.zoom"
-                  [markers]="map.markers"
-                  [ariaLabel]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
-                />
-                <a
-                  class="origin-map-card__cta"
-                  [href]="map.openMapUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <mat-icon>open_in_new</mat-icon>
-                  <span class="origin-map-card__cta-label">{{
-                    'publicTrace.originMapOpen' | transloco
-                  }}</span>
-                </a>
-              </div>
-              @if (map.markers.length) {
-                <ul class="origin-map-card__legend">
-                  <li>
-                    <span class="origin-map-card__pin origin-map-card__pin--farm"></span>
-                    @if (map.farmCoordSource === 'generic') {
-                      {{ 'publicTrace.originMapLegendFarmGeneric' | transloco }}
-                    } @else {
-                      {{ 'publicTrace.originMapLegendFarm' | transloco }}
-                    }
-                  </li>
-                </ul>
-              }
-              @if (map.genericFarmReference; as ref) {
-                <div class="origin-map-card__generic-ref">
-                  <p class="origin-map-card__generic-intro">
-                    {{ 'publicTrace.originMapGenericIntro' | transloco }}
-                  </p>
-                  <ul class="origin-map-card__generic-list">
-                    <li>
-                      {{ 'publicTrace.originMapGenericGps' | transloco: { lat: ref.lat, lon: ref.lon } }}
-                    </li>
-                    <li>{{ 'publicTrace.originMapGenericDms' | transloco: { dms: ref.dms } }}</li>
-                    <li>
-                      {{ 'publicTrace.originMapGenericPlus' | transloco: { code: ref.plusCode } }}
-                    </li>
-                  </ul>
-                </div>
-              }
-            </mat-card-content>
-          </mat-card>
-        }
-      }
-
       @if (t.lot.deliveryTotals; as dt) {
         <mat-card class="delivery-summary-card">
           <mat-card-header>

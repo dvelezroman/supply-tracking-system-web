@@ -28,8 +28,6 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
 import { PublicBrandingService } from '../../core/services/public-branding.service';
 import type { EventType } from '../../core/models/traceability.model';
 import { buildTraceJourneyStages, publicTraceEventIcon } from './public-trace-journey';
-import { buildOriginMapView } from './public-trace-origin-map.util';
-import { PublicTraceOriginLeafletComponent } from './public-trace-origin-leaflet.component';
 import {
   harvestDaysSince,
   harvestInsightKind,
@@ -66,10 +64,9 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     MatTooltipModule,
     MatExpansionModule,
     MatSnackBarModule,
-    PublicTraceOriginLeafletComponent,
   ],
   templateUrl: './public-trace.component.html',
-  styleUrls: ['./public-trace.component.scss', './public-trace-origin-map.scss'],
+  styleUrls: ['./public-trace.component.scss'],
 })
 export class PublicTraceComponent implements OnInit {
   /** Set when route is `/trace/:lotCode` */
@@ -161,16 +158,6 @@ export class PublicTraceComponent implements OnInit {
 
   eventIcon(type: string): string {
     return publicTraceEventIcon(type as EventType);
-  }
-
-  originMap(t: PublicTraceResponse) {
-    const farm = t.lot.origin.farm;
-    return buildOriginMapView({
-      farmName: farm.name,
-      farmLocation: farm.location,
-      farmLat: farm.latitude,
-      farmLon: farm.longitude,
-    });
   }
 
   harvestInsight(t: PublicTraceResponse): { key: string; params?: Record<string, number> } | null {
