@@ -179,7 +179,7 @@
         </mat-card-content>
       </mat-card>
 
-      @if (t.lot.origin.farm.name || t.lot.origin.farm.location) {
+      @if (t.lot.origin.farm.name) {
         @if (originMap(t); as map) {
           <mat-card class="origin-map-card">
             <mat-card-header>
@@ -218,12 +218,6 @@
                       {{ 'publicTrace.originMapLegendFarm' | transloco }}
                     }
                   </li>
-                  @if (map.markers.length > 1) {
-                    <li>
-                      <span class="origin-map-card__pin origin-map-card__pin--pack"></span>
-                      {{ 'publicTrace.originMapLegendCoPacker' | transloco }}
-                    </li>
-                  }
                 </ul>
               }
               @if (map.genericFarmReference; as ref) {

@@ -741,7 +741,7 @@
       "contactPlaceholder": "ej. contacto@ejemplo.com",
       "latitude": "Latitud (GPS)",
       "longitude": "Longitud (GPS)",
-      "geoHint": "Opcional. Pin en mapa público de trazabilidad (granja / co-packer)."
+      "geoHint": "Opcional. Pin de la granja de cosecha en la traza pública del lote."
     },
     "emptyList": "No hay actores",
     "deleteTitle": "Eliminar actor",
@@ -1002,7 +1002,7 @@
     "harvestInsightDays": "Cosechado hace {{days}} días — trazabilidad fresca del campo.",
     "harvestInsightWeeks": "Recorrido de {{weeks}} semanas desde la cosecha hasta usted.",
     "harvestInsightMonths": "Lote con historial de {{months}} meses — origen documentado.",
-    "originMapTitle": "Origen en el mapa",
+    "originMapTitle": "Granja de cosecha",
     "originMapAlt": "Mapa del origen del producto: {{place}}",
     "originMapOpen": "Abrir mapa",
     "shareLot": "Compartir lote",
@@ -1011,8 +1011,8 @@
     "restaurantKicker": "Menú con trazabilidad",
     "restaurantHeroLead": "Este plato está vinculado al lote {{lot}}. Origen y recorrido verificados para sus comensales.",
     "restaurantShare": "Compartir esta carta",
-    "originMapLegendFarm": "Granja de origen",
-    "originMapLegendFarmGeneric": "Zona de referencia (granja sin GPS)",
+    "originMapLegendFarm": "Ubicación de la granja del lote",
+    "originMapLegendFarmGeneric": "Zona aproximada (sin GPS en el actor de granja)",
     "originMapLegendCoPacker": "Planta / empaque",
     "originMapGenericIntro": "Punto de referencia para productos de finca sin coordenadas registradas en el actor:",
     "originMapGenericGps": "Grados decimales (GPS): {{lat}}, {{lon}}",

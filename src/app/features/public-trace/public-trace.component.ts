@@ -169,16 +169,11 @@ export class PublicTraceComponent implements OnInit {
 
   originMap(t: PublicTraceResponse) {
     const farm = t.lot.origin.farm;
-    const co = t.lot.origin.coPacker;
     return buildOriginMapView({
       farmName: farm.name,
       farmLocation: farm.location,
       farmLat: farm.latitude,
       farmLon: farm.longitude,
-      coPackerName: co.name,
-      coPackerLocation: co.location,
-      coPackerLat: co.latitude,
-      coPackerLon: co.longitude,
     });
   }
 

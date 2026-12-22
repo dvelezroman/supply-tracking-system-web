@@ -11,7 +11,7 @@ export type FarmCoordSource = 'precise' | 'generic' | 'none';
 export type OriginMapMarker = {
   lat: number;
   lon: number;
-  role: 'farm' | 'coPacker';
+  role: 'farm';
 };
 
 const ORIGIN_MAP_SIZE = { width: 640, height: 280 } as const;
@@ -25,7 +25,7 @@ export type OriginMapView = {
   /** OSM embed (staticmap.openstreetmap.de often 504). */
   mapEmbedUrl: string;
   openMapUrl: string;
-  /** Al menos un actor (granja o planta) tiene lat/lng en base de datos. */
+  /** Granja de cosecha del lote tiene lat/lng en el actor. */
   usesPreciseCoords: boolean;
   farmCoordSource: FarmCoordSource;
   genericFarmReference: typeof GENERIC_FARM_ORIGIN | null;
@@ -108,15 +108,12 @@ function hasFarmContext(
   return !!(farmName?.trim() || farmLocation?.trim());
 }
 
+/** Mapa público: granja vinculada al lote (cosecha), no co-empaque. */
 export function buildOriginMapView(params: {
   farmName: string | null | undefined;
   farmLocation: string | null | undefined;
   farmLat: number | null | undefined;
   farmLon: number | null | undefined;
-  coPackerName?: string | null;
-  coPackerLocation?: string | null;
-  coPackerLat?: number | null;
-  coPackerLon?: number | null;
 }): OriginMapView {
   const label =
     [params.farmName?.trim(), params.farmLocation?.trim()].filter(Boolean).join(' · ') ||
@@ -124,7 +121,6 @@ export function buildOriginMapView(params: {
 
   const farmPrecise = farmHasCoords(params.farmLat, params.farmLon);
   const farmContext = hasFarmContext(params.farmName, params.farmLocation);
-  const coPrecise = farmHasCoords(params.coPackerLat, params.coPackerLon);
 
   let farmCoordSource: FarmCoordSource = 'none';
   if (farmPrecise) farmCoordSource = 'precise';
@@ -142,11 +138,7 @@ export function buildOriginMapView(params: {
     });
   }
 
-  if (coPrecise) {
-    markers.push({ lat: params.coPackerLat!, lon: params.coPackerLon!, role: 'coPacker' });
-  }
-
-  const usesPreciseCoords = farmPrecise || coPrecise;
+  const usesPreciseCoords = farmPrecise;
   const genericFarmReference = farmCoordSource === 'generic' ? GENERIC_FARM_ORIGIN : null;
 
   const center = markers.length > 0 ? centerOf(markers) : GENERIC_FARM_ORIGIN;

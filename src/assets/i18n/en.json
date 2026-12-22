@@ -741,7 +741,7 @@
       "contactPlaceholder": "e.g. contact@example.com",
       "latitude": "Latitude (GPS)",
       "longitude": "Longitude (GPS)",
-      "geoHint": "Optional. Public trace map pin (farm / co-packer)."
+      "geoHint": "Optional. Harvest farm pin on the lot’s public trace page."
     },
     "emptyList": "No actors found",
     "deleteTitle": "Delete actor",
@@ -1002,7 +1002,7 @@
     "harvestInsightDays": "Harvested {{days}} days ago — fresh field-to-fork traceability.",
     "harvestInsightWeeks": "{{weeks}}-week journey from harvest to you.",
     "harvestInsightMonths": "{{months}} months of documented origin history.",
-    "originMapTitle": "Origin on the map",
+    "originMapTitle": "Harvest farm",
     "originMapAlt": "Product origin map: {{place}}",
     "originMapOpen": "Open map",
     "shareLot": "Share lot",
@@ -1011,8 +1011,8 @@
     "restaurantKicker": "Menu traceability",
     "restaurantHeroLead": "This dish is linked to lot {{lot}}. Verified origin and journey for your guests.",
     "restaurantShare": "Share this menu trace",
-    "originMapLegendFarm": "Farm origin",
-    "originMapLegendFarmGeneric": "Reference zone (farm without GPS)",
+    "originMapLegendFarm": "Lot harvest farm location",
+    "originMapLegendFarmGeneric": "Approximate zone (no GPS on farm actor)",
     "originMapLegendCoPacker": "Processing / pack",
     "originMapGenericIntro": "Reference point for farm products when the actor has no coordinates on file:",
     "originMapGenericGps": "Decimal degrees (GPS): {{lat}}, {{lon}}",
