@@ -25,6 +25,8 @@ import { EVENT_TYPE_COLORS } from '../../core/models/traceability.model';
 import { LanguageToggleComponent } from '../../shared/components/language-toggle/language-toggle.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
 import { PublicBrandingService } from '../../core/services/public-branding.service';
+import type { EventType } from '../../core/models/traceability.model';
+import { buildTraceJourneyStages, publicTraceEventIcon } from './public-trace-journey';
 
 const SIZE_LABELS: Record<string, string | undefined> = {
   S16_20: '16/20',
@@ -134,6 +136,14 @@ export class PublicTraceComponent implements OnInit {
   sizeLabelDisplay(classification: string | null | undefined): string {
     if (classification == null || classification === '') return '—';
     return this.sizeLabels[classification] ?? classification;
+  }
+
+  journeyStages(t: PublicTraceResponse) {
+    return buildTraceJourneyStages(t.events);
+  }
+
+  eventIcon(type: string): string {
+    return publicTraceEventIcon(type as EventType);
   }
 
   participantSlots(t: PublicTraceResponse) {

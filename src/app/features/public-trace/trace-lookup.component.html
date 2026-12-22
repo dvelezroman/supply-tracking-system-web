@@ -39,29 +39,95 @@
         <h1 class="lookup-hero__title">{{ 'traceLookup.title' | transloco }}</h1>
         <p class="lookup-hero__lead">{{ 'traceLookup.lead' | transloco }}</p>
 
-        <ol class="lookup-steps" [attr.aria-label]="'traceLookup.stepsAria' | transloco">
-          <li class="lookup-step">
-            <span class="lookup-step__num">1</span>
-            <div>
-              <strong>{{ 'traceLookup.step1Title' | transloco }}</strong>
-              <p>{{ 'traceLookup.step1Body' | transloco }}</p>
+        <figure class="lookup-label-guide">
+          <p class="lookup-label-guide__title">{{ 'traceLookup.labelGuideTitle' | transloco }}</p>
+          <div
+            class="lookup-label-guide__scene"
+            tabindex="0"
+            [attr.aria-label]="'traceLookup.labelGuideInteractAria' | transloco"
+          >
+            <img
+              class="lookup-label-guide__pack"
+              [src]="empaqueImage"
+              width="280"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              [alt]="'traceLookup.labelGuidePackAlt' | transloco"
+            />
+            <div class="lookup-label-guide__arrow" aria-hidden="true">
+              <mat-icon>south_west</mat-icon>
+              <span class="lookup-label-guide__arrow-line"></span>
             </div>
-          </li>
-          <li class="lookup-step">
-            <span class="lookup-step__num">2</span>
-            <div>
-              <strong>{{ 'traceLookup.step2Title' | transloco }}</strong>
-              <p>{{ 'traceLookup.step2Body' | transloco }}</p>
+            <div class="lookup-label-guide__hotspot" aria-hidden="true">
+              <span class="lookup-label-guide__hotspot-pulse"></span>
             </div>
-          </li>
-          <li class="lookup-step">
-            <span class="lookup-step__num">3</span>
-            <div>
-              <strong>{{ 'traceLookup.step3Title' | transloco }}</strong>
-              <p>{{ 'traceLookup.step3Body' | transloco }}</p>
+            <div class="lookup-label-guide__zoom">
+              <mat-icon class="lookup-label-guide__zoom-icon" aria-hidden="true">zoom_in</mat-icon>
+              <p class="lookup-label-guide__zoom-kicker">{{ 'traceLookup.labelGuideZoomKicker' | transloco }}</p>
+              <div class="lookup-label-guide__zoom-frame">
+                <img
+                  class="lookup-label-guide__zoom-img"
+                  [src]="empaqueLabelDetail"
+                  width="240"
+                  height="130"
+                  loading="lazy"
+                  decoding="async"
+                  [alt]="'traceLookup.labelGuideZoomAlt' | transloco"
+                />
+                <p class="lookup-label-guide__zoom-code">
+                  <span class="lookup-label-guide__zoom-code-label">LOTE</span>
+                  <code>{{ labelGuideSampleCode }}</code>
+                </p>
+              </div>
             </div>
-          </li>
-        </ol>
+          </div>
+          <figcaption class="lookup-label-guide__caption">
+            {{ 'traceLookup.labelGuideCaption' | transloco }}
+            <span class="lookup-label-guide__hint">{{ 'traceLookup.labelGuideHoverHint' | transloco }}</span>
+          </figcaption>
+        </figure>
+
+        <ul class="lookup-trust" [attr.aria-label]="'traceLookup.trustAria' | transloco">
+          @for (pill of trustPills; track pill.key) {
+            <li class="lookup-trust__pill">
+              <mat-icon aria-hidden="true">{{ pill.icon }}</mat-icon>
+              {{ pill.key | transloco }}
+            </li>
+          }
+        </ul>
+
+        <mat-expansion-panel class="lookup-howto">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>help_outline</mat-icon>
+              {{ 'traceLookup.howToTitle' | transloco }}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <ol class="lookup-steps" [attr.aria-label]="'traceLookup.stepsAria' | transloco">
+            <li class="lookup-step">
+              <span class="lookup-step__num">1</span>
+              <div>
+                <strong>{{ 'traceLookup.step1Title' | transloco }}</strong>
+                <p>{{ 'traceLookup.step1Body' | transloco }}</p>
+              </div>
+            </li>
+            <li class="lookup-step">
+              <span class="lookup-step__num">2</span>
+              <div>
+                <strong>{{ 'traceLookup.step2Title' | transloco }}</strong>
+                <p>{{ 'traceLookup.step2Body' | transloco }}</p>
+              </div>
+            </li>
+            <li class="lookup-step">
+              <span class="lookup-step__num">3</span>
+              <div>
+                <strong>{{ 'traceLookup.step3Title' | transloco }}</strong>
+                <p>{{ 'traceLookup.step3Body' | transloco }}</p>
+              </div>
+            </li>
+          </ol>
+        </mat-expansion-panel>
       </mat-card-content>
     </mat-card>
 
@@ -72,17 +138,43 @@
         <mat-card-subtitle>{{ 'traceLookup.formSubtitle' | transloco }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
+        <div class="lookup-progress" role="status" [attr.aria-valuenow]="formProgressPercent()">
+          <div class="lookup-progress__bar">
+            <div class="lookup-progress__fill" [style.width.%]="formProgressPercent()"></div>
+          </div>
+          <p class="lookup-progress__msg">{{ progressMessageKey() | transloco }}</p>
+          <ol class="lookup-progress__steps" [attr.aria-label]="'traceLookup.progressStepsAria' | transloco">
+            @for (step of formStepDefs; track step.id) {
+              <li
+                class="lookup-progress__step"
+                [class.lookup-progress__step--done]="isFormStepDone(step.id)"
+                [class.lookup-progress__step--active]="isFormStepActive(step.id)"
+              >
+                <span class="lookup-progress__step-icon" aria-hidden="true">
+                  @if (isFormStepDone(step.id)) {
+                    <mat-icon>check</mat-icon>
+                  } @else {
+                    <mat-icon>{{ step.icon }}</mat-icon>
+                  }
+                </span>
+                <span class="lookup-progress__step-label">
+                  {{ ('traceLookup.formStep.' + step.id) | transloco }}
+                </span>
+              </li>
+            }
+          </ol>
+        </div>
         <form class="lookup-form" (submit)="$event.preventDefault(); submit()">
           <div class="lookup-fields">
             <mat-form-field appearance="outline">
               <mat-label>{{ 'traceLookup.poolLabel' | transloco }}</mat-label>
               <mat-select
                 [ngModel]="poolNumber()"
-                (ngModelChange)="poolNumber.set($event); onSegmentChange()"
+                (ngModelChange)="onPoolChange($event)"
                 name="poolNumber"
                 [attr.aria-label]="'traceLookup.poolLabel' | transloco"
               >
-                @for (n of poolNumbers; track n) {
+                @for (n of poolNumbers(); track n) {
                   <mat-option [value]="n">{{ 'traceLookup.poolOption' | transloco: { n } }}</mat-option>
                 }
               </mat-select>
@@ -93,11 +185,11 @@
                 <mat-label>{{ 'traceLookup.harvestMonthLabel' | transloco }}</mat-label>
                 <mat-select
                   [ngModel]="harvestMonth()"
-                  (ngModelChange)="harvestMonth.set($event); onSegmentChange()"
+                  (ngModelChange)="onHarvestMonthChange($event)"
                   name="harvestMonth"
                 >
-                  @for (m of harvestMonths; track m) {
-                    <mat-option [value]="m">{{ 'traceLookup.monthOption' | transloco: { m } }}</mat-option>
+                  @for (m of availableHarvestMonths(); track m) {
+                    <mat-option [value]="m">{{ monthLabel(m) }}</mat-option>
                   }
                 </mat-select>
               </mat-form-field>
@@ -106,10 +198,10 @@
                 <mat-label>{{ 'traceLookup.harvestYearLabel' | transloco }}</mat-label>
                 <mat-select
                   [ngModel]="harvestYear()"
-                  (ngModelChange)="harvestYear.set($event); onSegmentChange()"
+                  (ngModelChange)="onHarvestYearChange($event)"
                   name="harvestYear"
                 >
-                  @for (y of harvestYears; track y) {
+                  @for (y of availableHarvestYears(); track y) {
                     <mat-option [value]="y">{{ y }}</mat-option>
                   }
                 </mat-select>
@@ -120,10 +212,10 @@
               <mat-label>{{ 'traceLookup.presentationLabel' | transloco }}</mat-label>
               <mat-select
                 [ngModel]="presentationSegment()"
-                (ngModelChange)="presentationSegment.set($event); onSegmentChange()"
+                (ngModelChange)="onPresentationChange($event)"
                 name="presentationSegment"
               >
-                @for (seg of presentationSegments; track seg) {
+                @for (seg of presentationSegments(); track seg) {
                   <mat-option [value]="seg">
                     {{ seg }} — {{ ('traceLookup.presentationSegment.' + seg) | transloco }}
                   </mat-option>
@@ -135,10 +227,10 @@
               <mat-label>{{ 'traceLookup.packagingLabel' | transloco }}</mat-label>
               <mat-select
                 [ngModel]="packagingSegment()"
-                (ngModelChange)="packagingSegment.set($event); onSegmentChange()"
+                (ngModelChange)="onPackagingChange($event)"
                 name="packagingSegment"
               >
-                @for (seg of packagingSegments; track seg) {
+                @for (seg of packagingSegments(); track seg) {
                   <mat-option [value]="seg">
                     {{ seg }} — {{ ('traceLookup.packagingSegment.' + seg) | transloco }}
                   </mat-option>
@@ -164,11 +256,14 @@
             }
           </div>
 
-          @if (previewLotCode()) {
-            <p class="lookup-preview">
-              {{ 'traceLookup.previewLabel' | transloco }}
-              <code>{{ previewLotCode() }}</code>
-            </p>
+          @if (previewLotCode(); as code) {
+            <div class="lookup-preview lookup-preview--ready" role="status">
+              <mat-icon aria-hidden="true">celebration</mat-icon>
+              <p>
+                {{ 'traceLookup.previewLabel' | transloco }}
+                <code>{{ code }}</code>
+              </p>
+            </div>
           }
 
           @if (resolveError()) {

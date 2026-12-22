@@ -40,8 +40,17 @@
   </header>
 
   @if (isLoading()) {
-    <mat-progress-bar mode="indeterminate" />
-    <p class="loading-text">{{ 'publicTrace.loading' | transloco }}</p>
+    <div class="trace-loading" role="status" aria-live="polite">
+      <mat-progress-bar mode="indeterminate" />
+      <div class="trace-loading__body">
+        <mat-icon class="trace-loading__icon" aria-hidden="true">set_meal</mat-icon>
+        <p class="trace-loading__title">{{ 'publicTrace.loadingTitle' | transloco }}</p>
+        <p class="trace-loading__text">{{ 'publicTrace.loading' | transloco }}</p>
+        <div class="trace-loading__waves" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
   }
 
   @if (hasError()) {
@@ -75,6 +84,29 @@
           <span>{{ 'publicTrace.restaurantDeliveryPending' | transloco }}</span>
         </div>
       }
+      <div class="trace-verified-banner" role="status">
+        <mat-icon aria-hidden="true">verified</mat-icon>
+        <span>{{ 'publicTrace.verifiedBanner' | transloco }}</span>
+      </div>
+
+      <section class="trace-journey" [attr.aria-label]="'publicTrace.journeyAria' | transloco">
+        <h2 class="trace-journey__title">{{ 'publicTrace.journeyTitle' | transloco }}</h2>
+        <p class="trace-journey__lead">{{ 'publicTrace.journeyLead' | transloco }}</p>
+        <ol class="trace-journey__track">
+          @for (stage of journeyStages(t); track stage.id) {
+            <li
+              class="trace-journey__stage"
+              [class.trace-journey__stage--done]="stage.done"
+            >
+              <span class="trace-journey__icon" aria-hidden="true">
+                <mat-icon>{{ stage.icon }}</mat-icon>
+              </span>
+              <span class="trace-journey__label">{{ stage.labelKey | transloco }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+
       <mat-card class="hero-card">
         <mat-card-content>
           <div class="hero-inner">
@@ -248,7 +280,7 @@
               <div class="timeline-item">
                 <div class="timeline-connector">
                   <div class="timeline-dot">
-                    <mat-icon>fiber_manual_record</mat-icon>
+                    <mat-icon>{{ eventIcon(event.eventType) }}</mat-icon>
                   </div>
                   @if (!last) {
                     <div class="timeline-line"></div>

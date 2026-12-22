@@ -5,6 +5,8 @@ const BRAND = 'assets/images/brand';
 
 export const MareaBrandAssets = {
   empaque: `${BRAND}/empaque.png`,
+  /** Cropped lower label (traceability icons) — trace lookup magnifier */
+  empaqueLabelDetail: `${BRAND}/empaque-label-detail.png`,
   fondos: {
     tramaOlasAzul: `${BRAND}/fondos/trama-olas-azul.png`,
     tramaOlasCeleste: `${BRAND}/fondos/trama-olas-celeste.png`,

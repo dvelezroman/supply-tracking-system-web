@@ -4,6 +4,7 @@ import {
   inject,
   signal,
   ChangeDetectionStrategy,
+  OnInit,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +14,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { firstValueFrom } from 'rxjs';
 import { LanguageToggleComponent } from '../../shared/components/language-toggle/language-toggle.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
@@ -28,6 +30,16 @@ import {
   type LotLookupPackagingSegment,
   type LotLookupPresentationSegment,
 } from '../../core/lot-code/lot-code-segments';
+import {
+  lookupFacetHarvestMonths,
+  lookupFacetHarvestYears,
+  lookupFacetPackaging,
+  lookupFacetPools,
+  lookupFacetPresentations,
+  type LookupCatalogEntry,
+  type LookupPartialSelection,
+} from '../../core/lot-code/lookup-catalog-filter';
+import { MareaBrandAssets } from '../landing/marea-brand-assets';
 import { PublicTraceService } from './services/public-trace.service';
 
 @Component({
@@ -46,20 +58,41 @@ import { PublicTraceService } from './services/public-trace.service';
     MatFormFieldModule,
     MatSelectModule,
     MatProgressSpinnerModule,
+    MatExpansionModule,
   ],
   templateUrl: './trace-lookup.component.html',
   styleUrl: './trace-lookup.component.scss',
 })
-export class TraceLookupComponent {
+export class TraceLookupComponent implements OnInit {
   private router = inject(Router);
   private publicTrace = inject(PublicTraceService);
+  private transloco = inject(TranslocoService);
   protected branding = inject(PublicBrandingService);
 
-  readonly poolNumbers = LOT_LOOKUP_POOL_NUMBERS;
-  readonly presentationSegments = LOT_LOOKUP_PRESENTATION_SEGMENTS;
-  readonly packagingSegments = LOT_LOOKUP_PACKAGING_SEGMENTS;
+  readonly trustPills = [
+    { icon: 'verified_user', key: 'traceLookup.trustVerified' },
+    { icon: 'no_accounts', key: 'traceLookup.trustNoSignup' },
+    { icon: 'route', key: 'traceLookup.trustJourney' },
+  ] as const;
+
+  readonly formStepDefs: ReadonlyArray<{
+    id: 'pool' | 'harvest' | 'presentation' | 'packaging';
+    icon: string;
+  }> = [
+    { id: 'pool', icon: 'water' },
+    { id: 'harvest', icon: 'calendar_month' },
+    { id: 'presentation', icon: 'set_meal' },
+    { id: 'packaging', icon: 'inventory_2' },
+  ];
+
+  readonly empaqueImage = MareaBrandAssets.empaque;
+  readonly empaqueLabelDetail = MareaBrandAssets.empaqueLabelDetail;
+  readonly labelGuideSampleCode = 'P1-0726-PD-IQF';
+
   readonly harvestMonths = Array.from({ length: 12 }, (_, i) => i + 1);
   readonly harvestYears = this.buildHarvestYearOptions();
+
+  catalog = signal<LookupCatalogEntry[]>([]);
 
   poolNumber = signal<number | null>(null);
   harvestMonth = signal<number | null>(null);
@@ -71,6 +104,50 @@ export class TraceLookupComponent {
   selectedLotCode = signal('');
   resolveError = signal(false);
   resolving = signal(false);
+
+  private partialSelection = computed<LookupPartialSelection>(() => ({
+    poolNumber: this.poolNumber(),
+    harvestMonth: this.harvestMonth(),
+    harvestYear: this.harvestYear(),
+    presentationSegment: this.presentationSegment(),
+    packagingSegment: this.packagingSegment(),
+  }));
+
+  /** Options narrowed by other selected fields; falls back to static lists until catalog loads. */
+  poolNumbers = computed(() => {
+    const entries = this.catalog();
+    if (!entries.length) return LOT_LOOKUP_POOL_NUMBERS;
+    const pools = lookupFacetPools(entries, this.partialSelection());
+    return pools.length ? pools : LOT_LOOKUP_POOL_NUMBERS;
+  });
+
+  availableHarvestMonths = computed(() => {
+    const entries = this.catalog();
+    if (!entries.length) return this.harvestMonths;
+    const months = lookupFacetHarvestMonths(entries, this.partialSelection());
+    return months.length ? months : this.harvestMonths;
+  });
+
+  availableHarvestYears = computed(() => {
+    const entries = this.catalog();
+    if (!entries.length) return this.harvestYears;
+    const years = lookupFacetHarvestYears(entries, this.partialSelection());
+    return years.length ? years : this.harvestYears;
+  });
+
+  presentationSegments = computed(() => {
+    const entries = this.catalog();
+    if (!entries.length) return [...LOT_LOOKUP_PRESENTATION_SEGMENTS];
+    const segs = lookupFacetPresentations(entries, this.partialSelection());
+    return segs.length ? segs : [...LOT_LOOKUP_PRESENTATION_SEGMENTS];
+  });
+
+  packagingSegments = computed(() => {
+    const entries = this.catalog();
+    if (!entries.length) return [...LOT_LOOKUP_PACKAGING_SEGMENTS];
+    const segs = lookupFacetPackaging(entries, this.partialSelection());
+    return segs.length ? segs : [...LOT_LOOKUP_PACKAGING_SEGMENTS];
+  });
 
   previewLotCode = computed(() => {
     if (!this.selectionComplete()) return '';
@@ -103,6 +180,164 @@ export class TraceLookupComponent {
       !this.needsVariantPick() &&
       (this.matchedLotCodes().length <= 1 || !!this.selectedLotCode()),
   );
+
+  formProgressPercent = computed(() => {
+    let n = 0;
+    if (this.poolNumber() != null) n++;
+    if (this.harvestMonth() != null && this.harvestYear() != null) n++;
+    if (this.presentationSegment() !== '') n++;
+    if (this.packagingSegment() !== '') n++;
+    if (this.selectionComplete()) n++;
+    return Math.round((n / 5) * 100);
+  });
+
+  progressMessageKey = computed(() => {
+    if (this.selectionComplete()) return 'traceLookup.progressReady';
+    if (this.formProgressPercent() >= 60) return 'traceLookup.progressAlmost';
+    if (this.formProgressPercent() >= 20) return 'traceLookup.progressGoing';
+    return 'traceLookup.progressStart';
+  });
+
+  isFormStepDone(stepId: 'pool' | 'harvest' | 'presentation' | 'packaging'): boolean {
+    switch (stepId) {
+      case 'pool':
+        return this.poolNumber() != null;
+      case 'harvest':
+        return this.harvestMonth() != null && this.harvestYear() != null;
+      case 'presentation':
+        return this.presentationSegment() !== '';
+      case 'packaging':
+        return this.packagingSegment() !== '';
+      default:
+        return false;
+    }
+  }
+
+  isFormStepActive(stepId: 'pool' | 'harvest' | 'presentation' | 'packaging'): boolean {
+    if (this.isFormStepDone(stepId)) return false;
+    switch (stepId) {
+      case 'pool':
+        return true;
+      case 'harvest':
+        return this.poolNumber() != null;
+      case 'presentation':
+        return (
+          this.poolNumber() != null &&
+          this.harvestMonth() != null &&
+          this.harvestYear() != null
+        );
+      case 'packaging':
+        return this.presentationSegment() !== '';
+      default:
+        return false;
+    }
+  }
+
+  monthLabel(month: number): string {
+    const key = `traceLookup.monthNames.${month}`;
+    const out = this.transloco.translate(key);
+    return out === key ? String(month) : out;
+  }
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const res = await firstValueFrom(this.publicTrace.getLookupCatalog());
+      this.catalog.set((res.entries ?? []) as LookupCatalogEntry[]);
+    } catch {
+      this.catalog.set([]);
+    }
+  }
+
+  onPoolChange(value: number | null): void {
+    this.poolNumber.set(value);
+    this.clearDownstreamFrom('pool');
+    this.onSegmentChange();
+  }
+
+  onHarvestMonthChange(value: number | null): void {
+    this.harvestMonth.set(value);
+    this.clearDownstreamFrom('harvest');
+    this.onSegmentChange();
+  }
+
+  onHarvestYearChange(value: number | null): void {
+    this.harvestYear.set(value);
+    this.clearDownstreamFrom('harvest');
+    this.onSegmentChange();
+  }
+
+  onPresentationChange(value: LotLookupPresentationSegment | ''): void {
+    this.presentationSegment.set(value);
+    this.clearDownstreamFrom('presentation');
+    this.onSegmentChange();
+  }
+
+  onPackagingChange(value: LotLookupPackagingSegment | ''): void {
+    this.packagingSegment.set(value);
+    this.onSegmentChange();
+  }
+
+  private clearDownstreamFrom(
+    from: 'pool' | 'harvest' | 'presentation',
+  ): void {
+    const entries = this.catalog();
+    if (!entries.length) {
+      if (from === 'pool') {
+        this.harvestMonth.set(null);
+        this.harvestYear.set(null);
+        this.presentationSegment.set('');
+        this.packagingSegment.set('');
+      } else if (from === 'harvest') {
+        this.presentationSegment.set('');
+        this.packagingSegment.set('');
+      } else {
+        this.packagingSegment.set('');
+      }
+      return;
+    }
+
+    const snap = (): LookupPartialSelection => ({
+      poolNumber: this.poolNumber(),
+      harvestMonth: this.harvestMonth(),
+      harvestYear: this.harvestYear(),
+      presentationSegment: this.presentationSegment(),
+      packagingSegment: this.packagingSegment(),
+    });
+
+    const prune = (): void => {
+      const sel = snap();
+      if (this.harvestMonth() != null && !lookupFacetHarvestMonths(entries, sel).includes(this.harvestMonth()!)) {
+        this.harvestMonth.set(null);
+      }
+      if (this.harvestYear() != null && !lookupFacetHarvestYears(entries, sel).includes(this.harvestYear()!)) {
+        this.harvestYear.set(null);
+      }
+      const pres = this.presentationSegment();
+      if (pres !== '' && !lookupFacetPresentations(entries, sel).includes(pres)) {
+        this.presentationSegment.set('');
+      }
+      const pkg = this.packagingSegment();
+      if (pkg !== '' && !lookupFacetPackaging(entries, sel).includes(pkg)) {
+        this.packagingSegment.set('');
+      }
+    };
+
+    if (from === 'pool') {
+      this.harvestMonth.set(null);
+      this.harvestYear.set(null);
+      this.presentationSegment.set('');
+      this.packagingSegment.set('');
+      return;
+    }
+    if (from === 'harvest') {
+      this.presentationSegment.set('');
+      this.packagingSegment.set('');
+      prune();
+      return;
+    }
+    this.packagingSegment.set('');
+    prune();
+  }
 
   onSegmentChange(): void {
     this.matchedLotCodes.set([]);

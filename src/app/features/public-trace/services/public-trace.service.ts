@@ -74,6 +74,19 @@ export class PublicTraceService {
     );
   }
 
+  getLookupCatalog() {
+    return this.http.get<{
+      entries: Array<{
+        poolNumber: number;
+        harvestMonth: number;
+        harvestYear: number;
+        harvestMmyy: string;
+        presentationSegment: string;
+        packagingSegment: string;
+      }>;
+    }>(`${environment.apiBase}/public/trace/lookup-catalog`);
+  }
+
   resolveLotCodes(params: {
     poolNumber: number;
     harvestMmyy: string;

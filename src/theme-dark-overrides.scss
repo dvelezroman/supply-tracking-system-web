@@ -71,6 +71,14 @@ html.theme-dark app-public-trace mat-card-title {
   color: var(--st-text);
 }
 
+html.theme-dark app-trace-lookup .lookup-label-guide__zoom {
+  background: var(--st-surface-elevated, #1e293b);
+  border-color: var(--st-accent-mid, #5c6bc0);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 6px rgba(15, 23, 42, 0.9);
+}
+
 html.theme-dark app-public-trace .timeline-panel {
   border-color: var(--st-border);
 }
