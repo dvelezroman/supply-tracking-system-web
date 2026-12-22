@@ -16,6 +16,10 @@ export class SeoCoordinatorService {
   private doc = inject(DOCUMENT);
 
   init(): void {
+    if (typeof window === 'undefined') {
+      this.sync();
+      return;
+    }
     this.installAnalyticsIfConfigured();
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))

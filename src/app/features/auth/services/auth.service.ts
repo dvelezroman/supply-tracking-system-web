@@ -36,6 +36,7 @@ export class AuthService {
   }
 
   private loadUserFromStorage(): User | null {
+    if (typeof localStorage === 'undefined') return null;
     try {
       const raw = localStorage.getItem('current_user');
       return raw ? (JSON.parse(raw) as User) : null;

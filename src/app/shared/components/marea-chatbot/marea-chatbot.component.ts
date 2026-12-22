@@ -156,6 +156,7 @@ export class MareaChatbotComponent implements OnInit, AfterViewChecked {
   readonly chipsCanNext = signal(false);
 
   ngOnInit(): void {
+    if (typeof window === 'undefined') return;
     fromEvent<CustomEvent<{ promptKey?: string }>>(window, MAREA_CHAT_OPEN_EVENT)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((ev) => this.openFromLanding(ev.detail?.promptKey));

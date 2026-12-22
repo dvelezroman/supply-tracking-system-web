@@ -35,7 +35,7 @@ export class MareaTestimonialsComponent implements AfterViewInit, OnDestroy {
   readonly avatars = MareaLandingImages.testimonials;
 
   private readonly autoplayMs = 5500;
-  private autoplayId?: ReturnType<typeof setInterval>;
+  private autoplayId: number | undefined;
   /** Ignores scroll events fired by programmatic advances so autoplay does not reset itself. */
   private ignoreScrollRescheduleUntil = 0;
 
@@ -118,6 +118,7 @@ export class MareaTestimonialsComponent implements AfterViewInit, OnDestroy {
 
   private scheduleAutoplay(): void {
     this.clearAutoplay();
+    if (typeof window === 'undefined') return;
     if (this.prefersReducedMotion()) return;
     const vp = this.viewport?.nativeElement;
     if (!vp) return;
@@ -127,7 +128,7 @@ export class MareaTestimonialsComponent implements AfterViewInit, OnDestroy {
   }
 
   private clearAutoplay(): void {
-    if (this.autoplayId !== undefined) {
+    if (this.autoplayId !== undefined && typeof window !== 'undefined') {
       window.clearInterval(this.autoplayId);
       this.autoplayId = undefined;
     }

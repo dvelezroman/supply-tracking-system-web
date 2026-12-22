@@ -1,4 +1,4 @@
-import { APP_INITIALIZER, ApplicationConfig, isDevMode } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, PLATFORM_ID, isDevMode } from '@angular/core';
 import {
   provideRouter,
   withComponentInputBinding,
@@ -13,7 +13,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
-import { TranslocoHttpLoader } from './core/i18n/transloco-http.loader';
+import { TranslocoStaticLoader } from './core/i18n/transloco-static.loader';
 import { translocoAppInit } from './core/i18n/transloco-init';
 import { seoAppInit } from './core/seo/seo-init';
 import { SeoCoordinatorService } from './core/seo/seo-coordinator.service';
@@ -22,6 +22,7 @@ import { themeAppInit } from './core/theme/theme-init';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { TranslocoPaginatorIntl } from './core/i18n/transloco-paginator-intl';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideClientHydration } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -36,13 +37,13 @@ export const appConfig: ApplicationConfig = {
             reRenderOnLangChange: true,
             prodMode: !isDevMode(),
         },
-        loader: TranslocoHttpLoader,
+        loader: TranslocoStaticLoader,
     }),
     { provide: MatPaginatorIntl, useClass: TranslocoPaginatorIntl },
     {
         provide: APP_INITIALIZER,
         useFactory: translocoAppInit,
-        deps: [TranslocoService],
+        deps: [TranslocoService, PLATFORM_ID],
         multi: true,
     },
     {
@@ -60,6 +61,6 @@ export const appConfig: ApplicationConfig = {
     provideServiceWorker('ngsw-worker.js', {
         enabled: !isDevMode(),
         registrationStrategy: 'registerWhenStable:30000'
-    })
+    }), provideClientHydration()
 ],
 };

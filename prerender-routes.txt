@@ -1,0 +1,4 @@
+/
+/tienda
+/recetas
+/trace
