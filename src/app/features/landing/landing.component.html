@@ -83,6 +83,14 @@
         <a routerLink="/recetas" class="landing__nav-link">
           {{ 'landing.toolbar.recipes' | transloco }}
         </a>
+        <a
+          routerLink="/trace"
+          class="landing__nav-link landing__nav-link--trace"
+          [attr.title]="'landing.toolbar.traceHint' | transloco"
+        >
+          <mat-icon aria-hidden="true">qr_code_scanner</mat-icon>
+          {{ 'landing.toolbar.trace' | transloco }}
+        </a>
         <a routerLink="/tienda" class="landing__nav-link landing__nav-link--accent">
           {{ 'landing.toolbar.shop' | transloco }}
         </a>
@@ -110,6 +118,15 @@
           decoding="async"
           aria-hidden="true"
         />
+        <a
+          routerLink="/trace"
+          class="landing__trace-mobile"
+          [attr.aria-label]="'landing.toolbar.traceAria' | transloco"
+          [attr.title]="'landing.toolbar.traceHint' | transloco"
+        >
+          <mat-icon aria-hidden="true">qr_code_scanner</mat-icon>
+          <span class="landing__trace-mobile-label">{{ 'landing.toolbar.traceShort' | transloco }}</span>
+        </a>
         <a
           routerLink="/auth/login"
           class="landing__ops-mobile"

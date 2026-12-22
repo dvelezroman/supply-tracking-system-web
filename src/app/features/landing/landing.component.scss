@@ -169,6 +169,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 12px;
   border: none;
@@ -181,7 +182,14 @@
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
 
   &:hover {
     color: $marea-blanco;
@@ -204,6 +212,19 @@
     }
   }
 
+  &--trace {
+    color: $marea-blanco;
+    padding-inline: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      color: $marea-blanco;
+      border-color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.18);
+    }
+  }
+
   &--muted {
     font-weight: 500;
     font-size: 0.8125rem;
@@ -216,6 +237,55 @@
   align-items: center;
   gap: 2px;
   flex-shrink: 0;
+}
+
+.landing__trace-mobile {
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: $marea-blanco;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: $marea-blanco;
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  @media (min-width: $bp-md) {
+    display: none;
+  }
+
+  @media (max-width: 379px) {
+    padding-inline: 8px;
+
+    .landing__trace-mobile-label {
+      display: none;
+    }
+  }
+}
+
+.landing__trace-mobile-label {
+  @include marea-heading-font;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .landing__ops-mobile {

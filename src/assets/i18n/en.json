@@ -163,6 +163,10 @@
       "shopHint": "Buy Marea Alta products",
       "recipes": "Recipes",
       "recipesHint": "Browse dishes and cocktails",
+      "trace": "Traceability",
+      "traceShort": "Trace",
+      "traceHint": "Look up package traceability — scan the QR or enter your lot code",
+      "traceAria": "Go to lot traceability lookup",
       "operatorSignIn": "Operators",
       "operatorHint": "Internal supply-chain console",
       "operatorAria": "Operator sign-in — internal console, not for customers"

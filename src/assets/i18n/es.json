@@ -163,6 +163,10 @@
       "shopHint": "Comprar productos Marea Alta",
       "recipes": "Recetas",
       "recipesHint": "Explorar platos y cócteles",
+      "trace": "Trazabilidad",
+      "traceShort": "Lote",
+      "traceHint": "Consultar trazabilidad del empaque — escanee el QR o ingrese el código de lote",
+      "traceAria": "Ir a consultar trazabilidad del lote",
       "operatorSignIn": "Operadores",
       "operatorHint": "Consola interna de la cadena de suministro",
       "operatorAria": "Acceso operadores — consola interna, no para clientes"
