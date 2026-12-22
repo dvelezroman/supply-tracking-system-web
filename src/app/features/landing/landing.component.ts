@@ -19,6 +19,7 @@ import { LanguageToggleComponent } from '../../shared/components/language-toggle
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
 import { PublicBrandingService } from '../../core/services/public-branding.service';
 import { MareaHeroSectionComponent } from './components/marea-hero-section/marea-hero-section.component';
+import { MareaProductShowcaseComponent } from './components/marea-product-showcase/marea-product-showcase.component';
 import { MareaStoryOriginComponent } from './components/marea-story-origin/marea-story-origin.component';
 import { MareaLegacyTimelineComponent } from './components/marea-legacy-timeline/marea-legacy-timeline.component';
 import { MareaTraceabilityFlowComponent } from './components/marea-traceability-flow/marea-traceability-flow.component';
@@ -50,6 +51,7 @@ type VideoOverlayMode = 'intro' | 'expand';
     LanguageToggleComponent,
     ThemeToggleComponent,
     MareaHeroSectionComponent,
+    MareaProductShowcaseComponent,
     MareaStoryOriginComponent,
     MareaLegacyTimelineComponent,
     MareaTraceabilityFlowComponent,

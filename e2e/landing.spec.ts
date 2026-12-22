@@ -27,6 +27,17 @@ test.describe('Landing Marea Alta', () => {
     await expect(page.locator('#marea-hero-title')).toBeVisible();
   });
 
+  test('phase 2 hero and product showcase', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/mercados más exigentes|most demanding markets/i);
+    await expect(page.getByText(/Nuestra garantía|Our guarantee/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: /Rastrea origen|Trace origin/i })).toBeVisible();
+    await expect(page.locator('#marea-producto')).toBeVisible();
+    await expect(page.locator('#marea-producto img.marea-product__pack')).toBeVisible();
+  });
+
   test('phase 1 scroll: recipes before story; no explore gate or diagrams', async ({ page }) => {
     await page.goto('/');
     await dismissIntroIfPresent(page);
@@ -37,12 +48,15 @@ test.describe('Landing Marea Alta', () => {
     await expect(page.locator('#recetas-marea')).toBeVisible();
 
     const heroBox = await page.locator('#marea-hero').boundingBox();
+    const productBox = await page.locator('#marea-producto').boundingBox();
     const recipesBox = await page.locator('#recetas-marea').boundingBox();
     const storyBox = await page.locator('#marea-story').boundingBox();
     expect(heroBox).toBeTruthy();
+    expect(productBox).toBeTruthy();
     expect(recipesBox).toBeTruthy();
     expect(storyBox).toBeTruthy();
-    expect(heroBox!.y).toBeLessThan(recipesBox!.y);
+    expect(heroBox!.y).toBeLessThan(productBox!.y);
+    expect(productBox!.y).toBeLessThan(recipesBox!.y);
     expect(recipesBox!.y).toBeLessThan(storyBox!.y);
   });
 

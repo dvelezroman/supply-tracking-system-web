@@ -146,15 +146,27 @@
     },
     "marea": {
       "hero": {
-        "badge": "Marea Alta · Ecuador",
-        "titleLine1": "No vendemos camarones.",
-        "titleLine2": "Acá vendemos salud, confianza y una historia de excelencia.",
-        "subtitle": "100 % natural, libre de químicos. QR en el empaque: origen y lote verificables.",
-        "ctaStory": "Cómo nace Marea Alta",
-        "ctaRecipes": "Explorar recetas",
-        "ctaTrace": "Consultar un lote",
-        "ctaTraceHint": "Si ya tiene el producto: verifique origen y cadena con el código de lote del empaque. Sin cuenta.",
-        "scrollHint": "Descubra cómo empezar"
+        "titleLine1": "Estándares de calidad para los mercados más exigentes.",
+        "titleLine2": "Producto confiable para nuestra gente.",
+        "promise": "Esta es nuestra promesa.",
+        "guaranteeTitle": "Nuestra garantía, tu tranquilidad",
+        "guaranteeLead": "Camarón premium 100 % natural, con procesos que preservan sabor y origen verificable.",
+        "badgeAntibiotics": "Sin antibióticos",
+        "badgePreservatives": "Sin conservantes",
+        "badgeSulfites": "Sin sulfitos",
+        "traceKicker": "Trazabilidad transparente",
+        "traceCta": "Rastrea origen",
+        "ctaShop": "Ir a la tienda",
+        "ctaRecipes": "Ver recetas",
+        "asideAria": "Garantía de calidad, video y consulta de origen",
+        "scrollHint": "Conozca el producto"
+      },
+      "productShowcase": {
+        "title": "Alimentarse bien es cuestión de buenas decisiones.",
+        "exportLead": "Calidad de exportación que se queda en Ecuador.",
+        "ctaShop": "Comprar en la tienda",
+        "imageAlt": "Empaque Marea Alta Camarón Premium, bolsa con etiqueta y código QR",
+        "sealAlt": "Sello Calidad de exportación Marea Alta"
       },
       "story": {
         "kicker": "Cómo nace Marea Alta",

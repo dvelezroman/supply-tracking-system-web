@@ -10,58 +10,83 @@
   </div>
 
   <div class="marea-hero__inner">
-    @if (showInlineVideo() && videoSrc()) {
-      <button
-        type="button"
-        class="marea-hero__video-inline"
-        (click)="onInlineVideoClick()"
-        [attr.aria-label]="'landing.intro.expandVideo' | transloco"
-      >
-        <video
-          class="marea-hero__video-inline-el"
-          [src]="videoSrc()"
-          muted
-          loop
-          playsinline
-          autoplay
-          preload="metadata"
-          tabindex="-1"
-          aria-hidden="true"
-        ></video>
-        <span class="marea-hero__video-inline-badge" aria-hidden="true">
-          <mat-icon>play_circle</mat-icon>
-        </span>
-      </button>
-    }
+    <div class="marea-hero__layout">
+      <div class="marea-hero__copy">
+        <h1 id="marea-hero-title" class="marea-hero__title">
+          <span class="marea-hero__title-line">{{ 'landing.marea.hero.titleLine1' | transloco }}</span>
+          <span class="marea-hero__title-line marea-hero__title-line--accent">{{
+            'landing.marea.hero.titleLine2' | transloco
+          }}</span>
+        </h1>
+        <p class="marea-hero__promise">{{ 'landing.marea.hero.promise' | transloco }}</p>
 
-    <p class="marea-hero__brand">{{ 'landing.toolbar.brandTitle' | transloco }}</p>
-    <h1 id="marea-hero-title" class="marea-hero__title">
-      <span class="marea-hero__title-line">{{ 'landing.marea.hero.titleLine1' | transloco }}</span>
-      <span class="marea-hero__title-line marea-hero__title-line--emphasis">{{
-        'landing.marea.hero.titleLine2' | transloco
-      }}</span>
-    </h1>
-    <p class="marea-hero__subtitle">{{ 'landing.marea.hero.subtitle' | transloco }}</p>
+        <div class="marea-hero__ctas">
+          <a routerLink="/tienda" class="marea-btn marea-btn--primary">
+            <mat-icon aria-hidden="true">storefront</mat-icon>
+            {{ 'landing.marea.hero.ctaShop' | transloco }}
+          </a>
+          <a routerLink="/recetas" class="marea-btn marea-btn--ghost">
+            <mat-icon aria-hidden="true">menu_book</mat-icon>
+            {{ 'landing.marea.hero.ctaRecipes' | transloco }}
+          </a>
+        </div>
 
-    <div class="marea-hero__ctas">
-      <a routerLink="/recetas" class="marea-btn marea-btn--primary">
-        <mat-icon aria-hidden="true">menu_book</mat-icon>
-        {{ 'landing.marea.hero.ctaRecipes' | transloco }}
-      </a>
-      <a routerLink="/trace" class="marea-btn marea-btn--ghost">
-        <mat-icon aria-hidden="true">qr_code_scanner</mat-icon>
-        {{ 'landing.marea.hero.ctaTrace' | transloco }}
-      </a>
+        <button
+          type="button"
+          class="marea-hero__scroll"
+          (click)="scrollTo('marea-producto')"
+          [attr.aria-label]="'landing.marea.hero.scrollHint' | transloco"
+        >
+          <span>{{ 'landing.marea.hero.scrollHint' | transloco }}</span>
+          <mat-icon class="marea-hero__scroll-icon" aria-hidden="true">expand_more</mat-icon>
+        </button>
+      </div>
+
+      <aside class="marea-hero__aside" [attr.aria-label]="'landing.marea.hero.asideAria' | transloco">
+        <article class="marea-hero__guarantee">
+          <h2 class="marea-hero__guarantee-title">{{ 'landing.marea.hero.guaranteeTitle' | transloco }}</h2>
+          <p class="marea-hero__guarantee-lead">{{ 'landing.marea.hero.guaranteeLead' | transloco }}</p>
+          <ul class="marea-hero__badges" role="list">
+            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeAntibiotics' | transloco }}</li>
+            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgePreservatives' | transloco }}</li>
+            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeSulfites' | transloco }}</li>
+          </ul>
+        </article>
+
+        @if (showInlineVideo() && videoSrc()) {
+          <button
+            type="button"
+            class="marea-hero__video-inline"
+            (click)="onInlineVideoClick()"
+            [attr.aria-label]="'landing.intro.expandVideo' | transloco"
+          >
+            <video
+              class="marea-hero__video-inline-el"
+              [src]="videoSrc()"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              tabindex="-1"
+              aria-hidden="true"
+            ></video>
+            <span class="marea-hero__video-inline-badge" aria-hidden="true">
+              <mat-icon>play_circle</mat-icon>
+            </span>
+          </button>
+        }
+
+        <a routerLink="/trace" class="marea-hero__trace">
+          <span class="marea-hero__trace-icon" aria-hidden="true">
+            <mat-icon>qr_code_2</mat-icon>
+          </span>
+          <span class="marea-hero__trace-text">
+            <span class="marea-hero__trace-kicker">{{ 'landing.marea.hero.traceKicker' | transloco }}</span>
+            <span class="marea-hero__trace-cta">{{ 'landing.marea.hero.traceCta' | transloco }}</span>
+          </span>
+        </a>
+      </aside>
     </div>
-
-    <button
-      type="button"
-      class="marea-hero__scroll"
-      (click)="scrollTo('recetas-marea')"
-      [attr.aria-label]="'landing.marea.hero.scrollHint' | transloco"
-    >
-      <span>{{ 'landing.marea.hero.scrollHint' | transloco }}</span>
-      <mat-icon class="marea-hero__scroll-icon" aria-hidden="true">expand_more</mat-icon>
-    </button>
   </div>
 </section>

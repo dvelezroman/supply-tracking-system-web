@@ -1,0 +1,38 @@
+<section class="marea-product" id="marea-producto" aria-labelledby="marea-product-title">
+  <div class="marea-product__inner">
+    <div class="marea-product__visual">
+      <img
+        class="marea-product__pack"
+        [src]="empaqueUrl"
+        width="420"
+        height="560"
+        loading="lazy"
+        decoding="async"
+        [alt]="'landing.marea.productShowcase.imageAlt' | transloco"
+      />
+    </div>
+    <div class="marea-product__copy">
+      <h2 id="marea-product-title" class="marea-product__title">
+        {{ 'landing.marea.productShowcase.title' | transloco }}
+      </h2>
+      <p class="marea-product__lead">
+        {{ 'landing.marea.productShowcase.exportLead' | transloco }}
+      </p>
+      <div class="marea-product__seal-wrap">
+        <img
+          class="marea-product__seal"
+          [src]="exportSealUrl"
+          width="120"
+          height="120"
+          loading="lazy"
+          decoding="async"
+          [alt]="'landing.marea.productShowcase.sealAlt' | transloco"
+        />
+      </div>
+      <a routerLink="/tienda" class="marea-product__cta">
+        <mat-icon aria-hidden="true">storefront</mat-icon>
+        {{ 'landing.marea.productShowcase.ctaShop' | transloco }}
+      </a>
+    </div>
+  </div>
+</section>

@@ -146,15 +146,27 @@
     },
     "marea": {
       "hero": {
-        "badge": "Marea Alta · Ecuador",
-        "titleLine1": "We don’t sell “just shrimp.”",
-        "titleLine2": "We sell health, confidence, and a story of excellence.",
-        "subtitle": "100% natural, chemical-free. Pack QR: verifiable origin and lot.",
-        "ctaStory": "How Marea Alta began",
-        "ctaRecipes": "Explore recipes",
-        "ctaTrace": "Look up a lot",
-        "ctaTraceHint": "Already have the product? Verify origin and chain with the lot code on the pack. No account needed.",
-        "scrollHint": "See how to get started"
+        "titleLine1": "Quality standards for the world’s most demanding markets.",
+        "titleLine2": "A product Ecuadorians can trust.",
+        "promise": "That is our promise.",
+        "guaranteeTitle": "Our guarantee, your peace of mind",
+        "guaranteeLead": "Premium shrimp, 100% natural, with processes that protect flavor and verifiable origin.",
+        "badgeAntibiotics": "No antibiotics",
+        "badgePreservatives": "No preservatives",
+        "badgeSulfites": "No sulfites",
+        "traceKicker": "Transparent traceability",
+        "traceCta": "Trace origin",
+        "ctaShop": "Shop now",
+        "ctaRecipes": "View recipes",
+        "asideAria": "Quality guarantee, video, and origin lookup",
+        "scrollHint": "Discover the product"
+      },
+      "productShowcase": {
+        "title": "Eating well is a matter of good choices.",
+        "exportLead": "Export-grade quality that stays in Ecuador.",
+        "ctaShop": "Shop in store",
+        "imageAlt": "Marea Alta premium shrimp pack with label and QR code",
+        "sealAlt": "Marea Alta export quality seal"
       },
       "story": {
         "kicker": "How Marea Alta began",
