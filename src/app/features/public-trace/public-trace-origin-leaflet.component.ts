@@ -18,6 +18,7 @@ import type { OriginMapMarker } from './public-trace-origin-map.util';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div class="origin-map-card__map" #mapHost role="img" [attr.aria-label]="ariaLabel"></div>`,
+  styleUrl: './public-trace-origin-leaflet.component.scss',
 })
 export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestroy {
   @Input({ required: true }) centerLat!: number;

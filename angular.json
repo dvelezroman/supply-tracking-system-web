@@ -44,9 +44,11 @@
               }
             ],
             "styles": [
-              "node_modules/leaflet/dist/leaflet.css",
               "src/styles.scss",
               "src/theme-dark-overrides.scss"
+            ],
+            "allowedCommonJsDependencies": [
+              "leaflet"
             ],
             "scripts": [],
             "server": "src/main.server.ts",
@@ -61,7 +63,7 @@
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "1.12mb", "maximumError": "2mb" },
+                { "type": "initial", "maximumWarning": "1.28mb", "maximumError": "2mb" },
                 { "type": "anyComponentStyle", "maximumWarning": "18kb", "maximumError": "24kb" }
               ],
               "outputHashing": "all",

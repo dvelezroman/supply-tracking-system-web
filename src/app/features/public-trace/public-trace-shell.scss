@@ -1,0 +1,92 @@
+.trace-page {
+  min-height: 100vh;
+  background: var(--st-surface);
+  font-family: 'Open Sans', system-ui, sans-serif;
+}
+
+.trace-header {
+  background: linear-gradient(135deg, #1a237e 0%, #3f51b5 100%);
+  color: white;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .trace-header__lang {
+    ::ng-deep button {
+      color: rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.95);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  &__logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    max-width: min(140px, 38vw);
+    object-fit: contain;
+  }
+
+  &__tagline {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+}
+
+.trace-header__lookup {
+  --mdc-outlined-button-label-text-color: #ffffff;
+  --mdc-outlined-button-outline-color: rgba(255, 255, 255, 0.65);
+  --mat-outlined-button-state-layer-color: rgba(255, 255, 255, 0.12);
+  --mat-outlined-button-ripple-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  margin-right: 4px;
+
+  mat-icon {
+    margin-right: 4px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #ffffff;
+  }
+
+  span {
+    color: #ffffff;
+  }
+}
