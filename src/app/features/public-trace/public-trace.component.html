@@ -252,7 +252,7 @@
           <mat-card-content>
             <dl class="spec-list">
               <dt>{{ 'publicTrace.dtHarvestDate' | transloco }}</dt>
-              <dd>{{ t.lot.harvestDate | date: 'longDate' }}</dd>
+              <dd>{{ t.lot.harvestDate | translocoDate: 'longDate' }}</dd>
               <dt>{{ 'publicTrace.dtPool' | transloco }}</dt>
               <dd>{{ t.lot.poolNumber }}</dd>
               <dt>{{ 'publicTrace.dtIndivWeight' | transloco }}</dt>
@@ -339,7 +339,7 @@
                 <mat-chip [color]="eventTypeColors[event.eventType] || 'primary'" highlighted>
                   {{ eventTypeLabel(event.eventType) }}
                 </mat-chip>
-                <p class="timeline-story__time">{{ event.timestamp | date: 'full' }}</p>
+                <p class="timeline-story__time">{{ event.timestamp | translocoDate: 'full' }}</p>
                 <p class="timeline-story__actor">
                   <mat-icon inline>person</mat-icon>
                   {{ event.actor.name }}
@@ -407,7 +407,7 @@
                       <mat-chip [color]="eventTypeColors[event.eventType] || 'primary'" highlighted>
                         {{ eventTypeLabel(event.eventType) }}
                       </mat-chip>
-                      <span class="timeline-time">{{ event.timestamp | date: 'medium' }}</span>
+                      <span class="timeline-time">{{ event.timestamp | translocoDate: 'medium' }}</span>
                     </mat-panel-title>
                   </mat-expansion-panel-header>
                   <div class="timeline-content">
@@ -440,7 +440,7 @@
       </mat-card>
 
       <footer class="trace-footer">
-        <p>{{ 'publicTrace.footerGenerated' | transloco }} {{ t.generatedAt | date: 'medium' }}</p>
+        <p>{{ 'publicTrace.footerGenerated' | transloco }} {{ t.generatedAt | translocoDate: 'medium' }}</p>
         <p>
           {{ 'publicTrace.footerVerified' | transloco }}
           <strong>{{ branding.landingTitle() }}</strong> · {{ 'publicTrace.footerSystem' | transloco }}

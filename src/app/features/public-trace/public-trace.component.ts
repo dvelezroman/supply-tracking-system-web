@@ -7,7 +7,8 @@ import {
   ChangeDetectionStrategy,
   PLATFORM_ID,
 } from '@angular/core';
-import { DatePipe, DecimalPipe, isPlatformBrowser } from '@angular/common';
+import { DecimalPipe, isPlatformBrowser } from '@angular/common';
+import { TranslocoDatePipe } from '../../core/i18n/transloco-date.pipe';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -53,7 +54,7 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     TranslocoPipe,
     LanguageToggleComponent,
     ThemeToggleComponent,
-    DatePipe,
+    TranslocoDatePipe,
     DecimalPipe,
     MatCardModule,
     MatIconModule,

@@ -5,7 +5,7 @@ import {
   EventEmitter,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { TranslocoDatePipe } from '../../../core/i18n/transloco-date.pipe';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -20,7 +20,7 @@ import { EVENT_TYPE_COLORS, type TraceabilityEvent } from '../../../core/models/
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     MatCardModule,
     MatIconModule,
     MatButtonModule,

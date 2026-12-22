@@ -33,7 +33,7 @@
               <mat-chip [color]="eventTypeColors[event.eventType] || 'primary'" highlighted>
                 {{ ('eventTypes.' + event.eventType) | transloco }}
               </mat-chip>
-              <span class="timestamp">{{ event.timestamp | date: 'medium' }}</span>
+              <span class="timestamp">{{ event.timestamp | translocoDate: 'medium' }}</span>
             </div>
             <p class="actor-name">
               <mat-icon inline>person</mat-icon>

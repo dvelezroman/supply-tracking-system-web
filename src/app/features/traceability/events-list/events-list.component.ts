@@ -9,7 +9,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { DatePipe } from '@angular/common';
+import { TranslocoDatePipe } from '../../../core/i18n/transloco-date.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, switchMap } from 'rxjs';
 import { MatTableModule } from '@angular/material/table';
@@ -45,7 +45,7 @@ import type { Product } from '../../../core/models/product.model';
     RouterLink,
     FormsModule,
     TranslocoPipe,
-    DatePipe,
+    TranslocoDatePipe,
     MatTableModule,
     MatPaginatorModule,
     MatButtonModule,

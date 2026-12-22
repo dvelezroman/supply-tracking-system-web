@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { DatePipe } from '@angular/common';
+import { TranslocoDatePipe } from '../../core/i18n/transloco-date.pipe';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,7 +28,7 @@ import type { TraceabilityEvent } from '../../core/models/traceability.model';
   imports: [
     RouterLink,
     TranslocoPipe,
-    DatePipe,
+    TranslocoDatePipe,
     MatCardModule,
     MatButtonModule,
     MatIconModule,

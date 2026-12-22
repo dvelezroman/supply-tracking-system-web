@@ -1,4 +1,5 @@
-import { APP_INITIALIZER, ApplicationConfig, PLATFORM_ID, isDevMode } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, LOCALE_ID, PLATFORM_ID, isDevMode } from '@angular/core';
+import { registerAppLocales } from './core/i18n/register-app-locales';
 import {
   provideRouter,
   withComponentInputBinding,
@@ -24,8 +25,11 @@ import { TranslocoPaginatorIntl } from './core/i18n/transloco-paginator-intl';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideClientHydration } from '@angular/platform-browser';
 
+registerAppLocales();
+
 export const appConfig: ApplicationConfig = {
   providers: [
+    { provide: LOCALE_ID, useValue: 'es-EC' },
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
     provideAnimations(),
