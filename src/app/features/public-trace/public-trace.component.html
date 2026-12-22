@@ -208,11 +208,15 @@
                   {{ 'publicTrace.originMapOpen' | transloco }}
                 </span>
               </a>
-              @if (map.usesPreciseCoords) {
+              @if (map.markers.length) {
                 <ul class="origin-map-card__legend">
                   <li>
                     <span class="origin-map-card__pin origin-map-card__pin--farm"></span>
-                    {{ 'publicTrace.originMapLegendFarm' | transloco }}
+                    @if (map.farmCoordSource === 'generic') {
+                      {{ 'publicTrace.originMapLegendFarmGeneric' | transloco }}
+                    } @else {
+                      {{ 'publicTrace.originMapLegendFarm' | transloco }}
+                    }
                   </li>
                   @if (map.markers.length > 1) {
                     <li>
@@ -221,8 +225,22 @@
                     </li>
                   }
                 </ul>
-              } @else {
-                <p class="origin-map-card__approx">{{ 'publicTrace.originMapApprox' | transloco }}</p>
+              }
+              @if (map.genericFarmReference; as ref) {
+                <div class="origin-map-card__generic-ref">
+                  <p class="origin-map-card__generic-intro">
+                    {{ 'publicTrace.originMapGenericIntro' | transloco }}
+                  </p>
+                  <ul class="origin-map-card__generic-list">
+                    <li>
+                      {{ 'publicTrace.originMapGenericGps' | transloco: { lat: ref.lat, lon: ref.lon } }}
+                    </li>
+                    <li>{{ 'publicTrace.originMapGenericDms' | transloco: { dms: ref.dms } }}</li>
+                    <li>
+                      {{ 'publicTrace.originMapGenericPlus' | transloco: { code: ref.plusCode } }}
+                    </li>
+                  </ul>
+                </div>
               }
             </mat-card-content>
           </mat-card>

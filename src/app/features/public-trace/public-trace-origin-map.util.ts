@@ -1,5 +1,12 @@
-/** Fallback center — coastal shrimp zone, El Oro, Ecuador. */
-const EL_ORO_CENTER = { lat: -3.2593, lon: -79.9554, zoom: 9 };
+/** Referencia regional cuando la granja no tiene GPS en el actor. */
+export const GENERIC_FARM_ORIGIN = {
+  lat: -3.45078,
+  lon: -80.2269,
+  dms: '3° 27\' 03" S, 80° 13\' 37" O',
+  plusCode: '668XGQXF+M6',
+} as const;
+
+export type FarmCoordSource = 'precise' | 'generic' | 'none';
 
 export type OriginMapMarker = {
   lat: number;
@@ -15,7 +22,10 @@ export type OriginMapView = {
   markers: OriginMapMarker[];
   staticMapUrl: string;
   openMapUrl: string;
+  /** Al menos un actor (granja o planta) tiene lat/lng en base de datos. */
   usesPreciseCoords: boolean;
+  farmCoordSource: FarmCoordSource;
+  genericFarmReference: typeof GENERIC_FARM_ORIGIN | null;
 };
 
 function markerSegment(m: OriginMapMarker): string {
@@ -46,6 +56,20 @@ function zoomForSpread(markers: OriginMapMarker[]): number {
   return 11;
 }
 
+function farmHasCoords(
+  lat: number | null | undefined,
+  lon: number | null | undefined,
+): boolean {
+  return lat != null && lon != null;
+}
+
+function hasFarmContext(
+  farmName: string | null | undefined,
+  farmLocation: string | null | undefined,
+): boolean {
+  return !!(farmName?.trim() || farmLocation?.trim());
+}
+
 export function buildOriginMapView(params: {
   farmName: string | null | undefined;
   farmLocation: string | null | undefined;
@@ -60,31 +84,52 @@ export function buildOriginMapView(params: {
     [params.farmName?.trim(), params.farmLocation?.trim()].filter(Boolean).join(' · ') ||
     'El Oro, Ecuador';
 
+  const farmPrecise = farmHasCoords(params.farmLat, params.farmLon);
+  const farmContext = hasFarmContext(params.farmName, params.farmLocation);
+  const coPrecise = farmHasCoords(params.coPackerLat, params.coPackerLon);
+
+  let farmCoordSource: FarmCoordSource = 'none';
+  if (farmPrecise) farmCoordSource = 'precise';
+  else if (farmContext) farmCoordSource = 'generic';
+
   const markers: OriginMapMarker[] = [];
 
-  if (params.farmLat != null && params.farmLon != null) {
-    markers.push({ lat: params.farmLat, lon: params.farmLon, role: 'farm' });
-  }
-  if (params.coPackerLat != null && params.coPackerLon != null) {
-    markers.push({ lat: params.coPackerLat, lon: params.coPackerLon, role: 'coPacker' });
+  if (farmPrecise) {
+    markers.push({ lat: params.farmLat!, lon: params.farmLon!, role: 'farm' });
+  } else if (farmContext) {
+    markers.push({
+      lat: GENERIC_FARM_ORIGIN.lat,
+      lon: GENERIC_FARM_ORIGIN.lon,
+      role: 'farm',
+    });
   }
 
-  const usesPreciseCoords = markers.length > 0;
-  const center = usesPreciseCoords ? centerOf(markers) : EL_ORO_CENTER;
-  const zoom = usesPreciseCoords ? zoomForSpread(markers) : EL_ORO_CENTER.zoom;
+  if (coPrecise) {
+    markers.push({ lat: params.coPackerLat!, lon: params.coPackerLon!, role: 'coPacker' });
+  }
 
-  const markerQuery = usesPreciseCoords
-    ? markers.map(markerSegment).join('|')
-    : `${EL_ORO_CENTER.lat},${EL_ORO_CENTER.lon},red-pushpin`;
+  const usesPreciseCoords = farmPrecise || coPrecise;
+  const genericFarmReference = farmCoordSource === 'generic' ? GENERIC_FARM_ORIGIN : null;
+
+  const center = markers.length > 0 ? centerOf(markers) : GENERIC_FARM_ORIGIN;
+  const zoom = markers.length > 0 ? zoomForSpread(markers) : 11;
+
+  const markerQuery =
+    markers.length > 0
+      ? markers.map(markerSegment).join('|')
+      : `${GENERIC_FARM_ORIGIN.lat},${GENERIC_FARM_ORIGIN.lon},red-pushpin`;
 
   const staticMapUrl =
     `https://staticmap.openstreetmap.de/staticmap.php?center=${center.lat},${center.lon}` +
     `&zoom=${zoom}&size=640x280&maptype=mapnik&markers=${markerQuery}`;
 
-  const query =
-    params.farmLocation?.trim() ||
-    params.farmName?.trim() ||
-    (usesPreciseCoords ? `${center.lat},${center.lon}` : 'El Oro Ecuador');
+  const query = farmPrecise
+    ? `${params.farmLat},${params.farmLon}`
+    : farmContext
+      ? `${GENERIC_FARM_ORIGIN.lat},${GENERIC_FARM_ORIGIN.lon}`
+      : params.farmLocation?.trim() ||
+        params.farmName?.trim() ||
+        `${center.lat},${center.lon}`;
   const openMapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
 
   return {
@@ -96,5 +141,7 @@ export function buildOriginMapView(params: {
     staticMapUrl,
     openMapUrl,
     usesPreciseCoords,
+    farmCoordSource,
+    genericFarmReference,
   };
 }

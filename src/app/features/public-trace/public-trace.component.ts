@@ -67,7 +67,7 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     MatSnackBarModule,
   ],
   templateUrl: './public-trace.component.html',
-  styleUrl: './public-trace.component.scss',
+  styleUrls: ['./public-trace.component.scss', './public-trace-origin-map.scss'],
 })
 export class PublicTraceComponent implements OnInit {
   /** Set when route is `/trace/:lotCode` */
