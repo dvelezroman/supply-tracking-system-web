@@ -14,9 +14,11 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
           import('./store-catalog/store-catalog.component').then(
             (m) => m.StoreCatalogComponent,
           ),
+        data: { seo: { profile: 'storeCatalog' } },
       },
       {
         path: 'carrito',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-cart/store-cart.component').then(
             (m) => m.StoreCartComponent,
@@ -24,6 +26,7 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
       },
       {
         path: 'checkout',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-checkout/store-checkout.component').then(
             (m) => m.StoreCheckoutComponent,
@@ -31,6 +34,7 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
       },
       {
         path: 'pago/resultado',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-payphone-return/store-payphone-return.component').then(
             (m) => m.StorePayphoneReturnComponent,
@@ -38,6 +42,7 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
       },
       {
         path: 'paypal/mock',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-paypal-mock/store-paypal-mock.component').then(
             (m) => m.StorePaypalMockComponent,
@@ -45,6 +50,7 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
       },
       {
         path: 'pedido/:orderNumber/pago',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-paypal-return/store-paypal-return.component').then(
             (m) => m.StorePaypalReturnComponent,
@@ -52,6 +58,7 @@ export const MARKETPLACE_STORE_ROUTES: Routes = [
       },
       {
         path: 'pedido/:orderNumber',
+        data: { seo: { robots: 'noindex,nofollow' } },
         loadComponent: () =>
           import('./store-order-confirmation/store-order-confirmation.component').then(
             (m) => m.StoreOrderConfirmationComponent,

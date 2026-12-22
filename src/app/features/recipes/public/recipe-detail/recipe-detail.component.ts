@@ -4,6 +4,7 @@ import {
   Input,
   OnInit,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -25,6 +26,8 @@ import {
   recipeDifficultyI18nKey,
 } from '../shared/recipe-label.util';
 import { localizeRecipeFields } from '../shared/recipe-content-i18n';
+import { SeoService } from '../../../../core/seo/seo.service';
+import { recipeStructuredData } from '../../../../core/seo/seo-structured-data';
 
 @Component({
   selector: 'app-recipe-detail',
@@ -46,6 +49,7 @@ export class RecipeDetailComponent implements OnInit {
 
   private api = inject(RecipesPublicApiService);
   private i18n = inject(TranslocoService);
+  private seo = inject(SeoService);
 
   readonly categoryKey = recipeCategoryI18nKey;
   readonly difficultyKey = recipeDifficultyI18nKey;
@@ -64,6 +68,39 @@ export class RecipeDetailComponent implements OnInit {
     const r = this.recipe();
     return r ? localizeRecipeFields(r, this.lang()) : null;
   });
+
+  constructor() {
+    effect(() => {
+      const r = this.view();
+      if (!r) return;
+      const path = `/recetas/${r.slug}`;
+      const summary = (r.description ?? r.name ?? '').trim();
+      const description =
+        summary.length > 155 ? `${summary.slice(0, 152)}…` : summary;
+      const title = this.i18n.translate('seo.dynamic.recipeTitle', {
+        name: r.name,
+      });
+      const imageUrl = r.imageUrl?.trim()
+        ? r.imageUrl.startsWith('http')
+          ? r.imageUrl
+          : this.seo.absoluteAssetUrl(r.imageUrl.replace(/^\//, ''))
+        : undefined;
+      this.seo.applyPage({
+        title,
+        description: description || this.i18n.translate('seo.profiles.recipesSearch.description'),
+        keywords: this.i18n.translate('seo.profiles.recipesSearch.keywords'),
+        path,
+        type: 'article',
+        imageUrl,
+        structuredData: recipeStructuredData({
+          name: r.name,
+          description: description || r.name,
+          path,
+          imageUrl,
+        }),
+      });
+    });
+  }
 
   ngOnInit(): void {
     this.load();

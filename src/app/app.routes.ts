@@ -13,6 +13,9 @@ export const routes: Routes = [
       import('./features/landing/landing.component').then(
         (m) => m.LandingComponent,
       ),
+    data: {
+      seo: { profile: 'landing', structuredData: 'landing' },
+    },
   },
 
   {
@@ -26,6 +29,7 @@ export const routes: Routes = [
   {
     path: 'auth',
     canActivate: [guestGuard],
+    data: { seo: { robots: 'noindex,nofollow' } },
     loadChildren: () =>
       import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
@@ -50,6 +54,7 @@ export const routes: Routes = [
     path: '',
     component: MainShellComponent,
     canActivate: [authGuard],
+    data: { seo: { robots: 'noindex,nofollow' } },
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {

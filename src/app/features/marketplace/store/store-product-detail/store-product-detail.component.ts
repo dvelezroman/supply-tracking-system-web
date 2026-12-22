@@ -3,12 +3,13 @@ import {
   Input,
   OnDestroy,
   OnInit,
+  effect,
   inject,
   signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MatIconModule } from '@angular/material/icon';
 import { MarketplacePublicApiService } from '../../services/marketplace-api.service';
 import { CartService } from '../../services/cart.service';
@@ -27,6 +28,8 @@ import {
   totalDiscountPercent,
 } from '../../utils/marketplace-pricing.util';
 import { StoreImageLightboxComponent } from '../components/store-image-lightbox/store-image-lightbox.component';
+import { SeoService } from '../../../../core/seo/seo.service';
+import { productStructuredData } from '../../../../core/seo/seo-structured-data';
 
 @Component({
   selector: 'app-store-product-detail',
@@ -46,6 +49,8 @@ export class StoreProductDetailComponent implements OnInit, OnDestroy {
 
   private api = inject(MarketplacePublicApiService);
   private cart = inject(CartService);
+  private i18n = inject(TranslocoService);
+  private seo = inject(SeoService);
   private addedTimer: ReturnType<typeof setTimeout> | null = null;
 
   isLoading = signal(false);
@@ -56,6 +61,38 @@ export class StoreProductDetailComponent implements OnInit, OnDestroy {
   added = signal(false);
   lightboxOpen = signal(false);
   readonly formatMoney = formatMoney;
+
+  constructor() {
+    effect(() => {
+      const p = this.product();
+      if (!p) return;
+      const path = `/tienda/${p.slug}`;
+      const desc = (p.description ?? p.name).trim();
+      const description =
+        desc.length > 155 ? `${desc.slice(0, 152)}…` : desc;
+      const rawImage = primaryMarketplaceImageSrc(p.images);
+      const imageUrl = rawImage
+        ? rawImage.startsWith('http')
+          ? rawImage
+          : this.seo.absoluteAssetUrl(rawImage.replace(/^\//, ''))
+        : undefined;
+      this.seo.applyPage({
+        title: this.i18n.translate('seo.dynamic.productTitle', { name: p.name }),
+        description,
+        keywords: this.i18n.translate('seo.profiles.storeCatalog.keywords'),
+        path,
+        type: 'product',
+        imageUrl,
+        structuredData: productStructuredData({
+          name: p.name,
+          description,
+          path,
+          sku: p.sku,
+          imageUrl,
+        }),
+      });
+    });
+  }
 
   salePriceCents(p: MarketplaceProduct): number {
     return effectiveUnitPriceCents(p);

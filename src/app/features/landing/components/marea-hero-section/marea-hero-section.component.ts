@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,11 +29,25 @@ export class MareaHeroSectionComponent {
   showInlineVideo = input(false);
   videoExpand = output<void>();
 
+  /** Autoplay policy: hero preview always starts muted; user may unmute. */
+  readonly inlineMuted = signal(true);
+  private readonly inlineVideo = viewChild<ElementRef<HTMLVideoElement>>('inlineVideo');
+
   scrollTo(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   onInlineVideoClick(): void {
     this.videoExpand.emit();
+  }
+
+  toggleInlineSound(event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    const video = this.inlineVideo()?.nativeElement;
+    if (!video) return;
+    video.muted = !video.muted;
+    this.inlineMuted.set(video.muted);
+    void video.play().catch(() => {});
   }
 }

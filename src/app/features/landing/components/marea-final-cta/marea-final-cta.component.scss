@@ -8,8 +8,110 @@
 
   &__inner {
     @include marea-container;
-    max-width: 640px;
+    max-width: min(720px, 100%);
     text-align: center;
+  }
+
+  &__form-wrap {
+    --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.45);
+    --mdc-outlined-text-field-hover-outline-color: rgba(255, 255, 255, 0.7);
+    --mdc-outlined-text-field-focus-outline-color: #{$marea-coral};
+    --mat-form-field-container-text-color: #{$marea-blanco};
+    --mat-select-enabled-trigger-text-color: #{$marea-blanco};
+    --mat-form-field-outlined-label-text-color: rgba(255, 255, 255, 0.75);
+    --mat-form-field-outlined-focus-label-text-color: rgba(255, 255, 255, 0.92);
+
+    margin: 0 0 1.75rem;
+    padding: 1.35rem 1.1rem 1.5rem;
+    text-align: left;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  &__form-title {
+    margin: 0 0 0.35rem;
+    text-align: center;
+    @include marea-heading-font;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $marea-blanco;
+  }
+
+  &__form-lead {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-family: $font-marea-body;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  &__form {
+    display: grid;
+    gap: 0.35rem 0.75rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 600px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    width: 100%;
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &__submit {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 0.25rem;
+    min-width: min(280px, 100%);
+    background: $marea-coral !important;
+    color: #fff !important;
+
+    mat-spinner {
+      margin-inline: auto;
+    }
+  }
+
+  &__alert {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-family: $font-marea-body;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: center;
+
+    &--success {
+      background: rgba(37, 211, 102, 0.18);
+      color: #e8fff0;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+
+    &--error {
+      background: rgba(255, 120, 100, 0.15);
+      color: #ffe8e4;
+      border: 1px solid rgba(255, 160, 140, 0.4);
+    }
+  }
+
+  &__retry {
+    margin-top: 0.65rem;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    color: $marea-blanco !important;
   }
 
   &__title {

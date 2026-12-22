@@ -54,16 +54,12 @@
         </article>
 
         @if (showInlineVideo() && videoSrc()) {
-          <button
-            type="button"
-            class="marea-hero__video-inline"
-            (click)="onInlineVideoClick()"
-            [attr.aria-label]="'landing.intro.expandVideo' | transloco"
-          >
+          <div class="marea-hero__video-inline">
             <video
+              #inlineVideo
               class="marea-hero__video-inline-el"
               [src]="videoSrc()"
-              muted
+              [muted]="inlineMuted()"
               loop
               playsinline
               autoplay
@@ -71,10 +67,30 @@
               tabindex="-1"
               aria-hidden="true"
             ></video>
-            <span class="marea-hero__video-inline-badge" aria-hidden="true">
-              <mat-icon>play_circle</mat-icon>
-            </span>
-          </button>
+            <button
+              type="button"
+              class="marea-hero__video-sound"
+              (click)="toggleInlineSound($event)"
+              [attr.aria-label]="'landing.intro.toggleSound' | transloco"
+              [attr.title]="
+                inlineMuted()
+                  ? ('landing.intro.toggleSoundOn' | transloco)
+                  : ('landing.intro.toggleSoundOff' | transloco)
+              "
+            >
+              <mat-icon aria-hidden="true">{{ inlineMuted() ? 'volume_off' : 'volume_up' }}</mat-icon>
+            </button>
+            <button
+              type="button"
+              class="marea-hero__video-expand"
+              (click)="onInlineVideoClick()"
+              [attr.aria-label]="'landing.intro.expandVideo' | transloco"
+            >
+              <span class="marea-hero__video-inline-badge" aria-hidden="true">
+                <mat-icon>play_circle</mat-icon>
+              </span>
+            </button>
+          </div>
         }
 
         <a routerLink="/trace" class="marea-hero__trace">

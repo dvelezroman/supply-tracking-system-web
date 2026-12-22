@@ -2,6 +2,42 @@
   "app": {
     "documentTitle": "Marea Alta — Trazabilidad y origen"
   },
+  "seo": {
+    "fallback": {
+      "consoleDescription": "Consola interna de trazabilidad Marea Alta para operadores de la cadena."
+    },
+    "structured": {
+      "organizationDescription": "Marea Alta produce y comercializa camarón premium del Ecuador con más de 40 años de legado familiar, trazabilidad por lote y origen verificable en El Oro.",
+      "productName": "Camarón premium Marea Alta",
+      "productDescription": "Camarón ecuatoriano natural, sin antibióticos, cloro ni metabisulfito, con trazabilidad completa desde la larva hasta su mesa."
+    },
+    "profiles": {
+      "landing": {
+        "title": "Marea Alta — Camarón premium ecuatoriano con trazabilidad",
+        "description": "Camarón del Ecuador con 40+ años de tradición familiar. Trazabilidad por lote, origen en El Oro, sin antibióticos ni aditivos ocultos. Compre en línea, recetas y consulta el QR del envase.",
+        "keywords": "camarón, camarón ecuatoriano, camarón premium, comprar camarón Ecuador, camarón El Oro, camarón sin antibióticos, camarón trazable, langostino, shrimp Ecuador, exportación camarón, food service camarón"
+      },
+      "storeCatalog": {
+        "title": "Tienda — Comprar camarón Marea Alta en línea",
+        "description": "Compre camarón premium Marea Alta: presentaciones para hogar y food service, tallas de mercado y envío coordinado con el equipo.",
+        "keywords": "comprar camarón, tienda camarón Ecuador, camarón premium online, camarón Marea Alta, pedido camarón"
+      },
+      "recipesSearch": {
+        "title": "Recetas con camarón — Marea Alta",
+        "description": "Recetas con camarón ecuatoriano: entradas, platos fuertes y cócteles. Inspírese con Marea Alta y cocine con producto trazable.",
+        "keywords": "recetas camarón, recetas con langostino, cocinar camarón, camarón ecuatoriano recetas, shrimp recipes"
+      },
+      "traceLookup": {
+        "title": "Consultar trazabilidad del camarón — QR Marea Alta",
+        "description": "Escanee el QR del empaque o ingrese los datos de la etiqueta para ver origen, especificaciones e historial verificado del lote de camarón Marea Alta.",
+        "keywords": "trazabilidad camarón, QR camarón, origen camarón, lote camarón Marea Alta"
+      }
+    },
+    "dynamic": {
+      "recipeTitle": "{{name}} · Receta con camarón | Marea Alta",
+      "productTitle": "{{name}} · Comprar camarón | Marea Alta"
+    }
+  },
   "pwa": {
     "installMessage": "¿Deseas instalar la app para acceso rápido desde tu dispositivo?",
     "installIosHint": "¿Deseas instalar la app? Toca Compartir y luego Añadir a pantalla de inicio.",
@@ -293,6 +329,20 @@
         "menuImageAlt":
           "Menú de restaurante frente al mar con códigos QR junto a platos de mariscos — trazabilidad en la carta",
         "subtitle": "Compre en la tienda, explore recetas con Mary, escríbanos por WhatsApp — o verifique un lote con el QR del envase.",
+        "formTitle": "Solicite información",
+        "formLead": "Cuéntenos sobre su negocio y le respondemos con opciones de surtido y trazabilidad.",
+        "name": "Nombre",
+        "email": "Correo",
+        "phone": "Teléfono / WhatsApp",
+        "interest": "Tipo de cliente",
+        "interestRetail": "Consumidor / retail",
+        "interestRestaurant": "Restaurante / food service",
+        "interestWholesale": "Mayorista / distribución",
+        "message": "Mensaje (opcional)",
+        "submit": "Enviar solicitud",
+        "success": "Gracias — recibimos su mensaje. Le contactaremos pronto.",
+        "error": "No pudimos enviar el formulario en este momento. Use WhatsApp o intente de nuevo.",
+        "retry": "Reintentar",
         "shop": "Ir a la tienda",
         "recipes": "Ver recetas",
         "whatsapp": "Escríbanos por WhatsApp",

@@ -3,6 +3,7 @@
 // Mobile-first: base = phone; enhance at min-width breakpoints.
 
 .landing {
+  scroll-behavior: smooth;
   min-height: 100%;
   min-height: 100dvh;
   display: flex;

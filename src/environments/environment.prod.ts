@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
+  publicSiteUrl: 'https://www.marea-alta.ec',
+  googleAnalyticsMeasurementId: '',
   apiBase: 'https://supply-tracking-system-api.porto-rockcity-app.com/api/v0',
   labelLogoUrl: '',
   /** Local Marea Alta logo when labelLogoUrl cannot be loaded. */

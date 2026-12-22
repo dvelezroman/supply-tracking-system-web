@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+Allow: /tienda
+Allow: /recetas
+Allow: /trace
+
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /products
+Disallow: /marketplace
+Disallow: /recipes
+Disallow: /actors
+Disallow: /restaurants
+Disallow: /lots
+Disallow: /traceability
+Disallow: /users
+Disallow: /tienda/carrito
+Disallow: /tienda/checkout
+Disallow: /tienda/pago
+Disallow: /tienda/paypal
+Disallow: /tienda/pedido
+Disallow: /trace/
+
+Sitemap: https://www.marea-alta.ec/sitemap.xml

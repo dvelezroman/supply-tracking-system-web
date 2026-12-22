@@ -73,6 +73,25 @@ test.describe('Landing Marea Alta', () => {
     await expect(inline).toBeVisible();
   });
 
+  test('phase 3 social proof and final CTA', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await expect(page.locator('#marea-testimonials')).toBeVisible();
+    await expect(page.locator('#marea-cta')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Historias en mesa|Stories at the table/i })).toBeVisible();
+
+    const valuesBox = await page.locator('#marea-values').boundingBox();
+    const testimonialsBox = await page.locator('#marea-testimonials').boundingBox();
+    const ctaBox = await page.locator('#marea-cta').boundingBox();
+    expect(valuesBox!.y).toBeLessThan(testimonialsBox!.y);
+    expect(testimonialsBox!.y).toBeLessThan(ctaBox!.y);
+
+    await expect(page.getByText(/Solicite información|Request information/i)).toBeVisible();
+    await page.getByRole('link', { name: /Verificar código|Verify lot/i }).click();
+    await expect(page).toHaveURL(/\/trace/);
+  });
+
   test('desktop nav links reach public routes', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');

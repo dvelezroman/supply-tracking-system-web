@@ -7,6 +7,7 @@ export const RECIPES_PUBLIC_ROUTES: Routes = [
       import('./recipe-search/recipe-search.component').then(
         (m) => m.RecipeSearchComponent,
       ),
+    data: { seo: { profile: 'recipesSearch' } },
   },
   {
     path: ':slug',

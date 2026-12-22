@@ -1,16 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { MatIconModule } from '@angular/material/icon';
+
+export type MareaValueIconId =
+  | 'shield'
+  | 'droplet'
+  | 'sparkle'
+  | 'trace'
+  | 'verified'
+  | 'flavor'
+  | 'package';
 
 @Component({
   selector: 'app-marea-values-grid',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, MatIconModule],
+  imports: [TranslocoPipe],
   templateUrl: './marea-values-grid.component.html',
   styleUrl: './marea-values-grid.component.scss',
 })
 export class MareaValuesGridComponent {
-  readonly nonNegIcons = ['vaccines', 'water_drop', 'opacity'] as const;
-  readonly diffIcons = ['auto_awesome', 'verified', 'restaurant', 'inventory_2'] as const;
+  readonly nonNegIcons: MareaValueIconId[] = ['shield', 'droplet', 'sparkle'];
+  readonly diffIcons: MareaValueIconId[] = ['trace', 'verified', 'flavor', 'package'];
 }

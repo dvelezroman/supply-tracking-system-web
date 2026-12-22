@@ -3,42 +3,52 @@
     <h2 id="marea-nonneg-title" class="marea-values__title">{{ 'landing.marea.nonNegotiables.title' | transloco }}</h2>
     <p class="marea-values__intro">{{ 'landing.marea.nonNegotiables.lead' | transloco }}</p>
     <div class="marea-values__grid marea-values__grid--three">
-      <article class="marea-values__card marea-values__card--deep">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ nonNegIcons[0] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.nonNegotiables.n1Title' | transloco }}</h3>
-        <p class="marea-values__risk">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.riskLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n1Risk' | transloco }}
-        </p>
-        <p class="marea-values__path">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.pathLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n1Path' | transloco }}
-        </p>
-      </article>
-      <article class="marea-values__card marea-values__card--deep">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ nonNegIcons[1] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.nonNegotiables.n2Title' | transloco }}</h3>
-        <p class="marea-values__risk">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.riskLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n2Risk' | transloco }}
-        </p>
-        <p class="marea-values__path">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.pathLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n2Path' | transloco }}
-        </p>
-      </article>
-      <article class="marea-values__card marea-values__card--deep">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ nonNegIcons[2] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.nonNegotiables.n3Title' | transloco }}</h3>
-        <p class="marea-values__risk">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.riskLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n3Risk' | transloco }}
-        </p>
-        <p class="marea-values__path">
-          <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.pathLabel' | transloco }}</span>
-          {{ 'landing.marea.nonNegotiables.n3Path' | transloco }}
-        </p>
-      </article>
+      @for (icon of nonNegIcons; track icon; let i = $index) {
+        <article class="marea-values__card marea-values__card--deep">
+          <span class="marea-values__icon" aria-hidden="true">
+            @switch (icon) {
+              @case ('shield') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              }
+              @case ('droplet') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 3c3.5 4.8 6 8.2 6 11.5a6 6 0 11-12 0C6 11.2 8.5 7.8 12 3z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              }
+              @case ('sparkle') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              }
+            }
+          </span>
+          <h3 class="marea-values__card-title">
+            {{ ('landing.marea.nonNegotiables.n' + (i + 1) + 'Title') | transloco }}
+          </h3>
+          <p class="marea-values__risk">
+            <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.riskLabel' | transloco }}</span>
+            {{ ('landing.marea.nonNegotiables.n' + (i + 1) + 'Risk') | transloco }}
+          </p>
+          <p class="marea-values__path">
+            <span class="marea-values__label">{{ 'landing.marea.nonNegotiables.pathLabel' | transloco }}</span>
+            {{ ('landing.marea.nonNegotiables.n' + (i + 1) + 'Path') | transloco }}
+          </p>
+        </article>
+      }
     </div>
   </div>
 
@@ -46,26 +56,58 @@
     <h2 id="marea-diff-title" class="marea-values__title">{{ 'landing.marea.differentiation.title' | transloco }}</h2>
     <p class="marea-values__intro">{{ 'landing.marea.differentiation.lead' | transloco }}</p>
     <div class="marea-values__grid">
-      <article class="marea-values__card">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ diffIcons[0] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.differentiation.d1Title' | transloco }}</h3>
-        <p class="marea-values__desc">{{ 'landing.marea.differentiation.d1Desc' | transloco }}</p>
-      </article>
-      <article class="marea-values__card">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ diffIcons[1] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.differentiation.d2Title' | transloco }}</h3>
-        <p class="marea-values__desc">{{ 'landing.marea.differentiation.d2Desc' | transloco }}</p>
-      </article>
-      <article class="marea-values__card">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ diffIcons[2] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.differentiation.d3Title' | transloco }}</h3>
-        <p class="marea-values__desc">{{ 'landing.marea.differentiation.d3Desc' | transloco }}</p>
-      </article>
-      <article class="marea-values__card">
-        <mat-icon class="marea-values__icon" aria-hidden="true">{{ diffIcons[3] }}</mat-icon>
-        <h3 class="marea-values__card-title">{{ 'landing.marea.differentiation.d4Title' | transloco }}</h3>
-        <p class="marea-values__desc">{{ 'landing.marea.differentiation.d4Desc' | transloco }}</p>
-      </article>
+      @for (icon of diffIcons; track icon; let i = $index) {
+        <article class="marea-values__card">
+          <span class="marea-values__icon" aria-hidden="true">
+            @switch (icon) {
+              @case ('trace') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              }
+              @case ('verified') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8.5 12.2l2.3 2.3L16 9"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M4 6.5l2-1 2-3.5 4 1.2L16 2l2 3.5 2 1-.6 2.2 1.2 4-3.2 2.5.2 3.7-3.5 1.4-2.2 2.7-2.2-2.7-3.5-1.4.2-3.7L3.4 12.7 4 10.5 4 6.5z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              }
+              @case ('flavor') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M6 14c0-3.3 2.7-8 6-8s6 4.7 6 8a6 6 0 01-12 0z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M12 6V4M8 7l-1.2-1.2M16 7l1.2-1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              }
+              @case ('package') {
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 8l8-4 8 4v8l-8 4-8-4V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M12 4v16M4 8l8 4 8-4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                </svg>
+              }
+            }
+          </span>
+          <h3 class="marea-values__card-title">
+            {{ ('landing.marea.differentiation.d' + (i + 1) + 'Title') | transloco }}
+          </h3>
+          <p class="marea-values__desc">{{ ('landing.marea.differentiation.d' + (i + 1) + 'Desc') | transloco }}</p>
+        </article>
+      }
     </div>
   </div>
 </section>

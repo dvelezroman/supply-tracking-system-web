@@ -14,6 +14,80 @@
       />
     </figure>
     <p class="marea-final__subtitle">{{ 'landing.marea.finalCta.subtitle' | transloco }}</p>
+
+    <div class="marea-final__form-wrap">
+      <h3 class="marea-final__form-title">{{ 'landing.marea.finalCta.formTitle' | transloco }}</h3>
+      <p class="marea-final__form-lead">{{ 'landing.marea.finalCta.formLead' | transloco }}</p>
+
+      @switch (submitState()) {
+        @case ('success') {
+          <p class="marea-final__alert marea-final__alert--success" role="status">
+            {{ 'landing.marea.finalCta.success' | transloco }}
+          </p>
+        }
+        @case ('error') {
+          <div class="marea-final__alert marea-final__alert--error" role="alert">
+            <p>{{ 'landing.marea.finalCta.error' | transloco }}</p>
+            <button type="button" mat-stroked-button class="marea-final__retry" (click)="retrySubmit()">
+              {{ 'landing.marea.finalCta.retry' | transloco }}
+            </button>
+          </div>
+        }
+      }
+
+      @if (submitState() !== 'success') {
+        <form class="marea-final__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="marea-final__honeypot" aria-hidden="true">
+            <input type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <mat-form-field appearance="outline" class="marea-final__field">
+            <mat-label>{{ 'landing.marea.finalCta.name' | transloco }}</mat-label>
+            <input matInput formControlName="name" autocomplete="name" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="marea-final__field">
+            <mat-label>{{ 'landing.marea.finalCta.email' | transloco }}</mat-label>
+            <input matInput type="email" formControlName="email" autocomplete="email" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="marea-final__field">
+            <mat-label>{{ 'landing.marea.finalCta.phone' | transloco }}</mat-label>
+            <input matInput type="tel" formControlName="phone" autocomplete="tel" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="marea-final__field">
+            <mat-label>{{ 'landing.marea.finalCta.interest' | transloco }}</mat-label>
+            <mat-select formControlName="interest">
+              @for (opt of interestOptions; track opt) {
+                <mat-option [value]="opt">
+                  {{ interestLabelKey[opt] | transloco }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="marea-final__field marea-final__field--full">
+            <mat-label>{{ 'landing.marea.finalCta.message' | transloco }}</mat-label>
+            <textarea matInput rows="3" formControlName="message"></textarea>
+          </mat-form-field>
+
+          <button
+            type="submit"
+            mat-flat-button
+            class="marea-final__submit"
+            [disabled]="submitState() === 'loading'"
+          >
+            @if (submitState() === 'loading') {
+              <mat-spinner diameter="22" />
+            } @else {
+              {{ 'landing.marea.finalCta.submit' | transloco }}
+            }
+          </button>
+        </form>
+      }
+    </div>
+
     <div class="marea-final__actions">
       <a mat-flat-button routerLink="/recetas" class="marea-final__shop">
         <mat-icon>menu_book</mat-icon>
@@ -39,10 +113,10 @@
         </span>
         {{ 'landing.marea.finalCta.whatsapp' | transloco }}
       </a>
-      <button type="button" mat-stroked-button class="marea-final__lookup" (click)="scrollTo('diagram-consumer-title')">
+      <a mat-stroked-button routerLink="/trace" class="marea-final__lookup">
         <mat-icon>qr_code_scanner</mat-icon>
         {{ 'landing.marea.finalCta.lookup' | transloco }}
-      </button>
+      </a>
     </div>
   </div>
 </section>

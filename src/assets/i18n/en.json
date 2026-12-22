@@ -2,6 +2,42 @@
   "app": {
     "documentTitle": "Marea Alta — Traceability & origin"
   },
+  "seo": {
+    "fallback": {
+      "consoleDescription": "Marea Alta internal supply-chain console for authorized operators."
+    },
+    "structured": {
+      "organizationDescription": "Marea Alta produces and sells premium Ecuadorian shrimp with 40+ years of family heritage, lot-level traceability, and verified origin in El Oro province.",
+      "productName": "Marea Alta premium shrimp",
+      "productDescription": "Natural Ecuadorian shrimp, free of antibiotics, chlorine, and metabisulfite, with full traceability from larvae to your table."
+    },
+    "profiles": {
+      "landing": {
+        "title": "Marea Alta — Premium Ecuadorian shrimp with traceability",
+        "description": "Ecuador shrimp with 40+ years of family tradition. Lot traceability, El Oro origin, no antibiotics or hidden additives. Shop online, recipes, and scan your package QR.",
+        "keywords": "shrimp, Ecuadorian shrimp, premium shrimp, buy shrimp Ecuador, El Oro shrimp, antibiotic-free shrimp, traceable shrimp, langostino, Ecuador shrimp export, food service shrimp"
+      },
+      "storeCatalog": {
+        "title": "Shop — Buy Marea Alta shrimp online",
+        "description": "Buy premium Marea Alta shrimp: retail and food-service grades, market sizes, fulfillment coordinated with our team.",
+        "keywords": "buy shrimp, shrimp shop Ecuador, premium shrimp online, Marea Alta shrimp, order shrimp"
+      },
+      "recipesSearch": {
+        "title": "Shrimp recipes — Marea Alta",
+        "description": "Shrimp recipes from Ecuador: appetizers, mains, and cocktails. Cook with traceable Marea Alta shrimp.",
+        "keywords": "shrimp recipes, langostino recipes, how to cook shrimp, Ecuadorian shrimp recipes"
+      },
+      "traceLookup": {
+        "title": "Shrimp traceability lookup — Marea Alta QR",
+        "description": "Scan your package QR or enter label details to see verified origin, specs, and timeline for your Marea Alta shrimp lot.",
+        "keywords": "shrimp traceability, shrimp QR, shrimp origin, Marea Alta lot lookup"
+      }
+    },
+    "dynamic": {
+      "recipeTitle": "{{name}} · Shrimp recipe | Marea Alta",
+      "productTitle": "{{name}} · Buy shrimp | Marea Alta"
+    }
+  },
   "pwa": {
     "installMessage": "Would you like to install the app for quick access from your device?",
     "installIosHint": "Would you like to install the app? Tap Share, then Add to Home Screen.",
@@ -293,6 +329,20 @@
         "menuImageAlt":
           "Restaurant menu card with QR codes next to seafood dishes at an oceanfront table—traceability on the menu",
         "subtitle": "Shop online, browse recipes with Mary, message us on WhatsApp—or verify a lot with the QR on the package.",
+        "formTitle": "Request information",
+        "formLead": "Tell us about your business and we’ll follow up with supply and traceability options.",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone / WhatsApp",
+        "interest": "Customer type",
+        "interestRetail": "Consumer / retail",
+        "interestRestaurant": "Restaurant / food service",
+        "interestWholesale": "Wholesale / distribution",
+        "message": "Message (optional)",
+        "submit": "Send request",
+        "success": "Thank you—we received your message and will be in touch soon.",
+        "error": "We couldn’t send the form right now. Use WhatsApp or try again.",
+        "retry": "Try again",
         "shop": "Go to shop",
         "recipes": "Browse recipes",
         "whatsapp": "Message us on WhatsApp",

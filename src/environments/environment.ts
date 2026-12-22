@@ -1,5 +1,9 @@
 export const environment = {
   production: false,
+  /** Canonical origin for SEO (no trailing slash). */
+  publicSiteUrl: 'http://localhost:4200',
+  /** Google Analytics 4 measurement ID (empty = disabled). */
+  googleAnalyticsMeasurementId: '',
   /** Same path as Nest `API_PREFIX`/`API_VERSION` (default `api/v0`). Use relative URL so `ng serve` proxy works. */
   apiBase: 'http://localhost:3000/api/v0',
   labelLogoUrl: '',
