@@ -189,15 +189,13 @@
             </mat-card-header>
             <mat-card-content>
               <div class="origin-map-card__map-wrap">
-                <iframe
-                  class="origin-map-card__map"
-                  [src]="originMapEmbedUrl(map.mapEmbedUrl)"
-                  width="640"
-                  height="280"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  [title]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
-                ></iframe>
+                <app-public-trace-origin-leaflet
+                  [centerLat]="map.centerLat"
+                  [centerLon]="map.centerLon"
+                  [zoom]="map.zoom"
+                  [markers]="map.markers"
+                  [ariaLabel]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
+                />
                 <a
                   class="origin-map-card__cta"
                   [href]="map.openMapUrl"

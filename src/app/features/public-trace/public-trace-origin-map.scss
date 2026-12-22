@@ -14,10 +14,8 @@
   &__map {
     display: block;
     width: 100%;
-    height: auto;
-    vertical-align: middle;
-    border: 0;
-    aspect-ratio: 640 / 280;
+    height: 280px;
+    z-index: 0;
   }
 
   &__cta {

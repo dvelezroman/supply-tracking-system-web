@@ -8,7 +8,6 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { DatePipe, DecimalPipe, isPlatformBrowser } from '@angular/common';
-import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -30,6 +29,7 @@ import { PublicBrandingService } from '../../core/services/public-branding.servi
 import type { EventType } from '../../core/models/traceability.model';
 import { buildTraceJourneyStages, publicTraceEventIcon } from './public-trace-journey';
 import { buildOriginMapView } from './public-trace-origin-map.util';
+import { PublicTraceOriginLeafletComponent } from './public-trace-origin-leaflet.component';
 import {
   harvestDaysSince,
   harvestInsightKind,
@@ -66,6 +66,7 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     MatTooltipModule,
     MatExpansionModule,
     MatSnackBarModule,
+    PublicTraceOriginLeafletComponent,
   ],
   templateUrl: './public-trace.component.html',
   styleUrls: ['./public-trace.component.scss', './public-trace-origin-map.scss'],
@@ -80,7 +81,6 @@ export class PublicTraceComponent implements OnInit {
   private transloco = inject(TranslocoService);
   private snackBar = inject(MatSnackBar);
   private platformId = inject(PLATFORM_ID);
-  private sanitizer = inject(DomSanitizer);
   protected branding = inject(PublicBrandingService);
 
   isLoading = signal(true);
@@ -161,10 +161,6 @@ export class PublicTraceComponent implements OnInit {
 
   eventIcon(type: string): string {
     return publicTraceEventIcon(type as EventType);
-  }
-
-  originMapEmbedUrl(embedUrl: string): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
   }
 
   originMap(t: PublicTraceResponse) {
