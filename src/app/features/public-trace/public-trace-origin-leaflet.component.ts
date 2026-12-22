@@ -40,19 +40,19 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
     const L = leaflet.default;
 
     const el = this.mapHost.nativeElement;
-    const compactViewport = window.matchMedia('(max-width: 599px)').matches;
 
     this.map = L.map(el, {
       center: [this.centerLat, this.centerLon],
       zoom: this.zoom,
+      dragging: false,
+      touchZoom: false,
+      doubleClickZoom: false,
       scrollWheelZoom: false,
+      boxZoom: false,
+      keyboard: false,
       attributionControl: false,
       zoomControl: false,
     });
-
-    if (!compactViewport) {
-      L.control.zoom({ position: 'topleft' }).addTo(this.map);
-    }
 
     L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(this.map);
 
@@ -79,7 +79,12 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
       this.map.fitBounds(bounds.pad(0.08), { maxZoom: 16 });
     }
 
-    const syncSize = () => this.map?.invalidateSize();
+    this.lockMapView();
+
+    const syncSize = () => {
+      this.map?.invalidateSize();
+      this.lockMapView();
+    };
     setTimeout(syncSize, 0);
     requestAnimationFrame(syncSize);
 
@@ -92,5 +97,20 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
     this.resizeObs = null;
     this.map?.remove();
     this.map = null;
+  }
+
+  /** Vista fija: solo lectura; navegación completa vía enlace externo. */
+  private lockMapView(): void {
+    if (!this.map) return;
+    const map = this.map;
+    const zoom = map.getZoom();
+    map.setMinZoom(zoom);
+    map.setMaxZoom(zoom);
+    map.dragging.disable();
+    map.touchZoom.disable();
+    map.doubleClickZoom.disable();
+    map.scrollWheelZoom.disable();
+    map.boxZoom.disable();
+    map.keyboard.disable();
   }
 }

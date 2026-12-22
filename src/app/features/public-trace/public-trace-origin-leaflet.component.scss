@@ -9,17 +9,8 @@
   .leaflet-container {
     font-family: inherit;
     background: var(--st-surface-elevated, #e8edf2);
-  }
-
-  .leaflet-control-zoom {
-    border: none;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-  }
-
-  .leaflet-control-zoom a {
-    width: 30px;
-    height: 30px;
-    line-height: 30px;
+    cursor: default;
+    touch-action: none;
   }
 
   .leaflet-control-attribution {
@@ -36,10 +27,6 @@
   }
 
   @media (max-width: 599px) {
-    .leaflet-control-zoom {
-      display: none;
-    }
-
     .leaflet-control-attribution {
       max-width: min(70%, 9.5rem);
       font-size: 8px;
