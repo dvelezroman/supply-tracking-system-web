@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -8,18 +9,28 @@ import {
 import { companionWebpUrl } from '../../landing-image-sources';
 import { resolveMareaLandingImageFallback } from '../../marea-landing-images';
 
+export type LandingPictureFit =
+  | 'intrinsic'
+  | 'cover'
+  | 'contain'
+  | 'frame'
+  | 'thumb'
+  | 'avatar'
+  | 'trace-card';
+
 @Component({
   selector: 'app-landing-picture',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [
-    `
-      :host,
-      picture {
-        display: contents;
-      }
-    `,
-  ],
+  styleUrl: './landing-picture.component.scss',
+  host: {
+    '[class.landing-picture--fill]': 'fillContainer()',
+    '[class]': 'fitHostClass()',
+    '[style.--lp-aspect-ratio]': 'aspectRatio()',
+    '[style.--lp-max-height]': 'maxHeight()',
+    '[style.--lp-max-width]': 'maxWidth()',
+    '[style.--lp-object-position]': 'objectPosition()',
+  },
   template: `
     @if (webpSrc(); as webp) {
       <picture>
@@ -62,11 +73,22 @@ export class LandingPictureComponent {
   readonly fetchPriority = input<'high' | 'low' | 'auto' | null>(null);
   readonly decoding = input<'async' | 'auto' | 'sync' | null>('async');
 
+  /** How the image fits its slot (styles live on this component — not parent SCSS). */
+  readonly fit = input<LandingPictureFit>('intrinsic');
+  /** Fill an absolute-positioned media layer (hero). */
+  readonly fillContainer = input(false, { transform: booleanAttribute });
+  readonly aspectRatio = input<string | null>(null);
+  readonly maxHeight = input<string | null>(null);
+  readonly maxWidth = input<string | null>(null);
+  readonly objectPosition = input<string | null>(null);
+
   private readonly resolvedSrc = signal<string | null>(null);
   private fallbackUsed = false;
 
   readonly displaySrc = computed(() => this.resolvedSrc() ?? this.src());
   readonly webpSrc = computed(() => companionWebpUrl(this.displaySrc()));
+
+  readonly fitHostClass = computed(() => `landing-picture--fit-${this.fit()}`);
 
   onImgError(): void {
     if (this.fallbackUsed) return;

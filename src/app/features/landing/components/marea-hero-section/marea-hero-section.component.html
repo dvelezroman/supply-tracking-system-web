@@ -2,9 +2,14 @@
   <div class="marea-hero__media" aria-hidden="true">
     <app-landing-picture
       class="marea-hero__photo"
+      fillContainer
+      fit="cover"
+      objectPosition="center 38%"
       [src]="img.heroBackground"
       fallbackKey="heroBackground"
       [alt]="'landing.marea.images.heroBg' | transloco"
+      width="1920"
+      height="1080"
       loading="eager"
       fetchPriority="high"
     />
