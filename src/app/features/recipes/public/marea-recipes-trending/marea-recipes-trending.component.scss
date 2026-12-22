@@ -27,7 +27,7 @@
     @include marea-heading-font;
     font-size: clamp(1.45rem, 3vw, 1.9rem);
     font-weight: 700;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
   }
 
   &__lead {
@@ -36,7 +36,7 @@
     font-family: $font-marea-body;
     font-size: 0.98rem;
     line-height: 1.55;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
   }
 
   &__all {
@@ -147,6 +147,6 @@
     margin: 0;
     padding: 2rem 0;
     text-align: center;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
   }
 }

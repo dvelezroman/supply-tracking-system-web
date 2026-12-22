@@ -43,7 +43,7 @@
     font-size: clamp(1.5rem, 4vw, 2.25rem);
     font-weight: 700;
     line-height: 1.15;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -88,8 +88,9 @@
     li {
       padding: 0.35rem 0.65rem;
       border-radius: 999px;
-      background: rgba(0, 0, 114, 0.08);
-      color: $marea-azul-profundo;
+      border: 1px solid var(--marea-badge-border, transparent);
+      background: var(--marea-badge-bg, rgba(0, 0, 114, 0.08));
+      color: var(--marea-badge-fg, #{$marea-azul-profundo});
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -99,7 +100,7 @@
   &__export-note {
     margin: 0 0 1.25rem;
     font-weight: 600;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
     max-width: 32ch;
   }
 
