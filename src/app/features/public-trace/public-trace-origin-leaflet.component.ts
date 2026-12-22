@@ -31,6 +31,7 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
 
   private platformId = inject(PLATFORM_ID);
   private map: LeafletMap | null = null;
+  private resizeObs: ResizeObserver | null = null;
 
   async ngAfterViewInit(): Promise<void> {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -39,12 +40,21 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
     const L = leaflet.default;
 
     const el = this.mapHost.nativeElement;
+    const compactViewport = window.matchMedia('(max-width: 599px)').matches;
+
     this.map = L.map(el, {
       center: [this.centerLat, this.centerLon],
       zoom: this.zoom,
-      scrollWheelZoom: true,
-      attributionControl: true,
+      scrollWheelZoom: false,
+      attributionControl: false,
+      zoomControl: false,
     });
+
+    if (!compactViewport) {
+      L.control.zoom({ position: 'topleft' }).addTo(this.map);
+    }
+
+    L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(this.map);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -53,7 +63,7 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
 
     for (const m of this.markers) {
       L.circleMarker([m.lat, m.lon], {
-        radius: 9,
+        radius: 7,
         color: '#b71c1c',
         weight: 2,
         fillColor: '#c62828',
@@ -61,15 +71,25 @@ export class PublicTraceOriginLeafletComponent implements AfterViewInit, OnDestr
       }).addTo(this.map);
     }
 
-    if (this.markers.length > 1) {
+    if (this.markers.length === 1) {
+      const [m] = this.markers;
+      this.map.setView([m.lat, m.lon], this.zoom, { animate: false });
+    } else if (this.markers.length > 1) {
       const bounds = L.latLngBounds(this.markers.map((m) => [m.lat, m.lon] as [number, number]));
-      this.map.fitBounds(bounds.pad(0.25));
+      this.map.fitBounds(bounds.pad(0.08), { maxZoom: 16 });
     }
 
-    setTimeout(() => this.map?.invalidateSize(), 0);
+    const syncSize = () => this.map?.invalidateSize();
+    setTimeout(syncSize, 0);
+    requestAnimationFrame(syncSize);
+
+    this.resizeObs = new ResizeObserver(() => syncSize());
+    this.resizeObs.observe(el);
   }
 
   ngOnDestroy(): void {
+    this.resizeObs?.disconnect();
+    this.resizeObs = null;
     this.map?.remove();
     this.map = null;
   }

@@ -203,7 +203,9 @@
                   rel="noopener noreferrer"
                 >
                   <mat-icon>open_in_new</mat-icon>
-                  {{ 'publicTrace.originMapOpen' | transloco }}
+                  <span class="origin-map-card__cta-label">{{
+                    'publicTrace.originMapOpen' | transloco
+                  }}</span>
                 </a>
               </div>
               @if (map.markers.length) {

@@ -37,17 +37,25 @@ function centerOf(markers: OriginMapMarker[]): { lat: number; lon: number } {
 }
 
 function zoomForSpread(markers: OriginMapMarker[]): number {
-  if (markers.length <= 1) return 11;
+  if (markers.length <= 1) return 15;
   const lats = markers.map((m) => m.lat);
   const lons = markers.map((m) => m.lon);
   const span = Math.max(
     Math.abs(Math.max(...lats) - Math.min(...lats)),
     Math.abs(Math.max(...lons) - Math.min(...lons)),
   );
-  if (span > 0.8) return 8;
-  if (span > 0.25) return 9;
-  if (span > 0.08) return 10;
-  return 11;
+  if (span > 0.8) return 9;
+  if (span > 0.25) return 11;
+  if (span > 0.08) return 13;
+  return 15;
+}
+
+function zoomForMarkers(markers: OriginMapMarker[], farmCoordSource: FarmCoordSource): number {
+  if (markers.length === 0) return 11;
+  if (markers.length === 1) {
+    return farmCoordSource === 'generic' ? 11 : 15;
+  }
+  return zoomForSpread(markers);
 }
 
 function farmHasCoords(
@@ -98,7 +106,7 @@ export function buildOriginMapView(params: {
   const genericFarmReference = farmCoordSource === 'generic' ? GENERIC_FARM_ORIGIN : null;
 
   const center = markers.length > 0 ? centerOf(markers) : GENERIC_FARM_ORIGIN;
-  const zoom = markers.length > 0 ? zoomForSpread(markers) : 11;
+  const zoom = zoomForMarkers(markers, farmCoordSource);
 
   const query = farmPrecise
     ? `${params.farmLat},${params.farmLon}`

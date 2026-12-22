@@ -1,1 +1,56 @@
 @import 'leaflet/dist/leaflet.css';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep {
+  .leaflet-container {
+    font-family: inherit;
+    background: var(--st-surface-elevated, #e8edf2);
+  }
+
+  .leaflet-control-zoom {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  }
+
+  .leaflet-control-zoom a {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .leaflet-control-attribution {
+    font-size: 9px;
+    line-height: 1.25;
+    padding: 2px 5px;
+    margin: 0 !important;
+    background: rgba(255, 255, 255, 0.82) !important;
+    border-radius: 4px 0 0 0;
+    max-width: min(62%, 11rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 599px) {
+    .leaflet-control-zoom {
+      display: none;
+    }
+
+    .leaflet-control-attribution {
+      max-width: min(70%, 9.5rem);
+      font-size: 8px;
+    }
+
+    .leaflet-bottom {
+      bottom: 2px;
+    }
+
+    .leaflet-left {
+      left: 2px;
+    }
+  }
+}
