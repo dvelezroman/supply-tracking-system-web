@@ -37,6 +37,17 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline">
+          <mat-label>{{ 'actors.form.latitude' | transloco }}</mat-label>
+          <input matInput type="number" step="any" formControlName="latitude" />
+          <mat-hint>{{ 'actors.form.geoHint' | transloco }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'actors.form.longitude' | transloco }}</mat-label>
+          <input matInput type="number" step="any" formControlName="longitude" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
           <mat-label>{{ 'actors.form.contact' | transloco }}</mat-label>
           <input matInput formControlName="contact" [placeholder]="'actors.form.contactPlaceholder' | transloco" />
         </mat-form-field>

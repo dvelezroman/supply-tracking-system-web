@@ -87,6 +87,7 @@ export class TraceLookupComponent implements OnInit {
 
   readonly empaqueImage = MareaBrandAssets.empaque;
   readonly empaqueLabelDetail = MareaBrandAssets.empaqueLabelDetail;
+  readonly traceLabelLotStrip = MareaBrandAssets.traceLabelLotStrip;
   readonly labelGuideSampleCode = 'P1-0726-PD-IQF';
 
   readonly harvestMonths = Array.from({ length: 12 }, (_, i) => i + 1);

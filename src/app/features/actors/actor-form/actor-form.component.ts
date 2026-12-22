@@ -20,7 +20,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ActorsService } from '../services/actors.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { SnackbarService } from '../../../core/services/snackbar.service';
-import type { ActorType } from '../../../core/models/actor.model';
+import type { ActorType, CreateActorPayload } from '../../../core/models/actor.model';
 
 @Component({
   selector: 'app-actor-form',
@@ -71,6 +71,8 @@ export class ActorFormComponent implements OnInit {
     name: ['', Validators.required],
     type: ['' as ActorType, Validators.required],
     location: [''],
+    latitude: [null as number | null],
+    longitude: [null as number | null],
     contact: [''],
   });
 
@@ -90,7 +92,15 @@ export class ActorFormComponent implements OnInit {
   onSubmit(): void {
     if (this.form.invalid) return;
     this.isSaving.set(true);
-    const payload = this.form.getRawValue() as any;
+    const raw = this.form.getRawValue();
+    const payload: CreateActorPayload = {
+      name: raw.name!,
+      type: raw.type!,
+      location: raw.location || undefined,
+      contact: raw.contact || undefined,
+      latitude: raw.latitude == null ? null : Number(raw.latitude),
+      longitude: raw.longitude == null ? null : Number(raw.longitude),
+    };
 
     const request$ = this.isEditMode()
       ? this.actorsService.update(this.id!, payload)

@@ -72,11 +72,23 @@
 
   @if (trace(); as t) {
     <div class="trace-content">
-      @if (t.restaurant) {
-        <p class="restaurant-menu-banner">
-          <mat-icon>restaurant</mat-icon>
-          {{ 'publicTrace.menuTraceFor' | transloco: { name: t.restaurant.name } }}
-        </p>
+      @if (t.restaurant; as venue) {
+        <section class="trace-restaurant-hero" aria-labelledby="trace-restaurant-title">
+          <div class="trace-restaurant-hero__icon" aria-hidden="true">
+            <mat-icon>restaurant_menu</mat-icon>
+          </div>
+          <div class="trace-restaurant-hero__body">
+            <p class="trace-restaurant-hero__kicker">{{ 'publicTrace.restaurantKicker' | transloco }}</p>
+            <h2 id="trace-restaurant-title" class="trace-restaurant-hero__title">{{ venue.name }}</h2>
+            <p class="trace-restaurant-hero__lead">
+              {{ 'publicTrace.restaurantHeroLead' | transloco: { lot: t.lot.lotCode } }}
+            </p>
+            <button type="button" mat-flat-button color="primary" class="trace-restaurant-hero__share" (click)="shareTrace(t)">
+              <mat-icon>ios_share</mat-icon>
+              {{ 'publicTrace.restaurantShare' | transloco }}
+            </button>
+          </div>
+        </section>
       }
       @if (t.restaurantDeliveryPending) {
         <div class="trace-pending-banner" role="status">
@@ -196,6 +208,22 @@
                   {{ 'publicTrace.originMapOpen' | transloco }}
                 </span>
               </a>
+              @if (map.usesPreciseCoords) {
+                <ul class="origin-map-card__legend">
+                  <li>
+                    <span class="origin-map-card__pin origin-map-card__pin--farm"></span>
+                    {{ 'publicTrace.originMapLegendFarm' | transloco }}
+                  </li>
+                  @if (map.markers.length > 1) {
+                    <li>
+                      <span class="origin-map-card__pin origin-map-card__pin--pack"></span>
+                      {{ 'publicTrace.originMapLegendCoPacker' | transloco }}
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="origin-map-card__approx">{{ 'publicTrace.originMapApprox' | transloco }}</p>
+              }
             </mat-card-content>
           </mat-card>
         }

@@ -19,10 +19,20 @@ export interface PublicLot {
   poolNumber: number | null;
   harvestWeightGrams: number | null;
   origin: {
-    farm: { name: string | null; location: string | null };
+    farm: {
+      name: string | null;
+      location: string | null;
+      latitude: number | null;
+      longitude: number | null;
+    };
     lab: { name: string | null; location: string | null };
     maturation: { name: string | null; location: string | null };
-    coPacker: { name: string | null; location: string | null };
+    coPacker: {
+      name: string | null;
+      location: string | null;
+      latitude: number | null;
+      longitude: number | null;
+    };
   };
   deliveryTotals?: {
     initialWeightKg: number;

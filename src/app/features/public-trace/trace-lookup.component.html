@@ -67,18 +67,23 @@
               <p class="lookup-label-guide__zoom-kicker">{{ 'traceLookup.labelGuideZoomKicker' | transloco }}</p>
               <div class="lookup-label-guide__zoom-frame">
                 <img
-                  class="lookup-label-guide__zoom-img"
+                  class="lookup-label-guide__zoom-photo"
                   [src]="empaqueLabelDetail"
                   width="240"
-                  height="130"
+                  height="72"
                   loading="lazy"
                   decoding="async"
                   [alt]="'traceLookup.labelGuideZoomAlt' | transloco"
                 />
-                <p class="lookup-label-guide__zoom-code">
-                  <span class="lookup-label-guide__zoom-code-label">LOTE</span>
-                  <code>{{ labelGuideSampleCode }}</code>
-                </p>
+                <img
+                  class="lookup-label-guide__zoom-strip"
+                  [src]="traceLabelLotStrip"
+                  width="240"
+                  height="90"
+                  loading="lazy"
+                  decoding="async"
+                  [alt]="'traceLookup.labelGuideStripAlt' | transloco"
+                />
               </div>
             </div>
           </div>

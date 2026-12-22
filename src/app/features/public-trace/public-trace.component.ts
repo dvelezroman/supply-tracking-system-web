@@ -162,7 +162,18 @@ export class PublicTraceComponent implements OnInit {
   }
 
   originMap(t: PublicTraceResponse) {
-    return buildOriginMapView(t.lot.origin.farm.name, t.lot.origin.farm.location);
+    const farm = t.lot.origin.farm;
+    const co = t.lot.origin.coPacker;
+    return buildOriginMapView({
+      farmName: farm.name,
+      farmLocation: farm.location,
+      farmLat: farm.latitude,
+      farmLon: farm.longitude,
+      coPackerName: co.name,
+      coPackerLocation: co.location,
+      coPackerLat: co.latitude,
+      coPackerLon: co.longitude,
+    });
   }
 
   harvestInsight(t: PublicTraceResponse): { key: string; params?: Record<string, number> } | null {
@@ -217,10 +228,16 @@ export class PublicTraceComponent implements OnInit {
     if (!isPlatformBrowser(this.platformId)) return;
     const url = window.location.href;
     const product = t.lot.product.name ?? t.lot.lotCode ?? 'Marea Alta';
-    const text = this.transloco.translate('publicTrace.shareText', {
-      lot: t.lot.lotCode ?? '',
-      product,
-    });
+    const text = t.restaurant
+      ? this.transloco.translate('publicTrace.shareTextRestaurant', {
+          restaurant: t.restaurant.name,
+          lot: t.lot.lotCode ?? '',
+          product,
+        })
+      : this.transloco.translate('publicTrace.shareText', {
+          lot: t.lot.lotCode ?? '',
+          product,
+        });
     try {
       if (typeof navigator.share === 'function') {
         await navigator.share({ title: product, text, url });

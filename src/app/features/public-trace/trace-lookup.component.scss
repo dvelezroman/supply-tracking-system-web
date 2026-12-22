@@ -102,34 +102,19 @@
     margin-top: 4px;
   }
 
-  &__zoom-img {
+  &__zoom-photo {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  &__zoom-code {
-    margin: 0;
-    padding: 6px 8px;
-    background: rgba(26, 35, 126, 0.92);
-    color: #fff;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    justify-content: center;
-
-    code {
-      color: #fff;
-      font-size: 10px;
-    }
-  }
-
-  &__zoom-code-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    opacity: 0.85;
+  &__zoom-strip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 4px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
   }
 
   &__hint {

@@ -230,6 +230,61 @@
   }
 }
 
+.trace-restaurant-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1a237e 0%, #3f51b5 55%, #5c6bc0 100%);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(26, 35, 126, 0.25);
+
+  &__icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__kicker {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  &__title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__lead {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    opacity: 0.92;
+  }
+
+  &__share {
+    --mdc-filled-button-container-color: #fff;
+    --mdc-filled-button-label-text-color: #1a237e;
+  }
+}
+
 .origin-map-card {
   &__link {
     display: block;
@@ -272,6 +327,43 @@
       width: 18px;
       height: 18px;
     }
+  }
+
+  &__legend {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--st-text-secondary);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &__pin {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &--farm {
+      background: #c62828;
+    }
+
+    &--pack {
+      background: #64b5f6;
+    }
+  }
+
+  &__approx {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--st-text-muted);
   }
 }
 

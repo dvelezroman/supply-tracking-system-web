@@ -29,6 +29,8 @@ export interface Actor {
   name: string;
   type: ActorType;
   location?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   contact?: string;
   metadata?: Record<string, unknown>;
   createdAt: string;
@@ -39,6 +41,8 @@ export interface CreateActorPayload {
   name: string;
   type: ActorType;
   location?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   contact?: string;
   metadata?: Record<string, unknown>;
 }
