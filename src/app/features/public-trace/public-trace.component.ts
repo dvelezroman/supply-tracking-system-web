@@ -5,8 +5,9 @@ import {
   inject,
   signal,
   ChangeDetectionStrategy,
+  PLATFORM_ID,
 } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, isPlatformBrowser } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -27,6 +28,13 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
 import { PublicBrandingService } from '../../core/services/public-branding.service';
 import type { EventType } from '../../core/models/traceability.model';
 import { buildTraceJourneyStages, publicTraceEventIcon } from './public-trace-journey';
+import { buildOriginMapView } from './public-trace-origin-map.util';
+import {
+  harvestDaysSince,
+  harvestInsightKind,
+} from './public-trace-insights.util';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import type { PublicEvent } from './services/public-trace.service';
 
 const SIZE_LABELS: Record<string, string | undefined> = {
   S16_20: '16/20',
@@ -56,6 +64,7 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     MatButtonModule,
     MatTooltipModule,
     MatExpansionModule,
+    MatSnackBarModule,
   ],
   templateUrl: './public-trace.component.html',
   styleUrl: './public-trace.component.scss',
@@ -68,11 +77,15 @@ export class PublicTraceComponent implements OnInit {
 
   private publicTraceService = inject(PublicTraceService);
   private transloco = inject(TranslocoService);
+  private snackBar = inject(MatSnackBar);
+  private platformId = inject(PLATFORM_ID);
   protected branding = inject(PublicBrandingService);
 
   isLoading = signal(true);
   hasError = signal(false);
   trace = signal<PublicTraceResponse | null>(null);
+  timelineMode = signal<'story' | 'list'>('story');
+  storyIndex = signal(0);
 
   readonly eventTypeColors = EVENT_TYPE_COLORS;
   readonly sizeLabels = SIZE_LABELS;
@@ -97,6 +110,8 @@ export class PublicTraceComponent implements OnInit {
     req.subscribe({
       next: (res) => {
         this.trace.set(res);
+        this.storyIndex.set(0);
+        this.timelineMode.set(res.events.length > 0 ? 'story' : 'list');
         this.isLoading.set(false);
       },
       error: () => {
@@ -144,6 +159,87 @@ export class PublicTraceComponent implements OnInit {
 
   eventIcon(type: string): string {
     return publicTraceEventIcon(type as EventType);
+  }
+
+  originMap(t: PublicTraceResponse) {
+    return buildOriginMapView(t.lot.origin.farm.name, t.lot.origin.farm.location);
+  }
+
+  harvestInsight(t: PublicTraceResponse): { key: string; params?: Record<string, number> } | null {
+    const days = harvestDaysSince(t.lot.harvestDate);
+    if (days == null) return null;
+    const kind = harvestInsightKind(days);
+    if (kind === 'today') return { key: 'publicTrace.harvestInsightToday' };
+    if (kind === 'days') return { key: 'publicTrace.harvestInsightDays', params: { days } };
+    if (kind === 'weeks') {
+      const weeks = Math.max(1, Math.round(days / 7));
+      return { key: 'publicTrace.harvestInsightWeeks', params: { weeks } };
+    }
+    const months = Math.max(1, Math.round(days / 30));
+    return { key: 'publicTrace.harvestInsightMonths', params: { months } };
+  }
+
+  setTimelineMode(mode: 'story' | 'list'): void {
+    this.timelineMode.set(mode);
+  }
+
+  storyEvent(t: PublicTraceResponse): PublicEvent | null {
+    const events = t.events;
+    if (!events.length) return null;
+    const i = Math.min(Math.max(this.storyIndex(), 0), events.length - 1);
+    return events[i];
+  }
+
+  storyPrev(t: PublicTraceResponse): void {
+    if (!t.events.length) return;
+    this.storyIndex.update((i) => Math.max(0, i - 1));
+  }
+
+  storyNext(t: PublicTraceResponse): void {
+    if (!t.events.length) return;
+    this.storyIndex.update((i) => Math.min(t.events.length - 1, i + 1));
+  }
+
+  storyGoTo(t: PublicTraceResponse, index: number): void {
+    if (index < 0 || index >= t.events.length) return;
+    this.storyIndex.set(index);
+  }
+
+  canStoryPrev(): boolean {
+    return this.storyIndex() > 0;
+  }
+
+  canStoryNext(t: PublicTraceResponse): boolean {
+    return this.storyIndex() < t.events.length - 1;
+  }
+
+  async shareTrace(t: PublicTraceResponse): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const url = window.location.href;
+    const product = t.lot.product.name ?? t.lot.lotCode ?? 'Marea Alta';
+    const text = this.transloco.translate('publicTrace.shareText', {
+      lot: t.lot.lotCode ?? '',
+      product,
+    });
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({ title: product, text, url });
+        return;
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      this.snackBar.open(this.transloco.translate('publicTrace.shareCopied'), undefined, {
+        duration: 3200,
+        horizontalPosition: 'center',
+      });
+    } catch {
+      this.snackBar.open(this.transloco.translate('publicTrace.shareFailed'), undefined, {
+        duration: 4000,
+      });
+    }
   }
 
   participantSlots(t: PublicTraceResponse) {

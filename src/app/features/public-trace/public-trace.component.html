@@ -89,6 +89,13 @@
         <span>{{ 'publicTrace.verifiedBanner' | transloco }}</span>
       </div>
 
+      @if (harvestInsight(t); as insight) {
+        <p class="trace-insight" role="status">
+          <mat-icon aria-hidden="true">eco</mat-icon>
+          {{ insight.key | transloco: (insight.params ?? {}) }}
+        </p>
+      }
+
       <section class="trace-journey" [attr.aria-label]="'publicTrace.journeyAria' | transloco">
         <h2 class="trace-journey__title">{{ 'publicTrace.journeyTitle' | transloco }}</h2>
         <p class="trace-journey__lead">{{ 'publicTrace.journeyLead' | transloco }}</p>
@@ -146,10 +153,53 @@
             <div class="hero-lot-code">
               <p class="hero-lot-code__label">{{ 'publicTrace.dtLotCode' | transloco }}</p>
               <code class="hero-lot-code__value">{{ t.lot.lotCode }}</code>
+              <button
+                type="button"
+                mat-stroked-button
+                class="hero-share"
+                (click)="shareTrace(t)"
+              >
+                <mat-icon>ios_share</mat-icon>
+                {{ 'publicTrace.shareLot' | transloco }}
+              </button>
             </div>
           </div>
         </mat-card-content>
       </mat-card>
+
+      @if (t.lot.origin.farm.name || t.lot.origin.farm.location) {
+        @if (originMap(t); as map) {
+          <mat-card class="origin-map-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>map</mat-icon>
+              <mat-card-title>{{ 'publicTrace.originMapTitle' | transloco }}</mat-card-title>
+              <mat-card-subtitle>{{ map.label }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <a
+                class="origin-map-card__link"
+                [href]="map.openMapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="origin-map-card__img"
+                  [src]="map.staticMapUrl"
+                  width="640"
+                  height="280"
+                  loading="lazy"
+                  decoding="async"
+                  [alt]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
+                />
+                <span class="origin-map-card__cta">
+                  <mat-icon>open_in_new</mat-icon>
+                  {{ 'publicTrace.originMapOpen' | transloco }}
+                </span>
+              </a>
+            </mat-card-content>
+          </mat-card>
+        }
+      }
 
       @if (t.lot.deliveryTotals; as dt) {
         <mat-card class="delivery-summary-card">
@@ -274,6 +324,93 @@
           @if (t.events.length === 0) {
             <p class="timeline-empty">{{ 'traceability.timelineEmpty' | transloco }}</p>
           } @else {
+          <div class="timeline-mode" role="tablist" [attr.aria-label]="'publicTrace.timelineModeAria' | transloco">
+            <button
+              type="button"
+              class="timeline-mode__btn"
+              role="tab"
+              [attr.aria-selected]="timelineMode() === 'story'"
+              [class.timeline-mode__btn--active]="timelineMode() === 'story'"
+              (click)="setTimelineMode('story')"
+            >
+              <mat-icon>auto_stories</mat-icon>
+              {{ 'publicTrace.timelineModeStory' | transloco }}
+            </button>
+            <button
+              type="button"
+              class="timeline-mode__btn"
+              role="tab"
+              [attr.aria-selected]="timelineMode() === 'list'"
+              [class.timeline-mode__btn--active]="timelineMode() === 'list'"
+              (click)="setTimelineMode('list')"
+            >
+              <mat-icon>view_list</mat-icon>
+              {{ 'publicTrace.timelineModeList' | transloco }}
+            </button>
+          </div>
+
+          @if (timelineMode() === 'story' && storyEvent(t); as event) {
+            <div class="timeline-story" role="region" [attr.aria-label]="'publicTrace.timelineStoryAria' | transloco">
+              <p class="timeline-story__progress">
+                {{ 'publicTrace.timelineStoryProgress' | transloco: { current: storyIndex() + 1, total: t.events.length } }}
+              </p>
+              <article class="timeline-story__card">
+                <div class="timeline-story__icon" aria-hidden="true">
+                  <mat-icon>{{ eventIcon(event.eventType) }}</mat-icon>
+                </div>
+                <mat-chip [color]="eventTypeColors[event.eventType] || 'primary'" highlighted>
+                  {{ eventTypeLabel(event.eventType) }}
+                </mat-chip>
+                <p class="timeline-story__time">{{ event.timestamp | date: 'full' }}</p>
+                <p class="timeline-story__actor">
+                  <mat-icon inline>person</mat-icon>
+                  {{ event.actor.name }}
+                </p>
+                @if (event.location) {
+                  <p class="timeline-story__location">
+                    <mat-icon inline>location_on</mat-icon>
+                    {{ event.location }}
+                  </p>
+                }
+                @if (event.notes) {
+                  <p class="timeline-story__notes">{{ event.notes }}</p>
+                }
+              </article>
+              <div class="timeline-story__nav">
+                <button
+                  type="button"
+                  mat-stroked-button
+                  (click)="storyPrev(t)"
+                  [disabled]="!canStoryPrev()"
+                >
+                  <mat-icon>chevron_left</mat-icon>
+                  {{ 'publicTrace.storyPrev' | transloco }}
+                </button>
+                <div class="timeline-story__dots" role="tablist">
+                  @for (ev of t.events; track ev.timestamp; let i = $index) {
+                    <button
+                      type="button"
+                      class="timeline-story__dot"
+                      role="tab"
+                      [attr.aria-selected]="storyIndex() === i"
+                      [class.timeline-story__dot--active]="storyIndex() === i"
+                      [attr.aria-label]="eventTypeLabel(ev.eventType)"
+                      (click)="storyGoTo(t, i)"
+                    ></button>
+                  }
+                </div>
+                <button
+                  type="button"
+                  mat-stroked-button
+                  (click)="storyNext(t)"
+                  [disabled]="!canStoryNext(t)"
+                >
+                  {{ 'publicTrace.storyNext' | transloco }}
+                  <mat-icon>chevron_right</mat-icon>
+                </button>
+              </div>
+            </div>
+          } @else {
           <p class="timeline-expand-hint">{{ 'publicTrace.timelineExpandHint' | transloco }}</p>
           <div class="timeline">
             @for (event of t.events; track $index; let last = $last) {
@@ -319,6 +456,7 @@
               </div>
             }
           </div>
+          }
           }
         </mat-card-content>
       </mat-card>
