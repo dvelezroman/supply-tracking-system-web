@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/@angular/service-worker/config/schema.json",
   "index": "/index.html",
+  "appData": {
+    "version": "2026-12-22-leaflet-map"
+  },
   "assetGroups": [
     {
       "name": "app",
