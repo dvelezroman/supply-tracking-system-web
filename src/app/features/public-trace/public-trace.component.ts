@@ -8,6 +8,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { DatePipe, DecimalPipe, isPlatformBrowser } from '@angular/common';
+import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -79,6 +80,7 @@ export class PublicTraceComponent implements OnInit {
   private transloco = inject(TranslocoService);
   private snackBar = inject(MatSnackBar);
   private platformId = inject(PLATFORM_ID);
+  private sanitizer = inject(DomSanitizer);
   protected branding = inject(PublicBrandingService);
 
   isLoading = signal(true);
@@ -159,6 +161,10 @@ export class PublicTraceComponent implements OnInit {
 
   eventIcon(type: string): string {
     return publicTraceEventIcon(type as EventType);
+  }
+
+  originMapEmbedUrl(embedUrl: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
   }
 
   originMap(t: PublicTraceResponse) {

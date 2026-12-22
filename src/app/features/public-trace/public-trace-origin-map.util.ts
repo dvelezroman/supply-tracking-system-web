@@ -14,24 +14,22 @@ export type OriginMapMarker = {
   role: 'farm' | 'coPacker';
 };
 
+const ORIGIN_MAP_SIZE = { width: 640, height: 280 } as const;
+
 export type OriginMapView = {
   label: string;
   centerLat: number;
   centerLon: number;
   zoom: number;
   markers: OriginMapMarker[];
-  staticMapUrl: string;
+  /** OSM embed (staticmap.openstreetmap.de often 504). */
+  mapEmbedUrl: string;
   openMapUrl: string;
   /** Al menos un actor (granja o planta) tiene lat/lng en base de datos. */
   usesPreciseCoords: boolean;
   farmCoordSource: FarmCoordSource;
   genericFarmReference: typeof GENERIC_FARM_ORIGIN | null;
 };
-
-function markerSegment(m: OriginMapMarker): string {
-  const color = m.role === 'farm' ? 'red-pushpin' : 'lightblue1-pushpin';
-  return `${m.lat},${m.lon},${color}`;
-}
 
 function centerOf(markers: OriginMapMarker[]): { lat: number; lon: number } {
   if (markers.length === 1) {
@@ -40,6 +38,46 @@ function centerOf(markers: OriginMapMarker[]): { lat: number; lon: number } {
   const lat = markers.reduce((s, m) => s + m.lat, 0) / markers.length;
   const lon = markers.reduce((s, m) => s + m.lon, 0) / markers.length;
   return { lat, lon };
+}
+
+function embedBbox(
+  center: { lat: number; lon: number },
+  zoom: number,
+  widthPx: number,
+  heightPx: number,
+): string {
+  const degreesPerPixel = 360 / (256 * 2 ** zoom);
+  const latRad = (center.lat * Math.PI) / 180;
+  const cosLat = Math.max(Math.cos(latRad), 0.01);
+  const lonHalf = ((widthPx / 2) * degreesPerPixel) / cosLat;
+  const latHalf = (heightPx / 2) * degreesPerPixel;
+  const west = center.lon - lonHalf;
+  const south = center.lat - latHalf;
+  const east = center.lon + lonHalf;
+  const north = center.lat + latHalf;
+  return `${west},${south},${east},${north}`;
+}
+
+function buildOsmEmbedUrl(
+  center: { lat: number; lon: number },
+  zoom: number,
+  markers: OriginMapMarker[],
+): string {
+  const bbox = embedBbox(
+    center,
+    zoom,
+    ORIGIN_MAP_SIZE.width,
+    ORIGIN_MAP_SIZE.height,
+  );
+  const params = new URLSearchParams({ bbox, layer: 'mapnik' });
+  const pinTargets =
+    markers.length > 0
+      ? markers
+      : [{ lat: GENERIC_FARM_ORIGIN.lat, lon: GENERIC_FARM_ORIGIN.lon, role: 'farm' as const }];
+  for (const m of pinTargets) {
+    params.append('marker', `${m.lat},${m.lon}`);
+  }
+  return `https://www.openstreetmap.org/export/embed.html?${params.toString()}`;
 }
 
 function zoomForSpread(markers: OriginMapMarker[]): number {
@@ -114,14 +152,7 @@ export function buildOriginMapView(params: {
   const center = markers.length > 0 ? centerOf(markers) : GENERIC_FARM_ORIGIN;
   const zoom = markers.length > 0 ? zoomForSpread(markers) : 11;
 
-  const markerQuery =
-    markers.length > 0
-      ? markers.map(markerSegment).join('|')
-      : `${GENERIC_FARM_ORIGIN.lat},${GENERIC_FARM_ORIGIN.lon},red-pushpin`;
-
-  const staticMapUrl =
-    `https://staticmap.openstreetmap.de/staticmap.php?center=${center.lat},${center.lon}` +
-    `&zoom=${zoom}&size=640x280&maptype=mapnik&markers=${markerQuery}`;
+  const mapEmbedUrl = buildOsmEmbedUrl(center, zoom, markers);
 
   const query = farmPrecise
     ? `${params.farmLat},${params.farmLon}`
@@ -138,7 +169,7 @@ export function buildOriginMapView(params: {
     centerLon: center.lon,
     zoom,
     markers,
-    staticMapUrl,
+    mapEmbedUrl,
     openMapUrl,
     usesPreciseCoords,
     farmCoordSource,

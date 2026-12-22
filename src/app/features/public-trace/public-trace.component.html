@@ -188,26 +188,26 @@
               <mat-card-subtitle>{{ map.label }}</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-              <a
-                class="origin-map-card__link"
-                [href]="map.openMapUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  class="origin-map-card__img"
-                  [src]="map.staticMapUrl"
+              <div class="origin-map-card__map-wrap">
+                <iframe
+                  class="origin-map-card__map"
+                  [src]="originMapEmbedUrl(map.mapEmbedUrl)"
                   width="640"
                   height="280"
                   loading="lazy"
-                  decoding="async"
-                  [alt]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
-                />
-                <span class="origin-map-card__cta">
+                  referrerpolicy="no-referrer-when-downgrade"
+                  [title]="'publicTrace.originMapAlt' | transloco: { place: map.label }"
+                ></iframe>
+                <a
+                  class="origin-map-card__cta"
+                  [href]="map.openMapUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <mat-icon>open_in_new</mat-icon>
                   {{ 'publicTrace.originMapOpen' | transloco }}
-                </span>
-              </a>
+                </a>
+              </div>
               @if (map.markers.length) {
                 <ul class="origin-map-card__legend">
                   <li>

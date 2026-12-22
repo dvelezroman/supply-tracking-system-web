@@ -1,10 +1,9 @@
 .origin-map-card {
-  &__link {
+  &__map-wrap {
     display: block;
     position: relative;
     border-radius: 12px;
     overflow: hidden;
-    text-decoration: none;
     border: 1px solid var(--st-border);
 
     &:hover .origin-map-card__cta {
@@ -12,15 +11,18 @@
     }
   }
 
-  &__img {
+  &__map {
     display: block;
     width: 100%;
     height: auto;
     vertical-align: middle;
+    border: 0;
+    aspect-ratio: 640 / 280;
   }
 
   &__cta {
     position: absolute;
+    z-index: 1;
     right: 12px;
     bottom: 12px;
     display: inline-flex;
@@ -31,6 +33,7 @@
     font-size: 13px;
     font-weight: 600;
     color: #fff;
+    text-decoration: none;
     background: rgba(26, 35, 126, 0.88);
     opacity: 0.92;
     transition: opacity 0.2s ease;
