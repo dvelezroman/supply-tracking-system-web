@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+
+const INTRO_KEY = 'marea-alta-landing-intro-seen';
+
+async function dismissIntroIfPresent(page: import('@playwright/test').Page): Promise<void> {
+  const skip = page.getByRole('button', { name: /saltar intro/i });
+  if (await skip.isVisible({ timeout: 4_000 }).catch(() => false)) {
+    await skip.click();
+    await expect(skip).toBeHidden({ timeout: 10_000 });
+  }
+}
+
+test.describe('Landing Marea Alta', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(key, '1');
+    }, INTRO_KEY);
+  });
+
+  test('loads home with brand toolbar and hero', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await expect(page.locator('.landing__toolbar')).toBeVisible();
+    await expect(page.locator('.landing__logo--wordmark')).toBeVisible();
+    await expect(page.locator('#marea-hero')).toBeVisible();
+    await expect(page.locator('#marea-hero-title')).toBeVisible();
+  });
+
+  test('desktop nav links reach public routes', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await page.getByRole('link', { name: /^recetas$/i }).first().click();
+    await expect(page).toHaveURL(/\/recetas/);
+
+    await page.goto('/');
+    await page.getByRole('link', { name: /^tienda$/i }).first().click();
+    await expect(page).toHaveURL(/\/tienda/);
+  });
+
+  test('hero uses local brand imagery (no unsplash hero)', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    const heroImg = page.locator('.marea-hero__photo');
+    await expect(heroImg).toBeVisible();
+    const src = await heroImg.getAttribute('src');
+    expect(src).toBeTruthy();
+    expect(src).toMatch(/hero-camaron-rosado|assets\/images\/brand/);
+    expect(src).not.toMatch(/unsplash/i);
+  });
+
+  test('full-screen intro on first visit when flag cleared', async ({ page }) => {
+    await page.addInitScript((key) => {
+      window.localStorage.removeItem(key);
+    }, INTRO_KEY);
+    await page.goto('/');
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible({ timeout: 15_000 });
+    await page.getByRole('button', { name: /saltar intro/i }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('#marea-hero')).toBeVisible();
+  });
+});

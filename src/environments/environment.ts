@@ -4,7 +4,7 @@ export const environment = {
   apiBase: 'http://localhost:3000/api/v0',
   labelLogoUrl: '',
   /** Local Marea Alta logo when labelLogoUrl cannot be loaded. */
-  labelLogoFallbackUrl: 'assets/images/marea-alta-logo.png',
+  labelLogoFallbackUrl: 'assets/images/brand/logos/marea-alta-blanco-vertical.png',
   introVideoUrl: '',
   /** Local intro video when introVideoUrl cannot be loaded. */
   introVideoFallbackUrl: 'assets/images/MareaAlta-INTRO.mp4',

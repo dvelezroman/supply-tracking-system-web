@@ -1,13 +1,18 @@
-// Marea Alta — design tokens (océano profundo + coral marca; surfaces frías, no cream/terracotta)
-$marea-azul-profundo: #061a33;
-$marea-azul-principal: #0f3460;
-$marea-azul-claro: #2a6fad;
-$marea-celeste: #1b4f82;
-$marea-coral: #e85d5d;
-$marea-coral-hover: #d94848;
-$marea-amarillo: #e8c547;
+// Marea Alta — official brand tokens (kit Marea_Alta_Recursos / PDF wireframe)
+$marea-navy: #000072;
+$marea-azul-profundo: $marea-navy;
+$marea-azul-principal: #0a1a9e;
+$marea-azul-claro: #4a90d9;
+$marea-celeste: #5eb8e8;
+$marea-rosa: #f6b1cf;
+$marea-rosa-hover: #e89bb8;
+// Legacy token names → brand accents (landing + shared store tokens)
+$marea-coral: $marea-rosa;
+$marea-coral-hover: $marea-rosa-hover;
+$marea-amarillo: #f5c842;
+$marea-lima: #c8e84a;
 $marea-blanco: #ffffff;
-$marea-arena: #e8eef4; // cool salt — not warm cream
+$marea-arena: #f4f6fb;
 $marea-gris-claro: #f3f6f9;
 $marea-gris-medio: #5c6b7a;
 $marea-gris-oscuro: #1e2a36;
@@ -15,44 +20,45 @@ $marea-negro: #0c1218;
 $marea-aguamarina: #2a8f86;
 $marea-indigo-mar: #3d5a9a;
 
-$gradient-ocean: linear-gradient(145deg, $marea-azul-profundo 0%, $marea-azul-principal 60%, #163a5c 100%);
+$gradient-ocean: linear-gradient(145deg, $marea-azul-profundo 0%, $marea-azul-principal 58%, #0d2880 100%);
 $gradient-hero-overlay: linear-gradient(
   195deg,
-  rgba(6, 26, 51, 0.55) 0%,
-  rgba(6, 26, 51, 0.72) 42%,
-  rgba(6, 26, 51, 0.92) 100%
+  rgba(0, 0, 114, 0.45) 0%,
+  rgba(0, 0, 114, 0.68) 42%,
+  rgba(0, 0, 114, 0.88) 100%
 );
-$gradient-surface: linear-gradient(180deg, #eef3f8 0%, $marea-gris-claro 48%, #e6edf4 100%);
-$gradient-cta-warm: linear-gradient(120deg, rgba(232, 238, 244, 0.9) 0%, $marea-gris-claro 55%);
+$gradient-surface: linear-gradient(180deg, #eef0f8 0%, $marea-gris-claro 48%, #e8ebf5 100%);
+$gradient-cta-warm: linear-gradient(120deg, rgba(244, 246, 251, 0.92) 0%, $marea-gris-claro 55%);
 
-// Rotary free pair: Open Sans Condensed (Frutiger stand-in) + Open Sans.
-// Georgia stands in for Sentinel on pull quotes.
-$font-marea-heading: 'Open Sans', system-ui, sans-serif;
-$font-marea-body: 'Open Sans', system-ui, sans-serif;
-$font-marea-quote: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-$font-marea-brand: 'Open Sans', system-ui, sans-serif;
+// Outfit — official UI typeface on landing (Google Fonts)
+$font-marea-heading: 'Outfit', system-ui, sans-serif;
+$font-marea-body: 'Outfit', system-ui, sans-serif;
+$font-marea-quote: 'Outfit', system-ui, sans-serif;
+$font-marea-brand: 'Outfit', system-ui, sans-serif;
 
 @mixin marea-heading-font {
   font-family: $font-marea-heading;
-  font-stretch: condensed;
+  font-stretch: normal;
 }
 
 @mixin marea-brand-font {
   font-family: $font-marea-brand;
-  font-stretch: condensed;
+  font-stretch: normal;
+  letter-spacing: 0.04em;
 }
 
 @mixin marea-quote-font {
   font-family: $font-marea-quote;
   font-stretch: normal;
+  font-style: italic;
 }
 
 $marea-container: 1120px;
 $section-pad-y: clamp(2.75rem, 7vw, 5rem);
 $section-pad-x: clamp(1rem, 4vw, 1.75rem);
 
-$shadow-ocean-sm: 0 1px 0 rgba(6, 26, 51, 0.04);
-$border-ocean: rgba(15, 52, 96, 0.14);
+$shadow-ocean-sm: 0 1px 0 rgba(0, 0, 114, 0.06);
+$border-ocean: rgba(0, 0, 114, 0.14);
 
 $bp-sm: 600px;
 $bp-md: 768px;

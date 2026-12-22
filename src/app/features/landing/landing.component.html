@@ -51,19 +51,19 @@
       <a routerLink="/" class="landing__brandLine" [attr.aria-label]="brand.landingTitle()">
         @if (brand.logoUrl(); as logoSrc) {
           <img
-            class="landing__logo"
+            class="landing__logo landing__logo--wordmark"
             [src]="logoSrc"
-            alt=""
-            width="140"
-            height="40"
+            [alt]="brand.landingTitle()"
+            width="160"
+            height="48"
             loading="eager"
             decoding="async"
             (error)="brand.onLogoError($event)"
           />
         } @else {
           <mat-icon class="landing__toolbar-icon" aria-hidden="true">waves</mat-icon>
+          <span class="landing__title">{{ brand.landingTitle() }}</span>
         }
-        <span class="landing__title">{{ brand.landingTitle() }}</span>
       </a>
 
       <nav class="landing__nav landing__nav--desktop" [attr.aria-label]="'landing.toolbar.navAria' | transloco">
@@ -87,6 +87,16 @@
       </nav>
 
       <div class="landing__prefs">
+        <img
+          class="landing__isotipo"
+          [src]="brandIsotipoUrl"
+          alt=""
+          width="36"
+          height="36"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        />
         <a
           routerLink="/auth/login"
           class="landing__ops-mobile"

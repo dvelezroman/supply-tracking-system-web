@@ -24,7 +24,7 @@
   min-height: 52px;
   padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
   padding-top: env(safe-area-inset-top, 0);
-  background: rgba(6, 26, 51, 0.92) !important;
+  background: rgba($marea-azul-profundo, 0.94) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: $marea-blanco;
@@ -84,6 +84,24 @@
   max-width: min(120px, 42vw);
   object-fit: contain;
   flex-shrink: 0;
+
+  &--wordmark {
+    height: 38px;
+    max-width: min(160px, 48vw);
+  }
+}
+
+.landing__isotipo {
+  display: none;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  opacity: 0.95;
+
+  @media (min-width: $bp-md) {
+    display: block;
+  }
 }
 
 .landing__toolbar-icon {

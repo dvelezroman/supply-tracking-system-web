@@ -28,9 +28,12 @@ import { MareaMarySectionComponent } from './components/marea-mary-section/marea
 import { MareaExploreGateComponent } from './components/marea-explore-gate/marea-explore-gate.component';
 import { MareaRecipesTrendingComponent } from '../recipes/public/marea-recipes-trending/marea-recipes-trending.component';
 import { LandingImageFallbackDirective } from './directives/landing-image-fallback.directive';
+import { MareaBrandAssets } from './marea-brand-assets';
 import { MareaLandingImages } from './marea-landing-images';
 import { environment } from '../../../environments/environment';
 import { MAREA_CHAT_OPEN_EVENT } from './components/marea-mary-section/marea-mary-section.component';
+
+const LANDING_INTRO_SEEN_KEY = 'marea-alta-landing-intro-seen';
 
 /**
  * Public marketing landing. Mobile-first: default layout is for narrow viewports;
@@ -68,6 +71,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   protected brand = inject(PublicBrandingService);
 
   readonly CONSUMER_PACKAGE_EXAMPLE_URL = MareaLandingImages.consumerPackageExample;
+  readonly brandIsotipoUrl = MareaBrandAssets.logos.isotipoBlanco;
 
   /** Full-screen intro video on each visit (autoplay policies require muted until user unmutes). */
   readonly introVideoSrc = signal(
@@ -77,12 +81,21 @@ export class LandingComponent implements OnInit, OnDestroy {
   );
   private readonly introVideoFallbackUrl = environment.introVideoFallbackUrl?.trim() || null;
 
-  introVisible = signal(true);
+  introVisible = signal(false);
   introMuted = signal(true);
   private introVideoEl = viewChild<ElementRef<HTMLVideoElement>>('introVideo');
 
   ngOnInit(): void {
-    this.lockBodyScroll();
+    const hasVideo = Boolean(this.introVideoSrc().trim());
+    const seen =
+      this.doc.defaultView?.localStorage?.getItem(LANDING_INTRO_SEEN_KEY) === '1';
+    const show = hasVideo && !seen;
+    this.introVisible.set(show);
+    if (show) {
+      this.lockBodyScroll();
+    } else {
+      this.unlockBodyScroll();
+    }
   }
 
   ngOnDestroy(): void {
@@ -95,6 +108,11 @@ export class LandingComponent implements OnInit, OnDestroy {
       v.pause();
     }
     this.introVisible.set(false);
+    try {
+      this.doc.defaultView?.localStorage?.setItem(LANDING_INTRO_SEEN_KEY, '1');
+    } catch {
+      /* private mode */
+    }
     this.unlockBodyScroll();
   }
 
