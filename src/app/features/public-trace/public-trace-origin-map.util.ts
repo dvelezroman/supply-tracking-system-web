@@ -65,6 +65,11 @@ function farmHasCoords(
   return lat != null && lon != null;
 }
 
+function osmPinUrl(lat: number, lon: number): string {
+  const z = 15;
+  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${z}/${lat}/${lon}`;
+}
+
 function hasFarmContext(
   farmName: string | null | undefined,
   farmLocation: string | null | undefined,
@@ -108,14 +113,13 @@ export function buildOriginMapView(params: {
   const center = markers.length > 0 ? centerOf(markers) : GENERIC_FARM_ORIGIN;
   const zoom = zoomForMarkers(markers, farmCoordSource);
 
-  const query = farmPrecise
-    ? `${params.farmLat},${params.farmLon}`
-    : farmContext
-      ? `${GENERIC_FARM_ORIGIN.lat},${GENERIC_FARM_ORIGIN.lon}`
-      : params.farmLocation?.trim() ||
-        params.farmName?.trim() ||
-        `${center.lat},${center.lon}`;
-  const openMapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
+  const openMapUrl = markers.length
+    ? osmPinUrl(center.lat, center.lon)
+    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(
+        params.farmLocation?.trim() ||
+          params.farmName?.trim() ||
+          `${center.lat},${center.lon}`,
+      )}`;
 
   return {
     label,
