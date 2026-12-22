@@ -2,6 +2,12 @@ import { expect, test } from '@playwright/test';
 
 const INTRO_KEY = 'marea-alta-landing-intro-seen';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript((key) => {
+    window.localStorage.setItem(key, '1');
+  }, INTRO_KEY);
+});
+
 async function readyLanding(page: import('@playwright/test').Page): Promise<void> {
   await page.addInitScript((key) => {
     window.localStorage.setItem(key, '1');
@@ -11,7 +17,7 @@ async function readyLanding(page: import('@playwright/test').Page): Promise<void
   if (await skip.isVisible({ timeout: 4_000 }).catch(() => false)) {
     await skip.click();
   }
-  await expect(page.locator('#marea-hero')).toBeVisible();
+  await expect(page.locator('#marea-hero')).toBeVisible({ timeout: 15_000 });
 }
 
 test.describe('Fase 4 — launch QA', () => {

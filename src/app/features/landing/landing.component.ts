@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +6,8 @@ import {
   HostListener,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
+  afterNextRender,
   inject,
   signal,
   viewChild,
@@ -68,10 +70,13 @@ type VideoOverlayMode = 'intro' | 'expand';
 })
 export class LandingComponent implements OnInit, OnDestroy {
   private doc = inject(DOCUMENT);
+  private platformId = inject(PLATFORM_ID);
 
   protected brand = inject(PublicBrandingService);
 
   readonly brandIsotipoUrl = MareaBrandAssets.logos.isotipoBlanco;
+  readonly footerWordmarkUrl = MareaBrandAssets.logos.wordmarkBlanco;
+  readonly footerSelloUrl = MareaBrandAssets.sellos.calidadExportacionBlanco;
 
   readonly introVideoSrc = signal(
     environment.introVideoUrl?.trim() ||
@@ -86,7 +91,19 @@ export class LandingComponent implements OnInit, OnDestroy {
   introMuted = signal(true);
   private introVideoEl = viewChild<ElementRef<HTMLVideoElement>>('introVideo');
 
+  constructor() {
+    afterNextRender(() => this.syncVideoExperienceFromClient());
+  }
+
   ngOnInit(): void {
+    const hasVideo = Boolean(this.introVideoSrc().trim());
+    if (!isPlatformBrowser(this.platformId)) {
+      this.inlineHeroVideo.set(hasVideo);
+    }
+  }
+
+  /** localStorage only exists in the browser; SSR must not leave the intro open after hydrate. */
+  private syncVideoExperienceFromClient(): void {
     const hasVideo = Boolean(this.introVideoSrc().trim());
     const seen =
       this.doc.defaultView?.localStorage?.getItem(LANDING_INTRO_SEEN_KEY) === '1';
@@ -96,7 +113,10 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.videoOverlayMode.set('intro');
       this.videoOverlayOpen.set(true);
       this.lockBodyScroll();
+      return;
     }
+    this.videoOverlayOpen.set(false);
+    this.unlockBodyScroll();
   }
 
   ngOnDestroy(): void {

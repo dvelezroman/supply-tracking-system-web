@@ -392,6 +392,9 @@
         "f4Title": "Contacto humano",
         "f4Body": "Si necesita comercial o WhatsApp, Mary le pasa al equipo."
       },
+      "footer": {
+        "socialAria": "Redes sociales de Marea Alta"
+      },
       "social": {
         "title": "Redes sociales",
         "lead": "Siga a Marea Alta para novedades, historias del producto y contenido desde la costa.",

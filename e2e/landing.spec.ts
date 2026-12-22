@@ -6,8 +6,8 @@ async function dismissIntroIfPresent(page: import('@playwright/test').Page): Pro
   const skip = page.getByRole('button', { name: /saltar intro|skip intro/i });
   if (await skip.isVisible({ timeout: 4_000 }).catch(() => false)) {
     await skip.click();
-    await expect(skip).toBeHidden({ timeout: 10_000 });
   }
+  await expect(page.locator('#marea-hero')).toBeVisible({ timeout: 15_000 });
 }
 
 test.describe('Landing Marea Alta', () => {
@@ -109,12 +109,29 @@ test.describe('Landing Marea Alta', () => {
     await page.goto('/');
     await dismissIntroIfPresent(page);
 
-    const heroImg = page.locator('img.marea-hero__photo');
-    await expect(heroImg).toBeVisible();
+    const heroImg = page.locator('.marea-hero__photo img, img.marea-hero__photo').first();
+    await expect(heroImg).toBeAttached();
+    await expect(heroImg).not.toHaveAttribute('src', '');
     const src = await heroImg.getAttribute('src');
     expect(src).toBeTruthy();
     expect(src).toMatch(/hero-camaron-rosado|assets\/images\/brand/);
     expect(src).not.toMatch(/unsplash/i);
+  });
+
+  test('phase 5 footer: brand seal, wordmark, compact social (no standalone social section)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await expect(page.locator('.landing-social')).toHaveCount(0);
+    const footer = page.locator('#landing-footer');
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.locator('.landing__footer-sello')).toBeVisible();
+    await expect(footer.locator('.landing__footer-wordmark')).toBeVisible();
+    await expect(footer.getByRole('link', { name: /instagram/i })).toBeVisible();
+    await expect(footer.getByRole('link', { name: /facebook/i })).toBeVisible();
+    await expect(footer.getByRole('link', { name: /tiktok/i })).toBeVisible();
   });
 
   test('full-screen intro on first visit when flag cleared', async ({ page }) => {

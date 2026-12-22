@@ -18,6 +18,8 @@
   &:focus {
     left: max(12px, env(safe-area-inset-left));
     top: max(12px, env(safe-area-inset-top));
+    // Above intro overlay so keyboard users can skip while video plays
+    z-index: 10001;
   }
 }
 
@@ -265,15 +267,93 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 20px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+  gap: 14px;
+  padding: clamp(1.5rem, 4vw, 2rem) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
   text-align: center;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   background: $marea-azul-profundo;
-  border-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  :host-context(html.marea-dock-active) & {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.landing__footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.landing__footer-sello {
+  display: block;
+  width: auto;
+  height: clamp(56px, 14vw, 72px);
+  object-fit: contain;
+}
+
+.landing__footer-wordmark {
+  display: block;
+  width: auto;
+  height: clamp(44px, 12vw, 56px);
+  max-width: min(200px, 70vw);
+  object-fit: contain;
+}
+
+.landing__footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing__footer-social-link {
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0;
+  color: $marea-blanco;
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $marea-lima;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.landing__footer-tagline {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .landing__footer-dev {
@@ -282,6 +362,10 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 28rem;
 }
 
 .landing__footer-dev-label {
@@ -299,93 +383,6 @@
   width: auto;
   height: 44px;
   object-fit: contain;
-}
-
-// ── Social ──────────────────────────────────────────────────────────────────
-.landing-social {
-  @include marea-container;
-  margin-bottom: 1.5rem;
-  padding-block: 1.75rem;
-  text-align: center;
-  border-top: 1px solid $border-ocean;
-
-  &__title {
-    margin: 0 0 0.5rem;
-    @include marea-heading-font;
-    font-size: clamp(1.15rem, 3.5vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.3;
-    color: $marea-azul-profundo;
-    letter-spacing: -0.02em;
-  }
-
-  &__lead {
-    margin: 0 auto 1.25rem;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: $marea-gris-medio;
-    max-width: 36rem;
-  }
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__link {
-    @include touch-target;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    color: #fff;
-    border: 1px solid transparent;
-    transition: filter 0.15s ease;
-
-    &:hover {
-      filter: brightness(1.08);
-      text-decoration: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $marea-azul-profundo;
-      outline-offset: 2px;
-    }
-  }
-
-  &__icon {
-    display: inline-flex;
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  }
-
-  &__link--instagram {
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  }
-
-  &__link--facebook {
-    background: #1877f2;
-  }
-
-  &__link--tiktok {
-    background: #121212;
-  }
 }
 
 // ── Intro video ─────────────────────────────────────────────────────────────
