@@ -61,24 +61,39 @@
   &__title {
     margin: 0 0 0.65rem;
     @include marea-heading-font;
-    font-weight: 600;
-    font-size: clamp(1.35rem, 4.5vw, 2.35rem);
-    line-height: 1.2;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4.8vw, 2.5rem);
+    line-height: 1.15;
     color: rgba(255, 255, 255, 0.98);
-    letter-spacing: -0.02em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    max-width: 20ch;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    max-width: 16ch;
 
     @media (min-width: $bp-md) {
-      max-width: 22ch;
+      max-width: 18ch;
     }
   }
 
-  &__title-line--accent {
-    color: rgba(255, 255, 255, 0.92);
-    font-weight: 700;
+  &__pillars {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 42ch;
+    font-size: clamp(0.9rem, 2.2vw, 1.02rem);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+
+    strong {
+      font-weight: 700;
+      color: $marea-blanco;
+    }
+  }
+
+  &__badges--inline {
+    margin: 0;
   }
 
   &__promise {
@@ -141,8 +156,9 @@
     align-items: center;
     padding: 0.35rem 0.65rem;
     border-radius: 999px;
-    background: rgba(0, 0, 114, 0.08);
-    color: $marea-azul-profundo;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: $marea-blanco;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -306,8 +322,50 @@
 
   &__trace-cta {
     @include marea-heading-font;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  &__trace-note {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    opacity: 0.88;
+  }
+
+  &__video-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    text-align: center;
+    font-size: 0.75rem;
     font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+  }
+
+  &__video-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+    color: $marea-blanco;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
   }
 
   &__ctas {

@@ -73,22 +73,24 @@ test.describe('Landing Marea Alta', () => {
     await expect(inline).toBeVisible();
   });
 
-  test('phase 3 social proof and final CTA', async ({ page }) => {
+  test('phase 3 closing CTA and trace from hero', async ({ page }) => {
     await page.goto('/');
     await dismissIntroIfPresent(page);
 
-    await expect(page.locator('#marea-testimonials')).toBeVisible();
+    await expect(page.locator('#marea-values')).toBeVisible();
     await expect(page.locator('#marea-cta')).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Historias en mesa|Stories at the table/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: /Alimentarse bien es cuestión|Eating well is a matter/i,
+      }),
+    ).toBeVisible();
 
     const valuesBox = await page.locator('#marea-values').boundingBox();
-    const testimonialsBox = await page.locator('#marea-testimonials').boundingBox();
     const ctaBox = await page.locator('#marea-cta').boundingBox();
-    expect(valuesBox!.y).toBeLessThan(testimonialsBox!.y);
-    expect(testimonialsBox!.y).toBeLessThan(ctaBox!.y);
+    expect(valuesBox!.y).toBeLessThan(ctaBox!.y);
 
-    await expect(page.getByText(/Solicite información|Request information/i)).toBeVisible();
-    await page.getByRole('link', { name: /Verificar código|Verify lot/i }).click();
+    await page.locator('#marea-hero').scrollIntoViewIfNeeded();
+    await page.getByRole('link', { name: /rastrea origen|trace origin/i }).click();
     await expect(page).toHaveURL(/\/trace/);
   });
 

@@ -1,14 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-export type MareaValueIconId =
-  | 'shield'
-  | 'droplet'
-  | 'sparkle'
-  | 'trace'
-  | 'verified'
-  | 'flavor'
-  | 'package';
+export type MareaValueIconId = 'heart' | 'leaf' | 'flavor';
 
 @Component({
   selector: 'app-marea-values-grid',
@@ -19,6 +12,5 @@ export type MareaValueIconId =
   styleUrl: './marea-values-grid.component.scss',
 })
 export class MareaValuesGridComponent {
-  readonly nonNegIcons: MareaValueIconId[] = ['shield', 'droplet', 'sparkle'];
-  readonly diffIcons: MareaValueIconId[] = ['trace', 'verified', 'flavor', 'package'];
+  readonly reasonIcons: MareaValueIconId[] = ['heart', 'leaf', 'flavor'];
 }

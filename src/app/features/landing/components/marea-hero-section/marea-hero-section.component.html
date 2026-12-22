@@ -20,46 +20,28 @@
     <div class="marea-hero__layout">
       <div class="marea-hero__copy">
         <h1 id="marea-hero-title" class="marea-hero__title">
-          <span class="marea-hero__title-line">{{ 'landing.marea.hero.titleLine1' | transloco }}</span>
-          <span class="marea-hero__title-line marea-hero__title-line--accent">{{
-            'landing.marea.hero.titleLine2' | transloco
-          }}</span>
+          {{ 'landing.marea.hero.guaranteeTitle' | transloco }}
         </h1>
         <p class="marea-hero__promise">{{ 'landing.marea.hero.promise' | transloco }}</p>
 
-        <div class="marea-hero__ctas">
-          <a routerLink="/tienda" class="marea-btn marea-btn--primary">
-            <mat-icon aria-hidden="true">storefront</mat-icon>
-            {{ 'landing.marea.hero.ctaShop' | transloco }}
-          </a>
-          <a routerLink="/recetas" class="marea-btn marea-btn--ghost">
-            <mat-icon aria-hidden="true">menu_book</mat-icon>
-            {{ 'landing.marea.hero.ctaRecipes' | transloco }}
-          </a>
-        </div>
+        <ul class="marea-hero__pillars" role="list">
+          <li>
+            <strong>{{ 'landing.marea.hero.pillarTraceTitle' | transloco }}</strong>
+            {{ 'landing.marea.hero.pillarTraceBody' | transloco }}
+          </li>
+          <li>{{ 'landing.marea.hero.pillarProduction' | transloco }}</li>
+          <li>{{ 'landing.marea.hero.pillarProcesses' | transloco }}</li>
+          <li>{{ 'landing.marea.hero.pillarColdChain' | transloco }}</li>
+        </ul>
 
-        <button
-          type="button"
-          class="marea-hero__scroll"
-          (click)="scrollTo('marea-producto')"
-          [attr.aria-label]="'landing.marea.hero.scrollHint' | transloco"
-        >
-          <span>{{ 'landing.marea.hero.scrollHint' | transloco }}</span>
-          <mat-icon class="marea-hero__scroll-icon" aria-hidden="true">expand_more</mat-icon>
-        </button>
+        <ul class="marea-hero__badges marea-hero__badges--inline" role="list">
+          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeAntibiotics' | transloco }}</li>
+          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgePreservatives' | transloco }}</li>
+          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeSulfites' | transloco }}</li>
+        </ul>
       </div>
 
       <aside class="marea-hero__aside" [attr.aria-label]="'landing.marea.hero.asideAria' | transloco">
-        <article class="marea-hero__guarantee">
-          <h2 class="marea-hero__guarantee-title">{{ 'landing.marea.hero.guaranteeTitle' | transloco }}</h2>
-          <p class="marea-hero__guarantee-lead">{{ 'landing.marea.hero.guaranteeLead' | transloco }}</p>
-          <ul class="marea-hero__badges" role="list">
-            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeAntibiotics' | transloco }}</li>
-            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgePreservatives' | transloco }}</li>
-            <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeSulfites' | transloco }}</li>
-          </ul>
-        </article>
-
         @if (showInlineVideo() && videoSrc()) {
           <div class="marea-hero__video-inline">
             <video
@@ -96,8 +78,14 @@
               <span class="marea-hero__video-inline-badge" aria-hidden="true">
                 <mat-icon>play_circle</mat-icon>
               </span>
+              <span class="marea-hero__video-label">{{ 'landing.marea.hero.watchVideo' | transloco }}</span>
             </button>
           </div>
+        } @else if (videoSrc()) {
+          <button type="button" class="marea-hero__video-placeholder" (click)="onInlineVideoClick()">
+            <mat-icon aria-hidden="true">play_circle</mat-icon>
+            {{ 'landing.marea.hero.watchVideo' | transloco }}
+          </button>
         }
 
         <a routerLink="/trace" class="marea-hero__trace">
@@ -107,6 +95,7 @@
           <span class="marea-hero__trace-text">
             <span class="marea-hero__trace-kicker">{{ 'landing.marea.hero.traceKicker' | transloco }}</span>
             <span class="marea-hero__trace-cta">{{ 'landing.marea.hero.traceCta' | transloco }}</span>
+            <span class="marea-hero__trace-note">{{ 'landing.marea.hero.traceNote' | transloco }}</span>
           </span>
         </a>
       </aside>

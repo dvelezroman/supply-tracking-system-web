@@ -3,6 +3,7 @@ import {
   Component,
   OnInit,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -58,6 +59,9 @@ export class MareaRecipesTrendingComponent implements OnInit {
   private api = inject(RecipesPublicApiService);
   private i18n = inject(TranslocoService);
 
+  /** Home landing: PDF-style featured strip (3 recipes, no filters). */
+  readonly landingMode = input(false);
+
   readonly filters = CATEGORY_FILTERS;
   rail = signal<RecipesRail>('recommended');
   filterId = signal<(typeof CATEGORY_FILTERS)[number]['id']>('all');
@@ -104,9 +108,10 @@ export class MareaRecipesTrendingComponent implements OnInit {
 
   private loadRails(): void {
     this.isLoading.set(true);
+    const limit = this.landingMode() ? 3 : 8;
     forkJoin({
-      trending: this.api.trending(8),
-      popular: this.api.popular(8),
+      trending: this.api.trending(limit),
+      popular: this.api.popular(limit),
     }).subscribe({
       next: ({ trending, popular }) => {
         this.recommended.set(trending.data ?? []);

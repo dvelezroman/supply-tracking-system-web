@@ -12,12 +12,25 @@
       />
     </div>
     <div class="marea-product__copy">
-      <h2 id="marea-product-title" class="marea-product__title">
-        {{ 'landing.marea.productShowcase.title' | transloco }}
+      <p class="marea-product__kicker">{{ 'landing.marea.productShowcase.kicker' | transloco }}</p>
+      <p class="marea-product__lead">{{ 'landing.marea.productShowcase.naturalLead' | transloco }}</p>
+      <h2 id="marea-product-title" class="marea-product__name">
+        {{ 'landing.marea.productShowcase.productName' | transloco }}
       </h2>
-      <p class="marea-product__lead">
-        {{ 'landing.marea.productShowcase.exportLead' | transloco }}
-      </p>
+      <ul class="marea-product__highlights" role="list">
+        <li>{{ 'landing.marea.productShowcase.highlightFlavor' | transloco }}</li>
+        <li>{{ 'landing.marea.productShowcase.highlightTrace' | transloco }}</li>
+        <li>{{ 'landing.marea.productShowcase.highlightGrow' | transloco }}</li>
+      </ul>
+      <p class="marea-product__spec">{{ 'landing.marea.productShowcase.specDescription' | transloco }}</p>
+      <p class="marea-product__weight">{{ 'landing.marea.productShowcase.netWeight' | transloco }}</p>
+      <p class="marea-product__sizes">{{ 'landing.marea.productShowcase.sizes' | transloco }}</p>
+      <ul class="marea-product__badges" role="list">
+        <li>{{ 'landing.marea.hero.badgeAntibiotics' | transloco }}</li>
+        <li>{{ 'landing.marea.hero.badgePreservatives' | transloco }}</li>
+        <li>{{ 'landing.marea.hero.badgeSulfites' | transloco }}</li>
+        <li>{{ 'landing.marea.productShowcase.badgeExport' | transloco }}</li>
+      </ul>
       <div class="marea-product__seal-wrap">
         <app-landing-picture
           class="marea-product__seal"
@@ -29,6 +42,7 @@
           [alt]="'landing.marea.productShowcase.sealAlt' | transloco"
         />
       </div>
+      <p class="marea-product__export-note">{{ 'landing.marea.productShowcase.exportLead' | transloco }}</p>
       <a routerLink="/tienda" class="marea-product__cta">
         <mat-icon aria-hidden="true">storefront</mat-icon>
         {{ 'landing.marea.productShowcase.ctaShop' | transloco }}

@@ -19,6 +19,13 @@
       align-items: center;
       gap: 2.5rem;
     }
+
+    &--compact {
+      max-width: 40rem;
+      text-align: center;
+      justify-items: center;
+      gap: 1rem;
+    }
   }
 
   &__intro {

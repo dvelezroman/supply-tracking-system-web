@@ -63,21 +63,18 @@ test.describe('Fase 4 — launch QA', () => {
     expect(count).toBeGreaterThan(5);
   });
 
-  test('contact form blocks empty submit', async ({ page }) => {
+  test('closing CTA links to shop and recipes', async ({ page }) => {
     await readyLanding(page);
     await page.locator('#marea-cta').scrollIntoViewIfNeeded();
-    await page.getByRole('button', { name: /enviar|send|submit/i }).click();
-    await expect(page.locator('.marea-final__alert--success')).toHaveCount(0);
-    await expect(page.getByRole('textbox', { name: /nombre|name/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /tienda|shop/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /recetas|recipes/i }).first()).toBeVisible();
   });
 
-  test('trace flow cards respond to keyboard', async ({ page }) => {
+  test('hero trace link reaches lookup', async ({ page }) => {
     await readyLanding(page);
-    await page.locator('#marea-trace').scrollIntoViewIfNeeded();
-    const card = page.locator('.marea-trace__card').first();
-    await card.focus();
-    await page.keyboard.press('Enter');
-    await expect(card).toHaveClass(/marea-trace__card--active/);
+    await page.locator('#marea-hero').scrollIntoViewIfNeeded();
+    await page.getByRole('link', { name: /rastrea origen|trace origin/i }).click();
+    await expect(page).toHaveURL(/\/trace/);
   });
 
   test.describe('mobile viewport (390px)', () => {

@@ -2,7 +2,9 @@
 
 .marea-product {
   padding: $section-pad-y $section-pad-x;
-  background: $marea-blanco;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, $marea-blanco 40%),
+    url('/assets/images/brand/fondos/trama-olas-celeste.png') center / cover no-repeat;
 
   &__inner {
     @include marea-container;
@@ -26,23 +28,79 @@
     filter: drop-shadow(0 18px 40px rgba(0, 0, 114, 0.12));
   }
 
-  &__title {
-    margin: 0 0 0.75rem;
+  &__kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $marea-azul-claro;
+  }
+
+  &__name {
+    margin: 0.75rem 0 0.85rem;
     @include marea-heading-font;
-    font-size: clamp(1.35rem, 3.8vw, 2rem);
-    font-weight: 600;
-    line-height: 1.25;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
     color: $marea-azul-profundo;
-    letter-spacing: -0.02em;
-    max-width: 22ch;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   &__lead {
-    margin: 0 0 1.25rem;
+    margin: 0 0 0.75rem;
     font-size: clamp(1rem, 2.2vw, 1.125rem);
     line-height: 1.55;
     color: $marea-gris-medio;
-    max-width: 38ch;
+    max-width: 42ch;
+  }
+
+  &__highlights {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: $marea-azul-principal;
+  }
+
+  &__spec,
+  &__weight,
+  &__sizes {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: $marea-gris-medio;
+    max-width: 42ch;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 114, 0.08);
+      color: $marea-azul-profundo;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+  }
+
+  &__export-note {
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+    color: $marea-azul-profundo;
+    max-width: 32ch;
   }
 
   &__seal-wrap {

@@ -24,9 +24,7 @@ import { MareaHeroSectionComponent } from './components/marea-hero-section/marea
 import { MareaProductShowcaseComponent } from './components/marea-product-showcase/marea-product-showcase.component';
 import { MareaStoryOriginComponent } from './components/marea-story-origin/marea-story-origin.component';
 import { MareaLegacyTimelineComponent } from './components/marea-legacy-timeline/marea-legacy-timeline.component';
-import { MareaTraceabilityFlowComponent } from './components/marea-traceability-flow/marea-traceability-flow.component';
 import { MareaValuesGridComponent } from './components/marea-values-grid/marea-values-grid.component';
-import { MareaTestimonialsComponent } from './components/marea-testimonials/marea-testimonials.component';
 import { MareaFinalCtaComponent } from './components/marea-final-cta/marea-final-cta.component';
 import { MareaMarySectionComponent } from './components/marea-mary-section/marea-mary-section.component';
 import { MareaRecipesTrendingComponent } from '../recipes/public/marea-recipes-trending/marea-recipes-trending.component';
@@ -58,9 +56,7 @@ type VideoOverlayMode = 'intro' | 'expand';
     MareaProductShowcaseComponent,
     MareaStoryOriginComponent,
     MareaLegacyTimelineComponent,
-    MareaTraceabilityFlowComponent,
     MareaValuesGridComponent,
-    MareaTestimonialsComponent,
     MareaFinalCtaComponent,
     MareaMarySectionComponent,
     MareaRecipesTrendingComponent,
