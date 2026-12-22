@@ -2,7 +2,27 @@
 
 // Mobile-first: base = phone; enhance at min-width breakpoints.
 
+.landing__skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: $marea-blanco;
+  color: $marea-azul-profundo;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+  &:focus {
+    left: max(12px, env(safe-area-inset-left));
+    top: max(12px, env(safe-area-inset-top));
+  }
+}
+
 .landing {
+  position: relative;
   scroll-behavior: smooth;
   min-height: 100%;
   min-height: 100dvh;

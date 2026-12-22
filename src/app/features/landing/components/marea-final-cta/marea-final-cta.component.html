@@ -2,15 +2,13 @@
   <div class="marea-final__inner">
     <h2 id="marea-final-title" class="marea-final__title">{{ 'landing.marea.finalCta.title' | transloco }}</h2>
     <figure class="marea-final__cta-figure">
-      <img
+      <app-landing-picture
         class="marea-final__cta-img"
         [src]="ctaImageUrl"
+        fallbackKey="finalCtaMenu"
         width="1200"
         height="900"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.finalCta.menuImageAlt' | transloco"
-        appLandingImageFallback="finalCtaMenu"
       />
     </figure>
     <p class="marea-final__subtitle">{{ 'landing.marea.finalCta.subtitle' | transloco }}</p>

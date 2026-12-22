@@ -32,10 +32,17 @@ $header-gap: 10px;
   bottom: max(16px, env(safe-area-inset-bottom));
   font-family: $font-body;
 
-  @media (max-width: 899px) {
+  @media (max-width: 899.98px) {
     html.marea-dock-active & {
-      bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     }
+  }
+}
+
+/* En móvil Mary vive en el dock flotante — evita dos botones en la esquina */
+@media (max-width: 899.98px) {
+  :host-context(html.marea-dock-active) .marea-chat__fab {
+    display: none;
   }
 }
 
@@ -144,9 +151,9 @@ $header-gap: 10px;
   border: 1px solid rgba(15, 52, 96, 0.1);
   animation: chat-panel-in 0.28s ease-out;
 
-  @media (max-width: 899px) {
+  @media (max-width: 899.98px) {
     html.marea-dock-active & {
-      bottom: calc(64px + #{$fab-size} + #{$fab-gap} + env(safe-area-inset-bottom, 0px));
+      bottom: calc(72px + #{$fab-gap} + env(safe-area-inset-bottom, 0px));
     }
   }
 

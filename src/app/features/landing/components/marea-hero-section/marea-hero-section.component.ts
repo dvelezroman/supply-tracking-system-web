@@ -10,14 +10,14 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatIconModule } from '@angular/material/icon';
-import { LandingImageFallbackDirective } from '../../directives/landing-image-fallback.directive';
 import { MareaLandingImages } from '../../marea-landing-images';
+import { LandingPictureComponent } from '../landing-picture/landing-picture.component';
 
 @Component({
   selector: 'app-marea-hero-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TranslocoPipe, MatIconModule, LandingImageFallbackDirective],
+  imports: [RouterLink, TranslocoPipe, MatIconModule, LandingPictureComponent],
   templateUrl: './marea-hero-section.component.html',
   styleUrl: './marea-hero-section.component.scss',
 })

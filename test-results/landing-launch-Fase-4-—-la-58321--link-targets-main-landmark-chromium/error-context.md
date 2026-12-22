@@ -1,0 +1,466 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: landing-launch.spec.ts >> Fase 4 — launch QA >> skip link targets main landmark
+- Location: e2e/landing-launch.spec.ts:18:3
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Saltar al contenido principal" [active] [ref=e5] [cursor=pointer]:
+      - /url: "#landing-main"
+    - dialog "Video de presentación Marea Alta" [ref=e6]:
+      - generic:
+        - button "Alternar sonido del video" [ref=e9] [cursor=pointer]:
+          - img [aria-hidden] [ref=e10]: volume_off
+        - button "Saltar intro" [ref=e11] [cursor=pointer]
+    - generic [ref=e16]:
+      - link "MAREA ALTA" [ref=e17] [cursor=pointer]:
+        - /url: ""
+        - img "MAREA ALTA" [ref=e18]
+      - navigation "Accesos principales" [ref=e19]:
+        - link "Recetas" [ref=e20] [cursor=pointer]:
+          - /url: recetas
+        - link "Tienda" [ref=e21] [cursor=pointer]:
+          - /url: tienda
+        - button "Mary" [ref=e22] [cursor=pointer]
+        - link "Acceso operadores — consola interna, no para clientes" [ref=e23] [cursor=pointer]:
+          - /url: auth/login
+          - text: Operadores
+      - generic [ref=e24]:
+        - button "Idioma" [ref=e27] [cursor=pointer]:
+          - img [aria-hidden] [ref=e28]: translate
+        - button "Cambiar a tema oscuro" [ref=e32] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e33]:
+            - img [aria-hidden]: light_mode
+            - img [aria-hidden]: dark_mode
+    - main [ref=e34]:
+      - generic [ref=e35]:
+        - region "Estándares de calidad para los mercados más exigentes. Producto confiable para nuestra gente." [ref=e37]:
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - heading "Estándares de calidad para los mercados más exigentes. Producto confiable para nuestra gente." [level=1] [ref=e42]:
+                - generic [ref=e43]: Estándares de calidad para los mercados más exigentes.
+                - generic [ref=e44]: Producto confiable para nuestra gente.
+              - paragraph [ref=e45]: Esta es nuestra promesa.
+              - generic [ref=e46]:
+                - link "Ir a la tienda" [ref=e47] [cursor=pointer]:
+                  - /url: tienda
+                  - img [aria-hidden] [ref=e48]: storefront
+                  - text: Ir a la tienda
+                - link "Ver recetas" [ref=e49] [cursor=pointer]:
+                  - /url: recetas
+                  - img [aria-hidden] [ref=e50]: menu_book
+                  - text: Ver recetas
+              - button "Conozca el producto" [ref=e51] [cursor=pointer]:
+                - img [aria-hidden] [ref=e53]: expand_more
+            - complementary "Garantía de calidad, video y consulta de origen" [ref=e54]:
+              - article [ref=e55]:
+                - heading "Nuestra garantía, tu tranquilidad" [level=2] [ref=e56]
+                - paragraph [ref=e57]: Camarón premium 100 % natural, con procesos que preservan sabor y origen verificable.
+                - list [ref=e58]:
+                  - listitem [ref=e59]: Sin antibióticos
+                  - listitem [ref=e60]: Sin conservantes
+                  - listitem [ref=e61]: Sin sulfitos
+              - generic [ref=e62]:
+                - button "Alternar sonido del video" [ref=e63] [cursor=pointer]:
+                  - img [aria-hidden] [ref=e64]: volume_off
+                - button "Ver video en pantalla completa" [ref=e65] [cursor=pointer]:
+                  - generic [aria-hidden]:
+                    - img [aria-hidden]: play_circle
+              - link "Trazabilidad transparente Rastrea origen" [ref=e66] [cursor=pointer]:
+                - /url: trace
+                - img [aria-hidden] [ref=e68]: qr_code_2
+                - generic [ref=e69]:
+                  - generic [ref=e70]: Trazabilidad transparente
+                  - generic [ref=e71]: Rastrea origen
+        - region "Alimentarse bien es cuestión de buenas decisiones." [ref=e73]:
+          - generic [ref=e74]:
+            - img "Empaque Marea Alta Camarón Premium, bolsa con etiqueta y código QR" [ref=e78]
+            - generic [ref=e79]:
+              - heading "Alimentarse bien es cuestión de buenas decisiones." [level=2] [ref=e80]
+              - paragraph [ref=e81]: Calidad de exportación que se queda en Ecuador.
+              - img "Sello Calidad de exportación Marea Alta" [ref=e85]
+              - link "Comprar en la tienda" [ref=e86] [cursor=pointer]:
+                - /url: tienda
+                - img [aria-hidden] [ref=e87]: storefront
+                - text: Comprar en la tienda
+        - region "Recetas para inspirarse" [ref=e89]:
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - paragraph [ref=e92]: Cocina Marea Alta
+              - heading "Recetas para inspirarse" [level=2] [ref=e93]
+              - paragraph [ref=e94]: Recomendadas por tendencia o las más populares. Filtre por tipo de plato.
+            - link "Recetas" [ref=e95] [cursor=pointer]:
+              - /url: recetas
+              - img [aria-hidden] [ref=e96]: search
+          - tablist "Tipo de listado de recetas" [ref=e100]:
+            - tab "Recomendadas" [selected] [ref=e101] [cursor=pointer]:
+              - img [aria-hidden] [ref=e102]: auto_awesome
+              - text: Recomendadas
+            - tab "Populares" [ref=e103] [cursor=pointer]:
+              - img [aria-hidden] [ref=e104]: local_fire_department
+              - text: Populares
+          - group "Filtros por categoría" [ref=e105]:
+            - button "Todas" [ref=e106] [cursor=pointer]
+            - button "Entradas / Cóctel" [ref=e107] [cursor=pointer]
+            - button "Plato fuerte" [ref=e108] [cursor=pointer]
+            - button "Transición" [ref=e109] [cursor=pointer]
+          - tabpanel [ref=e110]:
+            - link [ref=e112] [cursor=pointer]:
+              - /url: recetas/arroz-con-camarones
+              - img "Arroz con Camarones" [ref=e113]:
+                - generic [ref=e114]: Recomendada
+              - generic [ref=e115]:
+                - paragraph [ref=e116]: Plato fuerte
+                - heading "Arroz con Camarones" [level=3] [ref=e117]
+                - paragraph [ref=e118]: Arroz sazonado y cocido junto con un sofrito de vegetales y camarones jugosos.
+                - button "Me gusta" [ref=e120]:
+                  - img [aria-hidden] [ref=e121]: favorite
+                  - generic [ref=e122]: "1"
+            - link [ref=e126] [cursor=pointer]:
+              - /url: recetas/camarones-imperial-empanizados
+              - img "Camarones Imperial (Empanizados)" [ref=e127]:
+                - generic [ref=e128]: Recomendada
+              - generic [ref=e129]:
+                - paragraph [ref=e130]: Plato fuerte / Entrada
+                - heading "Camarones Imperial (Empanizados)" [level=3] [ref=e131]
+                - paragraph [ref=e132]: Camarones crujientes por fuera y suaves por dentro, ideales para sumergir en salsas.
+                - button "Me gusta" [ref=e134]:
+                  - img [aria-hidden] [ref=e135]: favorite
+                  - generic [ref=e136]: "3"
+        - region "Conozca a Mary" [ref=e140]:
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - paragraph [ref=e186]: Asistenta virtual
+              - heading "Conozca a Mary" [level=2] [ref=e187]
+              - paragraph [ref=e188]: Mary es la asistenta virtual de Marea Alta. Sugiere recetas con nuestro camarón, explica cómo leer el QR y orienta a restaurantes — con conocimiento indexado (RAG) de nuestras recetas publicadas.
+              - generic [ref=e189]:
+                - button "Abrir chat con Mary" [ref=e190]:
+                  - img [aria-hidden] [ref=e191]: chat
+                - link "Ver todas las recetas" [ref=e195] [cursor=pointer]:
+                  - /url: recetas
+                  - img [aria-hidden] [ref=e196]: menu_book
+            - generic [ref=e200]:
+              - list [ref=e201]:
+                - listitem [ref=e202]:
+                  - img [aria-hidden] [ref=e203]: restaurant_menu
+                  - generic [ref=e204]:
+                    - heading "Recetas con camarón" [level=3] [ref=e205]
+                    - paragraph [ref=e206]: Ideas de ceviche, cóctel, ajillo y platos fuertes según presentación.
+                - listitem [ref=e207]:
+                  - img [aria-hidden] [ref=e208]: auto_awesome
+                  - generic [ref=e209]:
+                    - heading "Respuestas con IA" [level=3] [ref=e210]
+                    - paragraph [ref=e211]: Usa las recetas publicadas e indexadas en nuestra base de conocimiento.
+                - listitem [ref=e212]:
+                  - img [aria-hidden] [ref=e213]: qr_code_scanner
+                  - generic [ref=e214]:
+                    - heading "Trazabilidad clara" [level=3] [ref=e215]
+                    - paragraph [ref=e216]: Le guía paso a paso para verificar un lote desde el empaque.
+                - listitem [ref=e217]:
+                  - img [aria-hidden] [ref=e218]: forum
+                  - generic [ref=e219]:
+                    - heading "Contacto humano" [level=3] [ref=e220]
+                    - paragraph [ref=e221]: Si necesita comercial o WhatsApp, Mary le pasa al equipo.
+              - group "Ejemplos de preguntas para Mary" [ref=e222]:
+                - paragraph [ref=e223]: Pruebe preguntarle
+                - generic [ref=e224]:
+                  - button "¿Qué platos variados puedo hacer con camarón cola PD?" [ref=e225] [cursor=pointer]
+                  - button "Recetas fáciles para restaurante" [ref=e226] [cursor=pointer]
+                  - button "¿Cómo consulto el lote con el QR?" [ref=e227] [cursor=pointer]
+        - region "Una marca del consumidor, para el consumidor" [ref=e229]:
+          - generic [ref=e230]:
+            - figure [ref=e231]:
+              - img "Fundadores de Marea Alta, hombre y mujer, sonriendo en una mesa de restaurante" [ref=e234]
+            - generic [ref=e235]:
+              - paragraph [ref=e236]: Cómo nace Marea Alta
+              - heading "Una marca del consumidor, para el consumidor" [level=2] [ref=e237]
+              - paragraph [ref=e238]: Biólogo marino y productor camaronero
+              - blockquote [ref=e239]:
+                - paragraph [ref=e240]: "«Mi esposa y yo siempre nos hemos considerado personas que disfrutan de una buena cena, pero algo que siempre me limitaba era la libertad y confianza de poder consumir mariscos de manera segura, y mi mayor preocupación era siempre el camarón: por años evité comer platos con estos crustáceos, fueran o no de producción. Este estigma nace por mi legado como productor camaronero y biólogo marino: trabajé en este eslabón de la cadena y aporté en el Control Nacional de Acuacultura y en empresas de insumos para el sector. Ahí conocí que la metodología de producción es de las mejores del mundo, pero en su gran mayoría ese producto no se queda en el país; lo que consumimos suelen ser camarones de lotes rechazados, inventarios por caducar o de dudosa procedencia.»"
+              - paragraph [ref=e241]: "Así nace Marea Alta: del deseo de que quien come tenga confianza en lo que está comiendo y viva una gran experiencia."
+              - paragraph [ref=e242]: — Miguel Jaramillo
+        - region "El problema del que nadie quiere hablar" [ref=e244]:
+          - generic [ref=e245]:
+            - heading "El problema del que nadie quiere hablar" [level=2] [ref=e246]
+            - paragraph [ref=e247]: Cuatro frentes donde el mercado suele fallar — y por los que trabajamos cada día.
+          - list [ref=e248]:
+            - listitem [ref=e249]:
+              - img [aria-hidden] [ref=e251]: visibility_off
+              - generic [ref=e252]:
+                - img "Costa y mar — raíz de la acuicultura" [ref=e255]
+                - generic [ref=e256]: Transparencia
+                - heading "¿De dónde viene realmente el camarón que servimos?" [level=3] [ref=e257]
+                - paragraph [ref=e258]: "Falta de claridad sobre origen, lote y cadena: el comensal y el negocio merecen saber qué hay detrás de cada porción."
+            - listitem [ref=e259]:
+              - img [aria-hidden] [ref=e261]: science
+              - generic [ref=e262]:
+                - img "Montón de camarón crudo entero" [ref=e264]
+                - generic [ref=e265]: Químicos
+                - heading "Mercado saturado de tratamientos ocultos" [level=3] [ref=e266]
+                - paragraph [ref=e267]: Antibióticos, cloro y metabisulfito usados para disfrazar calidad o alargar vida útil en lugar de producir bien desde el origen.
+            - listitem [ref=e268]:
+              - img [aria-hidden] [ref=e270]: restaurant
+              - generic [ref=e271]:
+                - img "Polvo cristalino blanco en cuenco y cucharón de madera sobre superficie oscura" [ref=e273]
+                - generic [ref=e274]: Sabor
+                - heading "Aditivos que alteran lo esencial" [level=3] [ref=e275]
+                - paragraph [ref=e276]: "No solo son poco saludables: roban el sabor y la textura auténticos del marisco."
+            - listitem [ref=e277]:
+              - img [aria-hidden] [ref=e279]: gavel
+              - generic [ref=e280]:
+                - img "Camarón — calidad en el plato" [ref=e283]
+                - generic [ref=e284]: Reputación
+                - heading "Riesgo de confianza en tu negocio" [level=3] [ref=e285]
+                - paragraph [ref=e286]: El consumidor final es más exigente cada día. Servir un producto de calidad dudosa expone directamente la reputación de tu operación.
+        - region "Trazabilidad, pureza y sabor" [ref=e288]:
+          - generic [ref=e289]:
+            - figure [ref=e290]:
+              - 'img "Infografía: trazabilidad del camarón Marea Alta de la granja al consumidor, con código QR y etapas de la cadena" [ref=e292]'
+            - generic [ref=e293]:
+              - heading "Trazabilidad, pureza y sabor" [level=2] [ref=e294]
+              - paragraph [ref=e295]: La ciencia de la pureza
+              - paragraph [ref=e296]: "Nuestro compromiso es un producto 100 % natural y libre de químicos. Un mismo código QR abre la consulta de trazabilidad: el consumidor ingresa el código de lote impreso en el empaque."
+              - paragraph [ref=e297]: "Ser productores y contar con un camarón de referencia nos respalda: socios en genética, cultivo extensivo saludable y co-packing que preservan el estándar hasta el envase."
+              - list "Compromisos de abastecimiento y calidad" [ref=e298]:
+                - listitem [ref=e299]: "Abastecimiento continuo: cosecha cada ~60 días."
+                - listitem [ref=e300]: "Tallas comerciales alineadas al mercado: 31/35 · 26/30 · 21/25."
+                - listitem [ref=e301]: "Rotación de inventarios: lotes de vida útil no mayor a 120 días desde la cosecha."
+                - listitem [ref=e302]: Co-packing personalizado que preserva conteos reales por talla, con transparencia.
+          - tablist "Trazabilidad, pureza y sabor" [ref=e303]:
+            - tab "Larvas de camarón translúcidas en agua Socio Genética y larvas Grupo Lardelce — Manta La trazabilidad empieza antes de la piscina. Cuatro módulos de producción y rigor técnico Larvas de alta calidad y monitoreo estricto" [selected] [ref=e304] [cursor=pointer]:
+              - img "Larvas de camarón translúcidas en agua" [ref=e306]
+              - generic [ref=e307]: Socio
+              - img [aria-hidden] [ref=e308]: science
+              - heading "Genética y larvas" [level=3] [ref=e309]
+              - paragraph [ref=e310]: Grupo Lardelce — Manta
+              - paragraph [ref=e311]: La trazabilidad empieza antes de la piscina.
+              - list [ref=e312]:
+                - listitem [ref=e313]: Cuatro módulos de producción y rigor técnico
+                - listitem [ref=e314]: Larvas de alta calidad y monitoreo estricto
+            - img [aria-hidden] [ref=e316]: arrow_forward
+            - tab "Vista aérea de granja acuícola con estanques entre vegetación Socio Cultivo extensivo y saludable Granja Rossana Aurelia — El Oro Ambientes controlados con foco en nutrición y bioseguridad. Aguas salobres y bioseguridad, no medicación sistemática Sabor y textura que distinguen al producto" [ref=e317] [cursor=pointer]:
+              - img "Vista aérea de granja acuícola con estanques entre vegetación" [ref=e319]
+              - generic [ref=e320]: Socio
+              - img [aria-hidden] [ref=e321]: water_drop
+              - heading "Cultivo extensivo y saludable" [level=3] [ref=e322]
+              - paragraph [ref=e323]: Granja Rossana Aurelia — El Oro
+              - paragraph [ref=e324]: Ambientes controlados con foco en nutrición y bioseguridad.
+              - list [ref=e325]:
+                - listitem [ref=e326]: Aguas salobres y bioseguridad, no medicación sistemática
+                - listitem [ref=e327]: Sabor y textura que distinguen al producto
+            - img [aria-hidden] [ref=e329]: arrow_forward
+            - 'tab "Planta de procesamiento: trabajador clasificando camarón en banda transportadora Socio Transformación y empaque Coinmarpez S.A. Co-packing con estándares que respetan la cadena de frío y la identidad del lote. Empresa familiar desde 2017, servicio cercano Del campo al empaque con frescura y confianza" [ref=e330] [cursor=pointer]':
+              - 'img "Planta de procesamiento: trabajador clasificando camarón en banda transportadora" [ref=e332]'
+              - generic [ref=e333]: Socio
+              - img [aria-hidden] [ref=e334]: inventory_2
+              - heading "Transformación y empaque" [level=3] [ref=e335]
+              - paragraph [ref=e336]: Coinmarpez S.A.
+              - paragraph [ref=e337]: Co-packing con estándares que respetan la cadena de frío y la identidad del lote.
+              - list [ref=e338]:
+                - listitem [ref=e339]: Empresa familiar desde 2017, servicio cercano
+                - listitem [ref=e340]: Del campo al empaque con frescura y confianza
+        - region "Nuestros «no» negociables" [ref=e342]:
+          - generic [ref=e343]:
+            - heading "Nuestros «no» negociables" [level=2] [ref=e344]
+            - paragraph [ref=e345]: "Oferta de valor clara: qué evitamos y cómo lo resolvemos en la práctica."
+            - generic [ref=e346]:
+              - article [ref=e347]:
+                - heading "Sin antibióticos" [level=3] [ref=e352]
+                - paragraph [ref=e353]:
+                  - generic [ref=e354]: El riesgo
+                  - text: Resistencia bacteriana y residuos químicos en el producto final.
+                - paragraph [ref=e355]:
+                  - generic [ref=e356]: Nuestra vía
+                  - text: Criamos en ambientes extensivos, saludables y controlados, con foco en nutrición y bioseguridad, no en la medicación.
+              - article [ref=e357]:
+                - heading "Sin cloro" [level=3] [ref=e361]
+                - paragraph [ref=e362]:
+                  - generic [ref=e363]: El riesgo
+                  - text: Usado para «blanquear» y desinfectar superficialmente, alterando sabor y textura.
+                - paragraph [ref=e364]:
+                  - generic [ref=e365]: Nuestra vía
+                  - text: Protocolos de producción que eliminan sabores y olores ajenos al camarón auténtico.
+              - article [ref=e366]:
+                - heading "Sin metabisulfito" [level=3] [ref=e371]
+                - paragraph [ref=e372]:
+                  - generic [ref=e373]: El riesgo
+                  - text: Control del melanosis en exceso deja regusto y encubre la calidad real.
+                - paragraph [ref=e374]:
+                  - generic [ref=e375]: Nuestra vía
+                  - text: Cadena de frío óptima en todas las etapas y vida útil del camarón no mayor a 120 días desde la cosecha, preservando color y sabor natural (sulfite-free).
+          - generic [ref=e376]:
+            - 'heading "Marea Alta: Eleva el estándar de tu negocio" [level=2] [ref=e377]'
+            - paragraph [ref=e378]: Lo que tu cliente final y tu marca ganan al elegir un producto con historia verificable.
+            - generic [ref=e379]:
+              - article [ref=e380]:
+                - heading "Diferenciación Profunda" [level=3] [ref=e385]
+                - paragraph [ref=e386]: Ofrece a tus clientes un producto con una historia y pureza que nadie más puede igualar.
+              - article [ref=e387]:
+                - heading "Garantía de Calidad" [level=3] [ref=e392]
+                - paragraph [ref=e393]: Trazabilidad total y 100% libre de antibióticos, cloro y metabisulfito.
+              - article [ref=e394]:
+                - heading "Sabor Real" [level=3] [ref=e399]
+                - paragraph [ref=e400]: Experiencia gourmet superior en cada comida, debido a su cadena de frío controlada y frescura inmediata.
+              - article [ref=e401]:
+                - heading "Practicidad" [level=3] [ref=e406]
+                - paragraph [ref=e407]: Ahorro de tiempo con calidad garantizada por sus empaques listos para cocinar con tallas comerciales que se ajustan a tu negocio.
+        - region "Historias en mesa y en carta" [ref=e409]:
+          - generic [ref=e410]:
+            - heading "Historias en mesa y en carta" [level=2] [ref=e411]
+            - paragraph [ref=e412]: Quienes ya sirven Marea Alta cuentan con historia verificable y tranquilidad para su marca.
+          - region "Testimonios de clientes, carrusel horizontal" [ref=e413]:
+            - button "Opinión anterior" [ref=e414] [cursor=pointer]:
+              - img [aria-hidden] [ref=e415]: chevron_left
+            - generic [ref=e419]:
+              - figure "Marco Salazar Chef ejecutivo — Restaurante, Guayaquil" [ref=e420]:
+                - img "Retrato de chef en cocina" [ref=e423]
+                - generic "5 of 5" [ref=e424]:
+                  - img [aria-hidden] [ref=e425]: star
+                  - img [aria-hidden] [ref=e426]: star
+                  - img [aria-hidden] [ref=e427]: star
+                  - img [aria-hidden] [ref=e428]: star
+                  - img [aria-hidden] [ref=e429]: star
+                - blockquote [ref=e430]:
+                  - paragraph [ref=e431]: «Por fin puedo explicar a mis comensales de dónde viene el camarón y respaldarlo con datos en el QR. Menos incertidumbre para mi brigada y mejor experiencia en sala.»
+                - generic [ref=e432]:
+                  - generic [ref=e433]: Marco Salazar
+                  - generic [ref=e434]: Chef ejecutivo — Restaurante, Guayaquil
+              - figure "Valeria Mendoza Gerente de operaciones — Food service, Quito" [ref=e435]:
+                - img "Mesa con comida casera" [ref=e438]
+                - generic "5 of 5" [ref=e439]:
+                  - img [aria-hidden] [ref=e440]: star
+                  - img [aria-hidden] [ref=e441]: star
+                  - img [aria-hidden] [ref=e442]: star
+                  - img [aria-hidden] [ref=e443]: star
+                  - img [aria-hidden] [ref=e444]: star
+                - blockquote [ref=e445]:
+                  - paragraph [ref=e446]: "«Pasamos de «otro camarón más» a un argumento claro en carta: trazabilidad y un producto sin atajos químicos. Mis clientes corporativos lo notan en cada servicio.»"
+                - generic [ref=e447]:
+                  - generic [ref=e448]: Valeria Mendoza
+                  - generic [ref=e449]: Gerente de operaciones — Food service, Quito
+              - figure "Diego Villavicencio Director de alimentos y bebidas — Hotel, Manta" [ref=e450]:
+                - img "Retrato de profesional en entorno de oficina" [ref=e453]
+                - generic "5 of 5" [ref=e454]:
+                  - img [aria-hidden] [ref=e455]: star
+                  - img [aria-hidden] [ref=e456]: star
+                  - img [aria-hidden] [ref=e457]: star
+                  - img [aria-hidden] [ref=e458]: star
+                  - img [aria-hidden] [ref=e459]: star
+                - blockquote [ref=e460]:
+                  - paragraph [ref=e461]: «En room service y eventos necesitamos responder al instante si un huésped pregunta por el origen. Con el QR del lote la información está ordenada; mi equipo ya no improvisa respuestas.»
+                - generic [ref=e462]:
+                  - generic [ref=e463]: Diego Villavicencio
+                  - generic [ref=e464]: Director de alimentos y bebidas — Hotel, Manta
+              - figure "Ana Lucía Terán Propietaria — Cevichería, Santa Elena" [ref=e465]:
+                - img "Retrato de mujer profesional sonriendo" [ref=e468]
+                - generic "5 of 5" [ref=e469]:
+                  - img [aria-hidden] [ref=e470]: star
+                  - img [aria-hidden] [ref=e471]: star
+                  - img [aria-hidden] [ref=e472]: star
+                  - img [aria-hidden] [ref=e473]: star
+                  - img [aria-hidden] [ref=e474]: star
+                - blockquote [ref=e475]:
+                  - paragraph [ref=e476]: «En la costa el cliente compara siempre. Acá el camarón se siente limpio en boca y la trazabilidad nos ayuda cuando vienen grupos que piden certificaciones sin vueltas.»
+                - generic [ref=e477]:
+                  - generic [ref=e478]: Ana Lucía Terán
+                  - generic [ref=e479]: Propietaria — Cevichería, Santa Elena
+              - figure "Fernando Benítez Chef ejecutivo — Catering corporativo, Guayaquil" [ref=e480]:
+                - img "Retrato de hombre con traje en interior" [ref=e483]
+                - generic "5 of 5" [ref=e484]:
+                  - img [aria-hidden] [ref=e485]: star
+                  - img [aria-hidden] [ref=e486]: star
+                  - img [aria-hidden] [ref=e487]: star
+                  - img [aria-hidden] [ref=e488]: star
+                  - img [aria-hidden] [ref=e489]: star
+                - blockquote [ref=e490]:
+                  - paragraph [ref=e491]: "«Manejamos banquetes con alto volumen: lo que más valoro es que cada ingreso llega con datos del lote claros; mi cocina no pierde tiempo buscando correos viejos para certificados.»"
+                - generic [ref=e492]:
+                  - generic [ref=e493]: Fernando Benítez
+                  - generic [ref=e494]: Chef ejecutivo — Catering corporativo, Guayaquil
+            - button "Opinión siguiente" [ref=e495] [cursor=pointer]:
+              - img [aria-hidden] [ref=e496]: chevron_right
+        - region "Eleve el estándar de su negocio" [ref=e500]:
+          - generic [ref=e501]:
+            - heading "Eleve el estándar de su negocio" [level=2] [ref=e502]
+            - figure [ref=e503]:
+              - img "Menú de restaurante frente al mar con códigos QR junto a platos de mariscos — trazabilidad en la carta" [ref=e506]
+            - paragraph [ref=e507]: Compre en la tienda, explore recetas con Mary, escríbanos por WhatsApp — o verifique un lote con el QR del envase.
+            - generic [ref=e508]:
+              - heading "Solicite información" [level=3] [ref=e509]
+              - paragraph [ref=e510]: Cuéntenos sobre su negocio y le respondemos con opciones de surtido y trazabilidad.
+              - generic [ref=e511]:
+                - textbox [ref=e513]
+                - generic [ref=e516]:
+                  - generic [ref=e517]:
+                    - text: Nombre
+                    - generic [aria-hidden] [ref=e518]: "*"
+                  - textbox "Nombre" [required] [ref=e520]
+                - generic [ref=e524]:
+                  - generic [ref=e525]:
+                    - text: Correo
+                    - generic [aria-hidden] [ref=e526]: "*"
+                  - textbox "Correo" [required] [ref=e528]
+                - generic [ref=e532]:
+                  - generic [ref=e533]:
+                    - text: Teléfono / WhatsApp
+                    - generic [aria-hidden] [ref=e534]: "*"
+                  - textbox "Teléfono / WhatsApp" [required] [ref=e536]
+                - generic [ref=e540] [cursor=pointer]:
+                  - generic [ref=e541]:
+                    - text: Tipo de cliente
+                    - generic [aria-hidden] [ref=e542]: "*"
+                  - combobox "Tipo de cliente Restaurante / food service" [required] [ref=e544]:
+                    - generic [ref=e545]: Restaurante / food service
+                - generic [ref=e555]:
+                  - generic: Mensaje (opcional)
+                  - textbox "Mensaje (opcional)" [ref=e558]
+                - button "Enviar solicitud" [ref=e560]
+            - generic [ref=e564]:
+              - link "Ver recetas" [ref=e565] [cursor=pointer]:
+                - /url: recetas
+                - img [aria-hidden] [ref=e566]: menu_book
+              - link "Ir a la tienda" [ref=e570] [cursor=pointer]:
+                - /url: tienda
+                - img [aria-hidden] [ref=e571]: storefront
+              - link "Escríbanos por WhatsApp" [ref=e575] [cursor=pointer]:
+                - /url: https://wa.me/593999530981
+              - link "Verificar código de lote" [ref=e582] [cursor=pointer]:
+                - /url: trace
+                - img [aria-hidden] [ref=e583]: qr_code_scanner
+      - region "Redes sociales" [ref=e587]:
+        - heading "Redes sociales" [level=2] [ref=e588]
+        - paragraph [ref=e589]: Siga a Marea Alta para novedades, historias del producto y contenido desde la costa.
+        - list [ref=e590]:
+          - listitem [ref=e591]:
+            - link "Instagram" [ref=e592] [cursor=pointer]:
+              - /url: https://www.instagram.com/marea_alta_ec?igsh=N3Rvd25xOTl5dG55
+          - listitem [ref=e596]:
+            - link "Facebook" [ref=e597] [cursor=pointer]:
+              - /url: https://www.facebook.com/
+          - listitem [ref=e601]:
+            - link "TikTok" [ref=e602] [cursor=pointer]:
+              - /url: https://www.tiktok.com/
+    - contentinfo [ref=e606]:
+      - generic [ref=e607]: Marea Alta · Salud, confianza y excelencia · Trazabilidad transparente para quien sirve y quien consume
+      - generic [ref=e608]:
+        - generic [ref=e609]: Desarrollado por
+        - link [ref=e610] [cursor=pointer]:
+          - /url: https://bitflow.bid/
+          - img "BITFLOW" [ref=e611]
+  - button "Abrir chat con Mary" [ref=e613] [cursor=pointer]
+```

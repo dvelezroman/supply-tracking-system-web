@@ -155,6 +155,7 @@
     "optionalDetails": "Detalles opcionales…"
   },
   "landing": {
+    "skipToContent": "Saltar al contenido principal",
       "toolbar": {
       "brandTitle": "MAREA ALTA",
       "navAria": "Accesos principales",

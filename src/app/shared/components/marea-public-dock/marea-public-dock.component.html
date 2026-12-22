@@ -20,6 +20,15 @@
       <mat-icon aria-hidden="true">storefront</mat-icon>
       <span>{{ 'landing.marea.dock.shop' | transloco }}</span>
     </a>
+    <button
+      type="button"
+      class="marea-dock__mary-fab"
+      (click)="openMary()"
+      [attr.aria-label]="'chatbot.open' | transloco"
+    >
+      <app-marea-mary-shrimp class="marea-dock__mary-shrimp" size="sm" [decorative]="true" />
+      <span class="marea-dock__mary-fab-pulse" aria-hidden="true"></span>
+    </button>
     <a
       routerLink="/recetas"
       routerLinkActive="marea-dock__item--active"
@@ -28,9 +37,5 @@
       <mat-icon aria-hidden="true">menu_book</mat-icon>
       <span>{{ 'landing.marea.dock.recipes' | transloco }}</span>
     </a>
-    <button type="button" class="marea-dock__item marea-dock__item--mary" (click)="openMary()">
-      <app-marea-mary-shrimp class="marea-dock__mary-shrimp" size="xs" [decorative]="true" />
-      <span>{{ 'landing.marea.dock.mary' | transloco }}</span>
-    </button>
   </nav>
 }

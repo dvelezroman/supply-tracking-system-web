@@ -1,10 +1,12 @@
 <section class="marea-hero" id="marea-hero" aria-labelledby="marea-hero-title">
   <div class="marea-hero__media" aria-hidden="true">
-    <img
+    <app-landing-picture
       class="marea-hero__photo"
       [src]="img.heroBackground"
-      alt=""
-      appLandingImageFallback="heroBackground"
+      fallbackKey="heroBackground"
+      [alt]="'landing.marea.images.heroBg' | transloco"
+      loading="eager"
+      fetchPriority="high"
     />
     <div class="marea-hero__veil"></div>
   </div>

@@ -155,6 +155,7 @@
     "optionalDetails": "Optional details…"
   },
   "landing": {
+    "skipToContent": "Skip to main content",
       "toolbar": {
       "brandTitle": "MAREA ALTA",
       "navAria": "Primary navigation",

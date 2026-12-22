@@ -22,7 +22,7 @@ Angular 17 application for operators and admins: dashboard, products, production
    npm start
    ```
 
-   The app is served at `http://localhost:4200` by default. HTTP calls use a relative base (`/api/v0`, see `src/environments/environment.ts`); `proxy.conf.json` forwards `/api` to `http://localhost:3000`.
+   The app is served at `http://localhost:4200` by default. HTTP calls use a relative base (`/api/v0`, see `src/environments/environment.ts`); `proxy.conf.js` forwards `/api` to `http://localhost:3000` and serves `robots.txt` / `sitemap.xml` in dev.
 
 3. Ensure the API is up and reachable (same machine: start the API from the `../api` project with `npm run start:dev`).
 
@@ -60,7 +60,7 @@ Translations live under `src/assets/i18n/` (`es.json`, `en.json`). The app uses 
 - `src/app/features/` — Feature areas (auth, dashboard, products, lots, traceability, public trace, users)
 - `src/app/shared/` — Reusable components
 - `src/environments/` — Build-time configuration
-- `proxy.conf.json` — Dev-only proxy from `/api` to the Nest server
+- `proxy.conf.js` — Dev proxy `/api` → Nest + `robots.txt` / `sitemap.xml` en `ng serve`
 
 ## Building for deployment
 

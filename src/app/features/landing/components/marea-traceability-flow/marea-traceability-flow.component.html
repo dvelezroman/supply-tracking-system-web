@@ -1,15 +1,13 @@
 <section class="marea-trace" id="marea-trace" aria-labelledby="marea-trace-title">
   <div class="marea-trace__intro">
     <figure class="marea-trace__figure">
-      <img
+      <app-landing-picture
         class="marea-trace__hero-img"
         [src]="photos.valueProposition"
+        fallbackKey="trace.valueProposition"
         width="1200"
         height="900"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.images.traceValueProposition' | transloco"
-        appLandingImageFallback="trace.valueProposition"
       />
     </figure>
     <div class="marea-trace__header">
@@ -36,15 +34,13 @@
       (click)="select('s1')"
       (keyup.enter)="select('s1')"
     >
-      <img
+      <app-landing-picture
         class="marea-trace__photo"
         [src]="photos.s1"
+        fallbackKey="trace.s1"
         width="800"
         height="420"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.images.traceS1' | transloco"
-        appLandingImageFallback="trace.s1"
       />
       <span class="marea-trace__badge">{{ 'landing.marea.trace.badge' | transloco }}</span>
       <mat-icon class="marea-trace__icon" aria-hidden="true">science</mat-icon>
@@ -70,15 +66,13 @@
       (click)="select('s2')"
       (keyup.enter)="select('s2')"
     >
-      <img
+      <app-landing-picture
         class="marea-trace__photo"
         [src]="photos.s2"
+        fallbackKey="trace.s2"
         width="800"
         height="420"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.images.traceS2' | transloco"
-        appLandingImageFallback="trace.s2"
       />
       <span class="marea-trace__badge">{{ 'landing.marea.trace.badge' | transloco }}</span>
       <mat-icon class="marea-trace__icon" aria-hidden="true">water_drop</mat-icon>
@@ -104,15 +98,13 @@
       (click)="select('s3')"
       (keyup.enter)="select('s3')"
     >
-      <img
+      <app-landing-picture
         class="marea-trace__photo"
         [src]="photos.s3"
+        fallbackKey="trace.s3"
         width="800"
         height="420"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.images.traceS3' | transloco"
-        appLandingImageFallback="trace.s3"
       />
       <span class="marea-trace__badge">{{ 'landing.marea.trace.badge' | transloco }}</span>
       <mat-icon class="marea-trace__icon" aria-hidden="true">inventory_2</mat-icon>

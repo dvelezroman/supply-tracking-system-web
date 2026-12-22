@@ -8,8 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { LandingImageFallbackDirective } from '../../directives/landing-image-fallback.directive';
 import { MareaLandingImages } from '../../marea-landing-images';
+import { LandingPictureComponent } from '../landing-picture/landing-picture.component';
 import {
   LandingContactInterest,
   LandingContactService,
@@ -31,7 +31,7 @@ type SubmitState = 'idle' | 'loading' | 'success' | 'error';
     MatSelectModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    LandingImageFallbackDirective,
+    LandingPictureComponent,
   ],
   templateUrl: './marea-final-cta.component.html',
   styleUrl: './marea-final-cta.component.scss',

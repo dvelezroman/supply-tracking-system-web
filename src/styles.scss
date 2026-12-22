@@ -188,8 +188,8 @@ app-recipe-search {
 }
 
 /* Public guest dock: only on small screens — keep content clear of fixed bottom nav */
-@media (max-width: 899px) {
+@media (max-width: 899.98px) {
   html.marea-dock-active body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 }

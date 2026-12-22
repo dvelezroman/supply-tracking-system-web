@@ -35,7 +35,7 @@ test.describe('Landing Marea Alta', () => {
     await expect(page.getByText(/Nuestra garantía|Our guarantee/i)).toBeVisible();
     await expect(page.getByRole('link', { name: /Rastrea origen|Trace origin/i })).toBeVisible();
     await expect(page.locator('#marea-producto')).toBeVisible();
-    await expect(page.locator('#marea-producto img.marea-product__pack')).toBeVisible();
+    await expect(page.locator('img.marea-product__pack')).toBeVisible();
   });
 
   test('phase 1 scroll: recipes before story; no explore gate or diagrams', async ({ page }) => {
@@ -109,7 +109,7 @@ test.describe('Landing Marea Alta', () => {
     await page.goto('/');
     await dismissIntroIfPresent(page);
 
-    const heroImg = page.locator('.marea-hero__photo');
+    const heroImg = page.locator('img.marea-hero__photo');
     await expect(heroImg).toBeVisible();
     const src = await heroImg.getAttribute('src');
     expect(src).toBeTruthy();

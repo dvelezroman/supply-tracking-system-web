@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node -e \"const fs=require('fs');const p='node_modules/@angular/cli/bin/ng.js';if(!fs.existsSync(p)){console.error('\\n[@angular/cli missing] Install deps in THIS folder (where package.json is):\\n  npm ci --include=dev\\nIf it still fails: npm config get production  (must be false)\\n');process.exit(1)}\" && node scripts/sync-seo-artifacts.mjs",
+    "prebuild": "node -e \"const fs=require('fs');const p='node_modules/@angular/cli/bin/ng.js';if(!fs.existsSync(p)){console.error('\\n[@angular/cli missing] Install deps in THIS folder (where package.json is):\\n  npm ci --include=dev\\nIf it still fails: npm config get production  (must be false)\\n');process.exit(1)}\" && node scripts/optimize-landing-images.mjs && node scripts/sync-seo-artifacts.mjs",
     "seo:sync": "node scripts/sync-seo-artifacts.mjs",
+    "landing:images": "node scripts/optimize-landing-images.mjs",
     "ng": "node ./node_modules/@angular/cli/bin/ng.js",
     "start": "node ./node_modules/@angular/cli/bin/ng.js serve",
     "build": "node ./node_modules/@angular/cli/bin/ng.js build",
@@ -12,6 +13,10 @@
     "test": "node ./node_modules/@angular/cli/bin/ng.js test",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
+    "qa:landing": "playwright test e2e/landing.spec.ts e2e/landing-launch.spec.ts",
+    "qa:landing:dist": "node scripts/qa-landing-dist.mjs",
+    "qa:lighthouse": "node scripts/qa-lighthouse.mjs",
+    "qa:launch": "npm run build && npm run qa:landing:dist",
     "serve:ssr:supply-tracking-web": "node dist/supply-tracking-web/server/server.mjs"
   },
   "dependencies": {

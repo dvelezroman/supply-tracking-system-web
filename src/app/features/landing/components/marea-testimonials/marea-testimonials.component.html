@@ -28,15 +28,13 @@
       <div class="marea-testimonials__track">
         @for (id of testimonialIds; track id) {
           <figure class="marea-testimonials__card">
-            <img
+            <app-landing-picture
               class="marea-testimonials__avatar"
               [src]="avatars[id]"
+              [fallbackKey]="'testimonials.' + id"
               width="96"
               height="96"
-              loading="lazy"
-              decoding="async"
               [alt]="('landing.marea.images.testimonial' + id.slice(1)) | transloco"
-              [appLandingImageFallback]="'testimonials.' + id"
             />
             <div class="marea-testimonials__stars" aria-label="5 of 5">
               @for (s of stars; track s) {

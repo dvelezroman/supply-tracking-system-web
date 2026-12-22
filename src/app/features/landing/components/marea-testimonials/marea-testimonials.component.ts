@@ -14,14 +14,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { fromEvent } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
-import { LandingImageFallbackDirective } from '../../directives/landing-image-fallback.directive';
 import { MareaLandingImages } from '../../marea-landing-images';
+import { LandingPictureComponent } from '../landing-picture/landing-picture.component';
 
 @Component({
   selector: 'app-marea-testimonials',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, MatButtonModule, MatIconModule, LandingImageFallbackDirective],
+  imports: [TranslocoPipe, MatButtonModule, MatIconModule, LandingPictureComponent],
   templateUrl: './marea-testimonials.component.html',
   styleUrl: './marea-testimonials.component.scss',
 })

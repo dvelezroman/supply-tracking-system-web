@@ -1,4 +1,5 @@
 <div class="landing">
+  <a class="landing__skip" href="#landing-main">{{ 'landing.skipToContent' | transloco }}</a>
   @if (videoOverlayOpen()) {
     <div
       class="landing-intro"
@@ -23,7 +24,7 @@
           [src]="introVideoSrc()"
           autoplay
           playsinline
-          preload="auto"
+          preload="metadata"
           [muted]="introMuted()"
           (ended)="onOverlayVideoEnded()"
           (error)="onIntroVideoError($event)"
@@ -123,7 +124,7 @@
     </div>
   </mat-toolbar>
 
-  <main class="landing__main">
+  <main id="landing-main" class="landing__main" tabindex="-1">
     <div class="landing__marea">
       <app-marea-hero-section
         [videoSrc]="introVideoSrc()"

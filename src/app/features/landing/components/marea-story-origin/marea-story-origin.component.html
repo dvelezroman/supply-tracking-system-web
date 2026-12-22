@@ -1,15 +1,13 @@
 <section class="marea-story" id="marea-story" aria-labelledby="marea-story-title">
   <div class="marea-story__grid">
     <figure class="marea-story__figure">
-      <img
+      <app-landing-picture
         class="marea-story__photo"
         [src]="img.story"
+        fallbackKey="story"
         width="1024"
         height="1024"
-        loading="lazy"
-        decoding="async"
         [alt]="'landing.marea.images.story' | transloco"
-        appLandingImageFallback="story"
       />
     </figure>
     <div class="marea-story__text">
