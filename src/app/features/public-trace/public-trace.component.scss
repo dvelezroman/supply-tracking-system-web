@@ -294,7 +294,7 @@
 .trace-journey {
   padding: 16px;
   border-radius: 12px;
-  background: var(--st-surface-elevated, #f8fafc);
+  background: var(--st-surface-elevated);
   border: 1px solid var(--st-border);
 
   &__title {
@@ -636,7 +636,7 @@
     padding: 20px 18px;
     border-radius: 14px;
     border: 1px solid var(--st-border);
-    background: var(--st-surface-elevated, #f8fafc);
+    background: var(--st-surface-elevated);
     text-align: center;
   }
 
