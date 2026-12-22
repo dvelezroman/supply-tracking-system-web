@@ -71,9 +71,10 @@
 
   &--mary {
     color: #ffd93d;
-
-    mat-icon {
-      color: #ffd93d;
-    }
   }
+}
+
+.marea-dock__mary-shrimp {
+  margin-bottom: 1px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
 }

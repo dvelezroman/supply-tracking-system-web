@@ -16,9 +16,9 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { fromEvent } from 'rxjs';
-import { environment } from '../../../../environments/environment';
 import { RecipesPublicApiService } from '../../../features/recipes/services/recipes-api.service';
 import { MAREA_CHAT_OPEN_EVENT } from '../../../features/landing/components/marea-mary-section/marea-mary-section.component';
+import { MareaMaryShrimpComponent } from '../marea-mary-shrimp/marea-mary-shrimp.component';
 import { RECIPE_CONTENT_EN } from '../../../features/recipes/public/shared/recipe-content-i18n';
 import { isTraceabilityQuestion } from './traceability-intent';
 
@@ -133,7 +133,7 @@ const CHAT_OPTIONS: {
   selector: 'app-marea-chatbot',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, TranslocoPipe, MatButtonModule, MatIconModule],
+  imports: [FormsModule, RouterLink, TranslocoPipe, MatButtonModule, MatIconModule, MareaMaryShrimpComponent],
   templateUrl: './marea-chatbot.component.html',
   styleUrl: './marea-chatbot.component.scss',
 })
@@ -146,9 +146,6 @@ export class MareaChatbotComponent implements OnInit, AfterViewChecked {
   private chipsEl = viewChild<ElementRef<HTMLElement>>('chips');
   private shouldScroll = false;
 
-  readonly logoUrl =
-    environment.labelLogoUrl?.trim() || environment.labelLogoFallbackUrl?.trim() || '';
-  private readonly logoFallbackUrl = environment.labelLogoFallbackUrl?.trim() || null;
   readonly optionRows = CHAT_OPTIONS;
 
   readonly open = signal(false);
@@ -383,14 +380,5 @@ export class MareaChatbotComponent implements OnInit, AfterViewChecked {
   recipeRefName(ref: { slug: string; name: string }): string {
     if (this.transloco.getActiveLang() !== 'en') return ref.name;
     return RECIPE_CONTENT_EN[ref.slug]?.name ?? ref.name;
-  }
-
-  onLogoError(event: Event): void {
-    const fallback = this.logoFallbackUrl;
-    if (!fallback) return;
-    const img = event.target as HTMLImageElement | null;
-    if (!img || img.dataset['logoFallback'] === '1') return;
-    img.dataset['logoFallback'] = '1';
-    img.src = fallback;
   }
 }

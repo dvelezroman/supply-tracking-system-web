@@ -2,15 +2,8 @@
   <div class="marea-mary__inner">
     <div class="marea-mary__intro">
       <div class="marea-mary__avatar-wrap" aria-hidden="true">
-        <img
-          class="marea-mary__avatar"
-          [src]="logoUrl"
-          alt=""
-          width="88"
-          height="88"
-          (error)="onLogoError($event)"
-        />
-        <span class="marea-mary__pulse"></span>
+        <app-marea-mary-shrimp class="marea-mary__shrimp" size="lg" [decorative]="true" />
+        <span class="marea-mary__pulse" aria-hidden="true"></span>
       </div>
       <p class="marea-mary__eyebrow">{{ 'landing.marea.mary.eyebrow' | transloco }}</p>
       <h2 id="marea-mary-title" class="marea-mary__title">

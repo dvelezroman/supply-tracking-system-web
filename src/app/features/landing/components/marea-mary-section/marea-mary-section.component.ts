@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { environment } from '../../../../../environments/environment';
+import { MareaMaryShrimpComponent } from '../../../../shared/components/marea-mary-shrimp/marea-mary-shrimp.component';
 
 /** Dispatched on `window` so FAB chat opens from landing CTAs. */
 export const MAREA_CHAT_OPEN_EVENT = 'marea-chat:open';
@@ -12,15 +12,11 @@ export const MAREA_CHAT_OPEN_EVENT = 'marea-chat:open';
   selector: 'app-marea-mary-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TranslocoPipe, MatButtonModule, MatIconModule],
+  imports: [RouterLink, TranslocoPipe, MatButtonModule, MatIconModule, MareaMaryShrimpComponent],
   templateUrl: './marea-mary-section.component.html',
   styleUrl: './marea-mary-section.component.scss',
 })
 export class MareaMarySectionComponent {
-  readonly logoUrl =
-    environment.labelLogoUrl?.trim() || environment.labelLogoFallbackUrl?.trim() || '';
-  private readonly logoFallbackUrl = environment.labelLogoFallbackUrl?.trim() || null;
-
   readonly features = [
     { icon: 'restaurant_menu', titleKey: 'landing.marea.mary.f1Title', bodyKey: 'landing.marea.mary.f1Body' },
     { icon: 'auto_awesome', titleKey: 'landing.marea.mary.f2Title', bodyKey: 'landing.marea.mary.f2Body' },
@@ -40,14 +36,5 @@ export class MareaMarySectionComponent {
         detail: promptKey ? { promptKey } : {},
       }),
     );
-  }
-
-  onLogoError(event: Event): void {
-    const fallback = this.logoFallbackUrl;
-    if (!fallback) return;
-    const img = event.target as HTMLImageElement | null;
-    if (!img || img.dataset['logoFallback'] === '1') return;
-    img.dataset['logoFallback'] = '1';
-    img.src = fallback;
   }
 }

@@ -9,14 +9,7 @@
       <header class="marea-chat__head">
         <div class="marea-chat__head-brand">
           <div class="marea-chat__head-avatar" aria-hidden="true">
-            <img
-              class="marea-chat__head-logo"
-              [src]="logoUrl"
-              alt=""
-              width="40"
-              height="40"
-              (error)="onLogoError($event)"
-            />
+            <app-marea-mary-shrimp class="marea-chat__head-shrimp" size="md" [decorative]="true" />
             <span class="marea-chat__online-dot"></span>
           </div>
           <div class="marea-chat__head-copy">
@@ -54,7 +47,7 @@
           >
             @if (line.role === 'bot') {
               <div class="marea-chat__avatar" aria-hidden="true">
-                <img [src]="logoUrl" alt="" width="28" height="28" (error)="onLogoError($event)" />
+                <app-marea-mary-shrimp size="xs" [decorative]="true" />
               </div>
             }
             <div class="marea-chat__bubble">
@@ -112,7 +105,7 @@
         @if (busy()) {
           <div class="marea-chat__row marea-chat__row--bot">
             <div class="marea-chat__avatar" aria-hidden="true">
-              <img [src]="logoUrl" alt="" width="28" height="28" (error)="onLogoError($event)" />
+              <app-marea-mary-shrimp size="xs" [decorative]="true" />
             </div>
             <div class="marea-chat__bubble marea-chat__bubble--busy" [attr.aria-label]="'chatbot.typing' | transloco">
               <span class="marea-chat__typing" aria-hidden="true">
@@ -207,14 +200,7 @@
       @if (open()) {
         <mat-icon class="marea-chat__fab-close">close</mat-icon>
       } @else {
-        <img
-          class="marea-chat__fab-logo"
-          [src]="logoUrl"
-          alt=""
-          width="30"
-          height="30"
-          (error)="onLogoError($event)"
-        />
+        <app-marea-mary-shrimp class="marea-chat__fab-shrimp" size="sm" [decorative]="true" />
         <span class="marea-chat__fab-pulse" aria-hidden="true"></span>
       }
     </span>

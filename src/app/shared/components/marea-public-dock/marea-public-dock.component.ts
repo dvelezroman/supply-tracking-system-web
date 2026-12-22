@@ -13,12 +13,13 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { MatIconModule } from '@angular/material/icon';
 import { filter, map, startWith } from 'rxjs';
 import { MAREA_CHAT_OPEN_EVENT } from '../../../features/landing/components/marea-mary-section/marea-mary-section.component';
+import { MareaMaryShrimpComponent } from '../marea-mary-shrimp/marea-mary-shrimp.component';
 
 @Component({
   selector: 'app-marea-public-dock',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, TranslocoPipe, MatIconModule],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe, MatIconModule, MareaMaryShrimpComponent],
   templateUrl: './marea-public-dock.component.html',
   styleUrl: './marea-public-dock.component.scss',
 })

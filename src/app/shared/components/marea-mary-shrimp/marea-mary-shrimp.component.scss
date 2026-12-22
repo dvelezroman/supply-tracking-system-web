@@ -1,0 +1,161 @@
+:host {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: middle;
+
+  &.marea-mary-shrimp--xs {
+    width: 26px;
+    height: 26px;
+  }
+
+  &.marea-mary-shrimp--sm {
+    width: 32px;
+    height: 32px;
+  }
+
+  &.marea-mary-shrimp--md {
+    width: 44px;
+    height: 44px;
+  }
+
+  &.marea-mary-shrimp--lg {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.mary-shrimp__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(10, 26, 51, 0.22));
+}
+
+:host:not(.marea-mary-shrimp--static) {
+  .mary-shrimp__float {
+    animation: mary-float 3.2s ease-in-out infinite;
+    transform-origin: 50% 55%;
+  }
+
+  .mary-shrimp__tail {
+    animation: mary-tail-wag 0.55s ease-in-out infinite alternate;
+  }
+
+  .mary-shrimp__antenna--l {
+    animation: mary-antenna-l 1.8s ease-in-out infinite;
+    transform-origin: 42px 28px;
+  }
+
+  .mary-shrimp__antenna--r {
+    animation: mary-antenna-r 2s ease-in-out infinite;
+    transform-origin: 52px 26px;
+  }
+
+  .mary-shrimp__bow {
+    animation: mary-bow-bob 2.4s ease-in-out infinite;
+    transform-origin: 0 5px;
+  }
+
+  .mary-shrimp__blink {
+    animation: mary-blink 4.5s ease-in-out infinite;
+  }
+
+  .mary-shrimp__leg {
+    animation: mary-leg-kick 0.4s ease-in-out infinite alternate;
+    transform-origin: center top;
+  }
+
+  .mary-shrimp__leg--d {
+    animation-delay: 0.12s;
+  }
+
+  .mary-shrimp__leg--d2 {
+    animation-delay: 0.24s;
+  }
+}
+
+@keyframes mary-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes mary-tail-wag {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes mary-antenna-l {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes mary-antenna-r {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes mary-bow-bob {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-1px);
+  }
+}
+
+@keyframes mary-blink {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  94%,
+  96% {
+    opacity: 1;
+  }
+}
+
+@keyframes mary-leg-kick {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host:not(.marea-mary-shrimp--static) {
+    .mary-shrimp__float,
+    .mary-shrimp__tail,
+    .mary-shrimp__antenna--l,
+    .mary-shrimp__antenna--r,
+    .mary-shrimp__bow,
+    .mary-shrimp__blink,
+    .mary-shrimp__leg {
+      animation: none !important;
+    }
+  }
+}

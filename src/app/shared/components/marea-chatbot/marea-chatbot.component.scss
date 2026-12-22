@@ -85,17 +85,13 @@ $header-gap: 10px;
   overflow: visible;
 }
 
-.marea-chat__fab-logo {
-  display: block;
-  object-fit: contain;
-  background: #fff;
-  border-radius: 50%;
-  padding: 4px;
-  width: 34px;
-  height: 34px;
-  box-sizing: border-box;
+.marea-chat__fab-shrimp {
   position: relative;
   z-index: 1;
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+  box-sizing: content-box;
 }
 
 .marea-chat__fab-close {
@@ -196,15 +192,12 @@ $header-gap: 10px;
   flex-shrink: 0;
 }
 
-.marea-chat__head-logo {
+.marea-chat__head-shrimp {
   display: block;
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
   background: #fff;
-  object-fit: contain;
-  padding: 3px;
-  box-sizing: border-box;
+  padding: 2px;
+  box-sizing: content-box;
 }
 
 .marea-chat__online-dot {
@@ -311,22 +304,18 @@ $header-gap: 10px;
 
 .marea-chat__avatar {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   overflow: hidden;
   background: #fff;
   border: 1px solid rgba(15, 52, 96, 0.12);
   margin-bottom: 2px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    padding: 2px;
-    box-sizing: border-box;
-  }
+  padding: 1px;
+  box-sizing: border-box;
 }
 
 .marea-chat__bubble {

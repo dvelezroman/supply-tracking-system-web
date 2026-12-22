@@ -36,16 +36,13 @@
     margin-bottom: 1rem;
   }
 
-  &__avatar {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    object-fit: contain;
-    background: $marea-blanco;
-    padding: 10px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  &__shrimp {
     position: relative;
     z-index: 1;
+    padding: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #fff 0%, rgba(255, 255, 255, 0.92) 45%, rgba(246, 177, 207, 0.25) 100%);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
   }
 
   &__pulse {
