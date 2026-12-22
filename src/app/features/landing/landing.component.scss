@@ -109,8 +109,18 @@
   flex-shrink: 0;
 
   &--wordmark {
-    height: 38px;
-    max-width: min(160px, 48vw);
+    height: 44px;
+    max-height: calc(var(--mat-toolbar-standard-height, 52px) - 8px);
+    width: auto;
+    max-width: min(200px, 32vw);
+    object-fit: contain;
+    object-position: left center;
+
+    @media (max-width: 899.98px) {
+      // Fill brand row minus trace / ops / toggles (~172px + safe areas)
+      height: 46px;
+      max-width: min(100%, calc(100vw - 172px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    }
   }
 }
 
