@@ -24,6 +24,7 @@ function userFacingMessage(err: HttpErrorResponse, t: TranslocoService): string 
   if (
     err.url?.includes('/qr/pdf') ||
     err.url?.includes('/retail-label/pdf') ||
+    (err.url?.includes('/public/trace/') && err.url?.includes('/pdf')) ||
     err.url?.includes('/pdf')
   ) {
     return t.translate('errors.pdfDownloadFailed');

@@ -82,6 +82,7 @@ export class PublicTraceComponent implements OnInit {
   protected branding = inject(PublicBrandingService);
 
   isLoading = signal(true);
+  isPrintingPdf = signal(false);
   hasError = signal(false);
   trace = signal<PublicTraceResponse | null>(null);
   timelineMode = signal<'story' | 'list'>('story');
@@ -265,7 +266,39 @@ export class PublicTraceComponent implements OnInit {
   }
 
   printPage(): void {
-    window.print();
+    const t = this.trace();
+    if (!t || this.isPrintingPdf()) return;
+    const lang = this.transloco.getActiveLang() === 'en' ? 'en' : 'es';
+    const req =
+      this.slug != null && this.slug !== ''
+        ? this.publicTraceService.downloadTracePdfByRestaurant(this.slug, lang)
+        : this.lotCode != null && this.lotCode !== ''
+          ? this.publicTraceService.downloadTracePdf(this.lotCode, lang)
+          : null;
+    if (!req) return;
+
+    this.isPrintingPdf.set(true);
+    req.subscribe({
+      next: (blob) => {
+        const code = t.lot.lotCode ?? this.slug ?? 'lote';
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = `trazabilidad-${code}.pdf`;
+        link.click();
+        URL.revokeObjectURL(objectUrl);
+        this.isPrintingPdf.set(false);
+        this.snackBar.open(this.transloco.translate('publicTrace.printPdfSuccess'), undefined, {
+          duration: 4000,
+        });
+      },
+      error: () => {
+        this.isPrintingPdf.set(false);
+        this.snackBar.open(this.transloco.translate('errors.pdfDownloadFailed'), undefined, {
+          duration: 5000,
+        });
+      },
+    });
   }
 
   /** Human-readable dispatch line when operators store quantity/unit/channel in metadata. */

@@ -121,4 +121,18 @@ export class PublicTraceService {
       `${environment.apiBase}/public/trace/restaurant/${encodeURIComponent(slug)}`,
     );
   }
+
+  downloadTracePdf(lotCode: string, lang: 'es' | 'en' = 'es') {
+    return this.http.get(
+      `${environment.apiBase}/public/trace/${encodeURIComponent(lotCode)}/pdf?lang=${lang}`,
+      { responseType: 'blob' },
+    );
+  }
+
+  downloadTracePdfByRestaurant(slug: string, lang: 'es' | 'en' = 'es') {
+    return this.http.get(
+      `${environment.apiBase}/public/trace/restaurant/${encodeURIComponent(slug)}/pdf?lang=${lang}`,
+      { responseType: 'blob' },
+    );
+  }
 }

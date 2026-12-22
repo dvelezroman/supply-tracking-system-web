@@ -541,9 +541,11 @@
           mat-button
           type="button"
           class="trace-footer__print"
+          [disabled]="isPrintingPdf()"
           (click)="printPage()"
         >
-          <mat-icon>print</mat-icon> {{ 'publicTrace.print' | transloco }}
+          <mat-icon>{{ isPrintingPdf() ? 'hourglass_empty' : 'picture_as_pdf' }}</mat-icon>
+          {{ 'publicTrace.print' | transloco }}
         </button>
       </footer>
     </div>
