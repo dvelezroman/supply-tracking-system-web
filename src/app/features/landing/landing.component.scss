@@ -367,374 +367,6 @@
   }
 }
 
-// ── Flow diagrams ───────────────────────────────────────────────────────────
-.diagram {
-  @include marea-container;
-  margin-bottom: 2rem;
-  padding-block: 1.75rem;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-
-  &__header {
-    margin-bottom: 1.25rem;
-    text-align: left;
-  }
-
-  &__title {
-    margin: 0 0 0.5rem;
-    @include marea-heading-font;
-    font-size: clamp(1.15rem, 3.5vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.3;
-    color: $marea-azul-profundo;
-    letter-spacing: -0.02em;
-  }
-
-  &__lead {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: $marea-gris-medio;
-    max-width: 40rem;
-  }
-
-  &__package-figure {
-    margin: 0 auto 1.25rem;
-    max-width: min(520px, 100%);
-    overflow: hidden;
-  }
-
-  &__package-img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  &__visual {
-    position: relative;
-    min-height: 240px;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-  }
-
-  &__svg--consumer-bg {
-    display: none; // drop decorative SVG card on mobile/desktop — content first
-  }
-}
-
-.diagram--chain {
-  background: transparent;
-}
-
-.diagram-flow {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-
-  > li {
-    list-style: none;
-  }
-
-  @media (min-width: $bp-xl) {
-    &--consumer {
-      flex-direction: row;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: stretch;
-      max-width: 100%;
-      gap: 0 8px;
-    }
-  }
-
-  &__node {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 1rem 0;
-    border-bottom: 1px solid $border-ocean;
-    background: transparent;
-    border-radius: 0;
-    box-shadow: none;
-
-    &:last-of-type {
-      border-bottom: none;
-    }
-
-    @media (min-width: $bp-xl) {
-      flex: 0 1 200px;
-      max-width: 220px;
-      min-height: 120px;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 0 0.5rem;
-      border-bottom: none;
-      border-left: 2px solid $marea-azul-claro;
-      padding-left: 1rem;
-    }
-  }
-
-  &__arrow {
-    display: none;
-
-    @media (min-width: $bp-xl) {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0 2px;
-      align-self: center;
-      flex-shrink: 0;
-
-      svg {
-        transform: rotate(-90deg);
-        width: 28px;
-        height: 24px;
-      }
-    }
-  }
-
-  &__icon-wrap {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(42, 111, 173, 0.1);
-
-    mat-icon {
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
-      color: $marea-azul-principal;
-    }
-  }
-
-  &__text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  &__label {
-    @include marea-heading-font;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: $marea-azul-profundo;
-    line-height: 1.3;
-  }
-
-  &__hint {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: $marea-gris-medio;
-  }
-}
-
-$chain-bp: 1024px;
-
-.chain-pipeline {
-  position: relative;
-  margin: 0;
-  padding: 0;
-
-  &__stages {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-
-    @media (min-width: $chain-bp) {
-      flex-direction: row;
-      align-items: stretch;
-      gap: 0;
-    }
-  }
-
-  &__item {
-    list-style: none;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-
-    @media (min-width: $chain-bp) {
-      flex: 1 1 0;
-      flex-direction: row;
-      align-items: stretch;
-    }
-  }
-
-  &__card {
-    position: relative;
-    margin: 0;
-    padding: 1.15rem 0 1.25rem;
-    border-radius: 0;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid $border-ocean;
-    box-shadow: none;
-    text-align: left;
-    flex: 1 1 auto;
-    transition: none;
-
-    @media (min-width: $chain-bp) {
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      border-bottom: none;
-      border-top: 3px solid transparent;
-      padding: 1rem 0.75rem 0;
-    }
-
-    &:hover {
-      transform: none;
-      box-shadow: none;
-    }
-  }
-
-  &__accent {
-    display: none;
-
-    @media (min-width: $chain-bp) {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0.75rem;
-      height: 3px;
-      border-radius: 0;
-    }
-  }
-
-  &__item--origin &__accent {
-    background: $marea-aguamarina;
-  }
-  &__item--process &__accent {
-    background: $marea-azul-claro;
-  }
-  &__item--label &__accent {
-    background: $marea-indigo-mar;
-  }
-  &__item--phone &__accent {
-    background: $marea-aguamarina;
-  }
-
-  &__item--origin &__index {
-    color: $marea-aguamarina;
-  }
-  &__item--process &__index {
-    color: $marea-azul-claro;
-  }
-  &__item--label &__index {
-    color: $marea-indigo-mar;
-  }
-  &__item--phone &__index {
-    color: $marea-aguamarina;
-  }
-
-  &__item--origin &__icon mat-icon {
-    color: $marea-aguamarina;
-  }
-  &__item--process &__icon mat-icon {
-    color: $marea-azul-principal;
-  }
-  &__item--label &__icon mat-icon {
-    color: $marea-indigo-mar;
-  }
-  &__item--phone &__icon mat-icon {
-    color: $marea-aguamarina;
-  }
-
-  &__index {
-    position: absolute;
-    top: 1.15rem;
-    right: 0;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1;
-    padding: 0;
-    background: transparent;
-  }
-
-  &__icon {
-    width: 40px;
-    height: 40px;
-    margin: 0 0 0.65rem;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(15, 52, 96, 0.06);
-    box-shadow: none;
-
-    mat-icon {
-      font-size: 24px;
-      width: 24px;
-      height: 24px;
-    }
-  }
-
-  &__name {
-    margin: 0 0 0.4rem;
-    font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.3;
-    @include marea-heading-font;
-    color: $marea-azul-profundo;
-    padding-right: 1.5rem;
-  }
-
-  &__desc {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    font-family: $font-marea-body;
-    color: $marea-gris-medio;
-    flex: 1 0 auto;
-  }
-
-  &__bridge {
-    display: none;
-
-    @media (min-width: $chain-bp) {
-      display: flex;
-      flex: 0 0 28px;
-      width: 28px;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-    }
-  }
-
-  &__bridge-line {
-    display: block;
-    width: 100%;
-    height: 1px;
-    background: $border-ocean;
-  }
-
-  &__bridge-ico {
-    display: none;
-  }
-}
-
 // ── Intro video ─────────────────────────────────────────────────────────────
 .landing-intro {
   position: fixed;
@@ -746,6 +378,33 @@ $chain-bp: 1024px;
   background: #030a12;
   padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px))
     max(5rem, env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px));
+
+  &__close {
+    position: absolute;
+    top: max(0.75rem, env(safe-area-inset-top, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+    z-index: 2;
+    @include touch-target;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+  }
 
   &__frame {
     flex: 1 1 auto;
@@ -827,3 +486,4 @@ $chain-bp: 1024px;
     min-height: 44px;
   }
 }
+

@@ -50,6 +50,67 @@
     animation: marea-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  &__video-inline {
+    position: absolute;
+    top: 0;
+    right: max(0px, env(safe-area-inset-right));
+    z-index: 2;
+    width: clamp(7.5rem, 28vw, 11rem);
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      transform: scale(1.02);
+      border-color: $marea-blanco;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 599.98px) {
+      position: relative;
+      right: auto;
+      top: auto;
+      margin-bottom: 1rem;
+      width: min(11rem, 55vw);
+    }
+  }
+
+  &__video-inline-el {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &__video-inline-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 114, 0.55) 100%);
+    pointer-events: none;
+
+    mat-icon {
+      font-size: 36px;
+      width: 36px;
+      height: 36px;
+      color: rgba(255, 255, 255, 0.92);
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    }
+  }
+
   &__brand {
     margin: 0 0 1rem;
     @include marea-brand-font;

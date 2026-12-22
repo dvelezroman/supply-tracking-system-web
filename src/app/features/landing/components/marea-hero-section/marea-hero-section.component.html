@@ -10,6 +10,30 @@
   </div>
 
   <div class="marea-hero__inner">
+    @if (showInlineVideo() && videoSrc()) {
+      <button
+        type="button"
+        class="marea-hero__video-inline"
+        (click)="onInlineVideoClick()"
+        [attr.aria-label]="'landing.intro.expandVideo' | transloco"
+      >
+        <video
+          class="marea-hero__video-inline-el"
+          [src]="videoSrc()"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          tabindex="-1"
+          aria-hidden="true"
+        ></video>
+        <span class="marea-hero__video-inline-badge" aria-hidden="true">
+          <mat-icon>play_circle</mat-icon>
+        </span>
+      </button>
+    }
+
     <p class="marea-hero__brand">{{ 'landing.toolbar.brandTitle' | transloco }}</p>
     <h1 id="marea-hero-title" class="marea-hero__title">
       <span class="marea-hero__title-line">{{ 'landing.marea.hero.titleLine1' | transloco }}</span>
@@ -33,7 +57,7 @@
     <button
       type="button"
       class="marea-hero__scroll"
-      (click)="scrollTo('explorar')"
+      (click)="scrollTo('recetas-marea')"
       [attr.aria-label]="'landing.marea.hero.scrollHint' | transloco"
     >
       <span>{{ 'landing.marea.hero.scrollHint' | transloco }}</span>

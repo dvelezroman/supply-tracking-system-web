@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const INTRO_KEY = 'marea-alta-landing-intro-seen';
 
 async function dismissIntroIfPresent(page: import('@playwright/test').Page): Promise<void> {
-  const skip = page.getByRole('button', { name: /saltar intro/i });
+  const skip = page.getByRole('button', { name: /saltar intro|skip intro/i });
   if (await skip.isVisible({ timeout: 4_000 }).catch(() => false)) {
     await skip.click();
     await expect(skip).toBeHidden({ timeout: 10_000 });
@@ -25,6 +25,38 @@ test.describe('Landing Marea Alta', () => {
     await expect(page.locator('.landing__logo--wordmark')).toBeVisible();
     await expect(page.locator('#marea-hero')).toBeVisible();
     await expect(page.locator('#marea-hero-title')).toBeVisible();
+  });
+
+  test('phase 1 scroll: recipes before story; no explore gate or diagrams', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    await expect(page.locator('#explorar')).toHaveCount(0);
+    await expect(page.locator('#diagram-consumer-title')).toHaveCount(0);
+    await expect(page.locator('#diagram-chain-title')).toHaveCount(0);
+    await expect(page.locator('#recetas-marea')).toBeVisible();
+
+    const heroBox = await page.locator('#marea-hero').boundingBox();
+    const recipesBox = await page.locator('#recetas-marea').boundingBox();
+    const storyBox = await page.locator('#marea-story').boundingBox();
+    expect(heroBox).toBeTruthy();
+    expect(recipesBox).toBeTruthy();
+    expect(storyBox).toBeTruthy();
+    expect(heroBox!.y).toBeLessThan(recipesBox!.y);
+    expect(recipesBox!.y).toBeLessThan(storyBox!.y);
+  });
+
+  test('inline hero video opens lightbox', async ({ page }) => {
+    await page.goto('/');
+    await dismissIntroIfPresent(page);
+
+    const inline = page.locator('.marea-hero__video-inline');
+    await expect(inline).toBeVisible({ timeout: 10_000 });
+    await inline.click();
+    await expect(page.getByRole('button', { name: /cerrar video|close video/i })).toBeVisible();
+    await page.getByRole('button', { name: /cerrar video|close video/i }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(inline).toBeVisible();
   });
 
   test('desktop nav links reach public routes', async ({ page }) => {
@@ -60,8 +92,9 @@ test.describe('Landing Marea Alta', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible({ timeout: 15_000 });
-    await page.getByRole('button', { name: /saltar intro/i }).click();
+    await page.getByRole('button', { name: /saltar intro|skip intro/i }).click();
     await expect(dialog).toBeHidden();
     await expect(page.locator('#marea-hero')).toBeVisible();
+    await expect(page.locator('.marea-hero__video-inline')).toBeVisible();
   });
 });

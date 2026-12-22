@@ -132,6 +132,8 @@
     },
     "intro": {
       "skip": "Skip intro",
+      "close": "Close video",
+      "expandVideo": "Play video full screen",
       "toggleSound": "Toggle video sound",
       "toggleSoundOn": "Unmute",
       "toggleSoundOff": "Mute",

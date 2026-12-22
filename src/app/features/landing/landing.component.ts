@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   inject,
@@ -22,18 +23,15 @@ import { MareaStoryOriginComponent } from './components/marea-story-origin/marea
 import { MareaLegacyTimelineComponent } from './components/marea-legacy-timeline/marea-legacy-timeline.component';
 import { MareaTraceabilityFlowComponent } from './components/marea-traceability-flow/marea-traceability-flow.component';
 import { MareaValuesGridComponent } from './components/marea-values-grid/marea-values-grid.component';
-import { MareaTestimonialsComponent } from './components/marea-testimonials/marea-testimonials.component';
-import { MareaFinalCtaComponent } from './components/marea-final-cta/marea-final-cta.component';
 import { MareaMarySectionComponent } from './components/marea-mary-section/marea-mary-section.component';
-import { MareaExploreGateComponent } from './components/marea-explore-gate/marea-explore-gate.component';
 import { MareaRecipesTrendingComponent } from '../recipes/public/marea-recipes-trending/marea-recipes-trending.component';
-import { LandingImageFallbackDirective } from './directives/landing-image-fallback.directive';
 import { MareaBrandAssets } from './marea-brand-assets';
-import { MareaLandingImages } from './marea-landing-images';
 import { environment } from '../../../environments/environment';
 import { MAREA_CHAT_OPEN_EVENT } from './components/marea-mary-section/marea-mary-section.component';
 
 const LANDING_INTRO_SEEN_KEY = 'marea-alta-landing-intro-seen';
+
+type VideoOverlayMode = 'intro' | 'expand';
 
 /**
  * Public marketing landing. Mobile-first: default layout is for narrow viewports;
@@ -52,28 +50,23 @@ const LANDING_INTRO_SEEN_KEY = 'marea-alta-landing-intro-seen';
     LanguageToggleComponent,
     ThemeToggleComponent,
     MareaHeroSectionComponent,
-    MareaExploreGateComponent,
     MareaStoryOriginComponent,
     MareaLegacyTimelineComponent,
     MareaTraceabilityFlowComponent,
     MareaValuesGridComponent,
-    MareaTestimonialsComponent,
     MareaMarySectionComponent,
     MareaRecipesTrendingComponent,
-    MareaFinalCtaComponent,
-    LandingImageFallbackDirective,
   ],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.scss',
 })
 export class LandingComponent implements OnInit, OnDestroy {
   private doc = inject(DOCUMENT);
+
   protected brand = inject(PublicBrandingService);
 
-  readonly CONSUMER_PACKAGE_EXAMPLE_URL = MareaLandingImages.consumerPackageExample;
   readonly brandIsotipoUrl = MareaBrandAssets.logos.isotipoBlanco;
 
-  /** Full-screen intro video on each visit (autoplay policies require muted until user unmutes). */
   readonly introVideoSrc = signal(
     environment.introVideoUrl?.trim() ||
       environment.introVideoFallbackUrl?.trim() ||
@@ -81,7 +74,9 @@ export class LandingComponent implements OnInit, OnDestroy {
   );
   private readonly introVideoFallbackUrl = environment.introVideoFallbackUrl?.trim() || null;
 
-  introVisible = signal(false);
+  videoOverlayOpen = signal(false);
+  videoOverlayMode = signal<VideoOverlayMode>('intro');
+  inlineHeroVideo = signal(false);
   introMuted = signal(true);
   private introVideoEl = viewChild<ElementRef<HTMLVideoElement>>('introVideo');
 
@@ -89,12 +84,12 @@ export class LandingComponent implements OnInit, OnDestroy {
     const hasVideo = Boolean(this.introVideoSrc().trim());
     const seen =
       this.doc.defaultView?.localStorage?.getItem(LANDING_INTRO_SEEN_KEY) === '1';
-    const show = hasVideo && !seen;
-    this.introVisible.set(show);
-    if (show) {
+    const showIntro = hasVideo && !seen;
+    this.inlineHeroVideo.set(hasVideo && !showIntro);
+    if (showIntro) {
+      this.videoOverlayMode.set('intro');
+      this.videoOverlayOpen.set(true);
       this.lockBodyScroll();
-    } else {
-      this.unlockBodyScroll();
     }
   }
 
@@ -102,16 +97,47 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.unlockBodyScroll();
   }
 
-  dismissIntro(): void {
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.videoOverlayOpen()) {
+      this.closeVideoOverlay(this.videoOverlayMode() === 'intro');
+    }
+  }
+
+  openVideoLightbox(): void {
+    if (!this.introVideoSrc().trim()) return;
+    this.videoOverlayMode.set('expand');
+    this.videoOverlayOpen.set(true);
+    this.introMuted.set(true);
+    this.lockBodyScroll();
+    queueMicrotask(() => {
+      const v = this.introVideoEl()?.nativeElement;
+      if (v) {
+        v.currentTime = 0;
+        void v.play().catch(() => {});
+      }
+    });
+  }
+
+  onOverlayVideoEnded(): void {
+    if (this.videoOverlayMode() === 'intro') {
+      this.closeVideoOverlay(true);
+    }
+  }
+
+  closeVideoOverlay(markIntroSeen: boolean): void {
     const v = this.introVideoEl()?.nativeElement;
     if (v) {
       v.pause();
     }
-    this.introVisible.set(false);
-    try {
-      this.doc.defaultView?.localStorage?.setItem(LANDING_INTRO_SEEN_KEY, '1');
-    } catch {
-      /* private mode */
+    this.videoOverlayOpen.set(false);
+    if (markIntroSeen) {
+      try {
+        this.doc.defaultView?.localStorage?.setItem(LANDING_INTRO_SEEN_KEY, '1');
+      } catch {
+        /* private mode */
+      }
+      this.inlineHeroVideo.set(Boolean(this.introVideoSrc().trim()));
     }
     this.unlockBodyScroll();
   }
@@ -135,18 +161,12 @@ export class LandingComponent implements OnInit, OnDestroy {
     void video.play().catch(() => {});
   }
 
-  scrollToSection(id: string): void {
-    this.doc.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
   openMary(): void {
     window.dispatchEvent(new CustomEvent(MAREA_CHAT_OPEN_EVENT, { detail: {} }));
   }
 
   private lockBodyScroll(): void {
-    if (this.introVisible()) {
-      this.doc.body.style.overflow = 'hidden';
-    }
+    this.doc.body.style.overflow = 'hidden';
   }
 
   private unlockBodyScroll(): void {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,7 +16,16 @@ import { MareaLandingImages } from '../../marea-landing-images';
 export class MareaHeroSectionComponent {
   readonly img = MareaLandingImages;
 
+  /** When intro was already seen, show looping preview in hero. */
+  videoSrc = input('');
+  showInlineVideo = input(false);
+  videoExpand = output<void>();
+
   scrollTo(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  onInlineVideoClick(): void {
+    this.videoExpand.emit();
   }
 }

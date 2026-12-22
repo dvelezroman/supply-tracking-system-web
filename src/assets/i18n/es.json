@@ -132,6 +132,8 @@
     },
     "intro": {
       "skip": "Saltar intro",
+      "close": "Cerrar video",
+      "expandVideo": "Ver video en pantalla completa",
       "toggleSound": "Alternar sonido del video",
       "toggleSoundOn": "Activar sonido",
       "toggleSoundOff": "Silenciar",

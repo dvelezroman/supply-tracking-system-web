@@ -1,11 +1,21 @@
 <div class="landing">
-  @if (introVisible()) {
+  @if (videoOverlayOpen()) {
     <div
       class="landing-intro"
       role="dialog"
       aria-modal="true"
       [attr.aria-label]="'landing.intro.videoLabel' | transloco"
     >
+      @if (videoOverlayMode() === 'expand') {
+        <button
+          type="button"
+          class="landing-intro__close"
+          (click)="closeVideoOverlay(false)"
+          [attr.aria-label]="'landing.intro.close' | transloco"
+        >
+          <mat-icon aria-hidden="true">close</mat-icon>
+        </button>
+      }
       <div class="landing-intro__frame">
         <video
           #introVideo
@@ -15,7 +25,7 @@
           playsinline
           preload="auto"
           [muted]="introMuted()"
-          (ended)="dismissIntro()"
+          (ended)="onOverlayVideoEnded()"
           (error)="onIntroVideoError($event)"
         ></video>
       </div>
@@ -33,15 +43,17 @@
         >
           <mat-icon>{{ introMuted() ? 'volume_off' : 'volume_up' }}</mat-icon>
         </button>
-        <button
-          type="button"
-          mat-flat-button
-          color="primary"
-          class="landing-intro__skip"
-          (click)="dismissIntro()"
-        >
-          {{ 'landing.intro.skip' | transloco }}
-        </button>
+        @if (videoOverlayMode() === 'intro') {
+          <button
+            type="button"
+            mat-flat-button
+            color="primary"
+            class="landing-intro__skip"
+            (click)="closeVideoOverlay(true)"
+          >
+            {{ 'landing.intro.skip' | transloco }}
+          </button>
+        }
       </div>
     </div>
   }
@@ -113,180 +125,20 @@
 
   <main class="landing__main">
     <div class="landing__marea">
-      <app-marea-hero-section />
-      <app-marea-explore-gate />
-      <app-marea-mary-section />
+      <app-marea-hero-section
+        [videoSrc]="introVideoSrc()"
+        [showInlineVideo]="inlineHeroVideo()"
+        (videoExpand)="openVideoLightbox()"
+      />
       <app-marea-recipes-trending />
+      <app-marea-mary-section />
       <app-marea-story-origin />
       <app-marea-legacy-timeline />
       <app-marea-traceability-flow />
       <app-marea-values-grid />
-      <app-marea-testimonials />
-      <app-marea-final-cta />
     </div>
 
-    <section class="diagram diagram--consumer" aria-labelledby="diagram-consumer-title">
-      <div class="diagram__header">
-        <h2 id="diagram-consumer-title" class="diagram__title">
-          {{ 'landing.diagram.consumerTitle' | transloco }}
-        </h2>
-        <p class="diagram__lead">{{ 'landing.diagram.consumerLead' | transloco }}</p>
-      </div>
-
-      <figure class="diagram__package-figure">
-        <img
-          class="diagram__package-img"
-          [src]="CONSUMER_PACKAGE_EXAMPLE_URL"
-          width="1200"
-          height="800"
-          loading="lazy"
-          decoding="async"
-          [alt]="'landing.diagram.packageExampleAlt' | transloco"
-          appLandingImageFallback="consumerPackageExample"
-        />
-      </figure>
-
-      <div class="diagram__visual" role="group" [attr.aria-label]="'landing.diagram.consumerAria' | transloco">
-        <svg class="diagram__svg diagram__svg--consumer-bg" viewBox="0 0 360 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <defs>
-            <linearGradient id="consumerFlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color: #e8f1f8; stop-opacity: 0.95" />
-              <stop offset="100%" style="stop-color: #f2ebe4; stop-opacity: 0.9" />
-            </linearGradient>
-          </defs>
-          <rect x="8" y="8" width="344" height="504" rx="20" fill="url(#consumerFlowGrad)" stroke="rgba(20,66,114,0.14)" stroke-width="1" />
-        </svg>
-
-        <ol class="diagram-flow diagram-flow--consumer">
-          <li class="diagram-flow__node">
-            <span class="diagram-flow__icon-wrap" aria-hidden="true">
-              <mat-icon>inventory_2</mat-icon>
-            </span>
-            <span class="diagram-flow__text">
-              <span class="diagram-flow__label">{{ 'landing.diagram.c1Title' | transloco }}</span>
-              <span class="diagram-flow__hint">{{ 'landing.diagram.c1Body' | transloco }}</span>
-            </span>
-          </li>
-          <li class="diagram-flow__arrow" role="presentation" aria-hidden="true">
-            <svg width="28" height="36" viewBox="0 0 28 36">
-              <path
-                d="M14 6 L14 26 M6 18 L14 26 L22 18"
-                fill="none"
-                stroke="rgba(32,82,149,0.45)"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </li>
-          <li class="diagram-flow__node">
-            <span class="diagram-flow__icon-wrap" aria-hidden="true">
-              <mat-icon>qr_code_scanner</mat-icon>
-            </span>
-            <span class="diagram-flow__text">
-              <span class="diagram-flow__label">{{ 'landing.diagram.c2Title' | transloco }}</span>
-              <span class="diagram-flow__hint">{{ 'landing.diagram.c2Body' | transloco }}</span>
-            </span>
-          </li>
-          <li class="diagram-flow__arrow" role="presentation" aria-hidden="true">
-            <svg width="28" height="36" viewBox="0 0 28 36">
-              <path
-                d="M14 6 L14 26 M6 18 L14 26 L22 18"
-                fill="none"
-                stroke="rgba(32,82,149,0.45)"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </li>
-          <li class="diagram-flow__node">
-            <span class="diagram-flow__icon-wrap" aria-hidden="true">
-              <mat-icon>travel_explore</mat-icon>
-            </span>
-            <span class="diagram-flow__text">
-              <span class="diagram-flow__label">{{ 'landing.diagram.c3Title' | transloco }}</span>
-              <span class="diagram-flow__hint">{{ 'landing.diagram.c3Body' | transloco }}</span>
-            </span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="diagram diagram--chain" aria-labelledby="diagram-chain-title">
-      <div class="diagram__header">
-        <h2 id="diagram-chain-title" class="diagram__title">
-          {{ 'landing.diagram.chainTitle' | transloco }}
-        </h2>
-        <p class="diagram__lead">{{ 'landing.diagram.chainLead' | transloco }}</p>
-      </div>
-
-      <div class="chain-pipeline" role="region" [attr.aria-label]="'landing.diagram.chainSvgAria' | transloco">
-        <ol class="chain-pipeline__stages">
-          <li class="chain-pipeline__item chain-pipeline__item--origin">
-            <article class="chain-pipeline__card">
-              <div class="chain-pipeline__accent" aria-hidden="true"></div>
-              <span class="chain-pipeline__index" aria-hidden="true">1</span>
-              <div class="chain-pipeline__icon" aria-hidden="true">
-                <mat-icon>agriculture</mat-icon>
-              </div>
-              <h3 class="chain-pipeline__name">{{ 'landing.diagram.h1' | transloco }}</h3>
-              <p class="chain-pipeline__desc">{{ 'landing.diagram.h1Detail' | transloco }}</p>
-            </article>
-            <div class="chain-pipeline__bridge" aria-hidden="true">
-              <span class="chain-pipeline__bridge-line"></span>
-              <mat-icon class="chain-pipeline__bridge-ico">arrow_forward</mat-icon>
-            </div>
-          </li>
-          <li class="chain-pipeline__item chain-pipeline__item--process">
-            <article class="chain-pipeline__card">
-              <div class="chain-pipeline__accent" aria-hidden="true"></div>
-              <span class="chain-pipeline__index" aria-hidden="true">2</span>
-              <div class="chain-pipeline__icon" aria-hidden="true">
-                <mat-icon>precision_manufacturing</mat-icon>
-              </div>
-              <h3 class="chain-pipeline__name">{{ 'landing.diagram.p1' | transloco }}</h3>
-              <p class="chain-pipeline__desc">{{ 'landing.diagram.p1Detail' | transloco }}</p>
-            </article>
-            <div class="chain-pipeline__bridge" aria-hidden="true">
-              <span class="chain-pipeline__bridge-line"></span>
-              <mat-icon class="chain-pipeline__bridge-ico">arrow_forward</mat-icon>
-            </div>
-          </li>
-          <li class="chain-pipeline__item chain-pipeline__item--label">
-            <article class="chain-pipeline__card">
-              <div class="chain-pipeline__accent" aria-hidden="true"></div>
-              <span class="chain-pipeline__index" aria-hidden="true">3</span>
-              <div class="chain-pipeline__icon" aria-hidden="true">
-                <mat-icon>qr_code_2</mat-icon>
-              </div>
-              <h3 class="chain-pipeline__name">{{ 'landing.diagram.p2' | transloco }}</h3>
-              <p class="chain-pipeline__desc">{{ 'landing.diagram.p2Detail' | transloco }}</p>
-            </article>
-            <div class="chain-pipeline__bridge" aria-hidden="true">
-              <span class="chain-pipeline__bridge-line"></span>
-              <mat-icon class="chain-pipeline__bridge-ico">arrow_forward</mat-icon>
-            </div>
-          </li>
-          <li class="chain-pipeline__item chain-pipeline__item--phone">
-            <article class="chain-pipeline__card">
-              <div class="chain-pipeline__accent" aria-hidden="true"></div>
-              <span class="chain-pipeline__index" aria-hidden="true">4</span>
-              <div class="chain-pipeline__icon" aria-hidden="true">
-                <mat-icon>smartphone</mat-icon>
-              </div>
-              <h3 class="chain-pipeline__name">{{ 'landing.diagram.scan' | transloco }}</h3>
-              <p class="chain-pipeline__desc">{{ 'landing.diagram.scanDetail' | transloco }}</p>
-            </article>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section
-      class="landing-social"
-      aria-labelledby="landing-social-title"
-    >
+    <section class="landing-social" aria-labelledby="landing-social-title">
       <h2 id="landing-social-title" class="landing-social__title">
         {{ 'landing.marea.social.title' | transloco }}
       </h2>
