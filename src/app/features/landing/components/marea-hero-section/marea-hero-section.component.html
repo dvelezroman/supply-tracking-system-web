@@ -13,7 +13,6 @@
       loading="eager"
       fetchPriority="high"
     />
-    <div class="marea-hero__veil"></div>
   </div>
 
   <div class="marea-hero__inner">
@@ -21,100 +20,77 @@
       <div class="marea-hero__copy">
         <h1 id="marea-hero-title" class="marea-hero__title">
           <span class="marea-hero__title-line">{{ 'landing.marea.finalCta.line1' | transloco }}</span>
-          <span class="marea-hero__title-line marea-hero__title-line--accent">{{
-            'landing.marea.finalCta.line2' | transloco
-          }}</span>
+          <span class="marea-hero__title-line">{{ 'landing.marea.finalCta.line2' | transloco }}</span>
         </h1>
-        <p class="marea-hero__promise">{{ 'landing.marea.hero.promise' | transloco }}</p>
       </div>
 
       <aside class="marea-hero__aside" [attr.aria-label]="'landing.marea.hero.asideAria' | transloco">
-        <article class="marea-hero__guarantee">
-          <h2 class="marea-hero__guarantee-title">{{ 'landing.marea.hero.guaranteeTitle' | transloco }}</h2>
-          <p class="marea-hero__guarantee-lead">{{ 'landing.marea.hero.guaranteeLead' | transloco }}</p>
-          <ul class="marea-hero__pillars" role="list">
-            <li class="marea-hero__pillar">
-              <h3 class="marea-hero__pillar-title">{{ 'landing.marea.hero.pillarTraceTitle' | transloco }}</h3>
-              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarTraceBody' | transloco }}</p>
-            </li>
-            <li class="marea-hero__pillar">
-              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarProduction' | transloco }}</p>
-            </li>
-            <li class="marea-hero__pillar">
-              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarProcesses' | transloco }}</p>
-            </li>
-            <li class="marea-hero__pillar">
-              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarColdChain' | transloco }}</p>
-            </li>
-          </ul>
-          <ul class="marea-hero__badges" role="list">
-            <li class="marea-hero__badge marea-hero__badge--on-card">
-              {{ 'landing.marea.hero.badgeAntibiotics' | transloco }}
-            </li>
-            <li class="marea-hero__badge marea-hero__badge--on-card">
-              {{ 'landing.marea.hero.badgePreservatives' | transloco }}
-            </li>
-            <li class="marea-hero__badge marea-hero__badge--on-card">
-              {{ 'landing.marea.hero.badgeSulfites' | transloco }}
-            </li>
-          </ul>
-        </article>
-        @if (showInlineVideo() && videoSrc()) {
-          <div class="marea-hero__video-inline">
-            <video
-              #inlineVideo
-              class="marea-hero__video-inline-el"
-              [src]="videoSrc()"
-              [muted]="inlineMuted()"
-              loop
-              playsinline
-              autoplay
-              preload="metadata"
-              tabindex="-1"
-              aria-hidden="true"
-            ></video>
-            <button
-              type="button"
-              class="marea-hero__video-sound"
-              (click)="toggleInlineSound($event)"
-              [attr.aria-label]="'landing.intro.toggleSound' | transloco"
-              [attr.title]="
-                inlineMuted()
-                  ? ('landing.intro.toggleSoundOn' | transloco)
-                  : ('landing.intro.toggleSoundOff' | transloco)
-              "
-            >
-              <mat-icon aria-hidden="true">{{ inlineMuted() ? 'volume_off' : 'volume_up' }}</mat-icon>
+        <div class="marea-hero__video-block">
+          <p class="marea-hero__video-kicker">{{ 'landing.marea.hero.watchVideo' | transloco }}</p>
+          @if (showInlineVideo() && videoSrc()) {
+            <div class="marea-hero__video-inline">
+              <video
+                #inlineVideo
+                class="marea-hero__video-inline-el"
+                [src]="videoSrc()"
+                [muted]="inlineMuted()"
+                loop
+                playsinline
+                autoplay
+                preload="metadata"
+                tabindex="-1"
+                aria-hidden="true"
+              ></video>
+              <button
+                type="button"
+                class="marea-hero__video-sound"
+                (click)="toggleInlineSound($event)"
+                [attr.aria-label]="'landing.intro.toggleSound' | transloco"
+                [attr.title]="
+                  inlineMuted()
+                    ? ('landing.intro.toggleSoundOn' | transloco)
+                    : ('landing.intro.toggleSoundOff' | transloco)
+                "
+              >
+                <mat-icon aria-hidden="true">{{ inlineMuted() ? 'volume_off' : 'volume_up' }}</mat-icon>
+              </button>
+              <button
+                type="button"
+                class="marea-hero__video-expand"
+                (click)="onInlineVideoClick()"
+                [attr.aria-label]="'landing.intro.expandVideo' | transloco"
+              >
+                <span class="marea-hero__video-inline-badge" aria-hidden="true">
+                  <mat-icon>play_circle</mat-icon>
+                </span>
+              </button>
+            </div>
+          } @else if (videoSrc()) {
+            <button type="button" class="marea-hero__video-placeholder" (click)="onInlineVideoClick()">
+              <mat-icon aria-hidden="true">play_circle</mat-icon>
+              {{ 'landing.marea.hero.watchVideo' | transloco }}
             </button>
-            <button
-              type="button"
-              class="marea-hero__video-expand"
-              (click)="onInlineVideoClick()"
-              [attr.aria-label]="'landing.intro.expandVideo' | transloco"
-            >
-              <span class="marea-hero__video-inline-badge" aria-hidden="true">
-                <mat-icon>play_circle</mat-icon>
-              </span>
-              <span class="marea-hero__video-label">{{ 'landing.marea.hero.watchVideo' | transloco }}</span>
-            </button>
-          </div>
-        } @else if (videoSrc()) {
-          <button type="button" class="marea-hero__video-placeholder" (click)="onInlineVideoClick()">
-            <mat-icon aria-hidden="true">play_circle</mat-icon>
-            {{ 'landing.marea.hero.watchVideo' | transloco }}
-          </button>
-        }
+          }
+          <p class="marea-hero__video-caption">{{ 'landing.marea.hero.videoCaption' | transloco }}</p>
+        </div>
 
-        <a routerLink="/trace" class="marea-hero__trace">
-          <span class="marea-hero__trace-icon" aria-hidden="true">
-            <mat-icon>qr_code_2</mat-icon>
-          </span>
-          <span class="marea-hero__trace-text">
-            <span class="marea-hero__trace-kicker">{{ 'landing.marea.hero.traceKicker' | transloco }}</span>
-            <span class="marea-hero__trace-cta">{{ 'landing.marea.hero.traceCta' | transloco }}</span>
-            <span class="marea-hero__trace-note">{{ 'landing.marea.hero.traceNote' | transloco }}</span>
-          </span>
-        </a>
+        <div class="marea-hero__trace-block">
+          <h2 class="marea-hero__trace-heading">{{ 'landing.marea.hero.pillarTraceTitle' | transloco }}</h2>
+          <a routerLink="/trace" class="marea-hero__trace-card">
+            <span class="marea-hero__trace-card-title">{{ 'landing.marea.hero.traceKicker' | transloco }}</span>
+            <span class="marea-hero__trace-qr" aria-hidden="true">
+              <mat-icon>qr_code_2</mat-icon>
+            </span>
+          </a>
+          <p class="marea-hero__trace-caption">{{ 'landing.marea.hero.traceCta' | transloco }}</p>
+        </div>
+
+        <div class="marea-hero__guarantee-banner">
+          <p class="marea-hero__guarantee-banner-text">
+            <span class="marea-hero__guarantee-banner-title">{{ 'landing.marea.hero.guaranteeTitle' | transloco }}.</span>
+            {{ 'landing.marea.hero.promise' | transloco }}
+          </p>
+        </div>
       </aside>
     </div>
   </div>

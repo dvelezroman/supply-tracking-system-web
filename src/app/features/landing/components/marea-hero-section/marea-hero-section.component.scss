@@ -1,36 +1,45 @@
 @use '../../styles/marea-tokens' as *;
 
 $landing-toolbar-h: 52px;
+$hero-ink: $marea-azul-profundo;
+$hero-ink-soft: rgba(0, 0, 114, 0.78);
+$hero-ink-legibility:
+  0 1px 0 rgba(255, 255, 255, 0.85),
+  0 2px 18px rgba(255, 255, 255, 0.45);
 
 .marea-hero {
   position: relative;
   isolation: isolate;
   --marea-hero-chrome: calc(#{$landing-toolbar-h} + env(safe-area-inset-top, 0px));
-  min-height: calc(100svh - var(--marea-hero-chrome));
+  min-height: min(calc(100svh - var(--marea-hero-chrome)), 920px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(0.2rem, 1.25vh, 0.65rem) 0 clamp(1.25rem, 3.5vh, 2rem);
+  padding: clamp(0.35rem, 2vh, 0.75rem) 0 clamp(1.5rem, 4vh, 2.25rem);
 
   @media (min-width: $bp-md) {
+    min-height: calc(100svh - var(--marea-hero-chrome));
     padding-top: clamp(0.35rem, 2vh, 1rem);
   }
   margin: 0;
   overflow: hidden;
-  color: $marea-blanco;
+  color: $hero-ink;
 
   &__media {
     position: absolute;
     inset: 0;
     z-index: 0;
     background: $marea-azul-profundo;
-  }
 
-  &__veil {
-    position: absolute;
-    inset: 0;
-    background: $gradient-hero-overlay;
-    pointer-events: none;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 95% 75% at 12% 28%, rgba(255, 255, 255, 0.38) 0%, transparent 58%),
+        radial-gradient(ellipse 50% 45% at 92% 82%, rgba(255, 255, 255, 0.26) 0%, transparent 62%);
+    }
   }
 
   &__inner {
@@ -46,13 +55,17 @@ $landing-toolbar-h: 52px;
 
   &__layout {
     display: grid;
-    gap: clamp(1.25rem, 3vw, 1.75rem);
+    gap: clamp(1rem, 3.5vw, 1.5rem);
     align-items: start;
 
+    @media (min-width: $bp-md) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1rem, 2.5vw, 1.35rem);
+    }
+
     @media (min-width: $bp-lg) {
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 360px);
-      gap: clamp(1.25rem, 3vw, 2rem);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 300px);
+      gap: clamp(1rem, 2.5vw, 1.75rem);
     }
   }
 
@@ -62,137 +75,214 @@ $landing-toolbar-h: 52px;
     align-items: flex-start;
     text-align: left;
     min-width: 0;
+
+    @media (max-width: ($bp-md - 0.02px)) {
+      max-width: 36rem;
+    }
+
+    @media (min-width: $bp-lg) {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      padding-top: clamp(0.25rem, 2vh, 1.25rem);
+    }
   }
 
   &__title {
-    margin: 0 0 0.65rem;
+    margin: 0;
     @include marea-heading-font;
     font-weight: 700;
-    font-size: clamp(1.5rem, 4.8vw, 2.5rem);
-    line-height: 1.15;
-    color: rgba(255, 255, 255, 0.98);
+    font-size: clamp(1.35rem, 4.2vw + 0.35rem, 2.35rem);
+    line-height: 1.18;
+    color: $hero-ink;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
-    max-width: 22ch;
+    text-transform: none;
+    max-width: 22rem;
+    text-shadow: $hero-ink-legibility;
+    text-wrap: balance;
 
     @media (min-width: $bp-md) {
-      max-width: 26ch;
+      max-width: min(28rem, 90%);
+    }
+
+    @media (min-width: $bp-lg) {
+      max-width: 18em;
     }
   }
 
   &__title-line {
     display: block;
-
-    &--accent {
-      color: rgba(255, 255, 255, 0.96);
-    }
-  }
-
-  &__promise {
-    margin: 0;
-    font-size: clamp(0.95rem, 2.4vw, 1.05rem);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.82);
-    max-width: 34ch;
   }
 
   &__aside {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    display: grid;
+    gap: clamp(0.85rem, 2.5vw, 1rem);
     width: 100%;
-    max-width: 360px;
+    max-width: 100%;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
 
     @media (min-width: $bp-lg) {
+      display: flex;
+      flex-direction: column;
+      grid-column: 2;
+      grid-row: 1;
       justify-self: end;
+      align-self: start;
+      max-width: 300px;
     }
   }
 
-  &__guarantee {
-    margin: 0;
-    padding: 1rem 1.1rem;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.94);
-    color: $marea-azul-profundo;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-  }
-
-  &__guarantee-title {
-    margin: 0 0 0.35rem;
-    @include marea-heading-font;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    line-height: 1.3;
-  }
-
-  &__guarantee-lead {
-    margin: 0 0 0.65rem;
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: $marea-gris-medio;
-  }
-
-  &__pillars {
-    margin: 0 0 0.75rem;
-    padding: 0.65rem 0 0;
-    list-style: none;
+  &__video-block,
+  &__trace-block {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    border-top: 1px solid rgba(0, 0, 114, 0.1);
+    gap: 0.45rem;
   }
 
-  &__pillar {
+  &__video-kicker,
+  &__trace-card-title {
     margin: 0;
-    padding-left: 0.65rem;
-    border-left: 2px solid rgba(0, 0, 114, 0.2);
-  }
-
-  &__pillar-title {
-    margin: 0 0 0.12rem;
     @include marea-heading-font;
-    font-size: 0.74rem;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: 0.02em;
-    color: $marea-azul-profundo;
-  }
-
-  &__pillar-body {
-    margin: 0;
-    font-size: 0.76rem;
-    line-height: 1.42;
-    color: $marea-gris-medio;
-  }
-
-  &__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.35rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: $marea-blanco;
     font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: $hero-ink;
+    text-align: center;
+  }
 
-    &--on-card {
-      background: rgba(0, 0, 114, 0.08);
-      border-color: rgba(0, 0, 114, 0.14);
-      color: $marea-azul-profundo;
+  &__video-caption,
+  &__trace-caption {
+    margin: 0;
+    font-family: $font-marea-body;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: $hero-ink-soft;
+    text-align: center;
+    text-shadow: $hero-ink-legibility;
+  }
+
+  &__trace-heading {
+    margin: 0 0 0.15rem;
+    @include marea-heading-font;
+    font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+    font-weight: 600;
+    font-style: normal;
+    color: $hero-ink;
+    text-align: center;
+    text-shadow: $hero-ink-legibility;
+  }
+
+  &__trace-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.75rem 0.85rem 0.9rem;
+    border-radius: 4px;
+    border: 2px solid $hero-ink;
+    background: $marea-blanco;
+    color: $hero-ink;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0, 0, 114, 0.12);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 114, 0.18);
+      text-decoration: none;
+      color: $hero-ink;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $marea-celeste;
+      outline-offset: 3px;
+    }
+  }
+
+  &__trace-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 88px;
+
+    mat-icon {
+      font-size: clamp(64px, 18vw, 88px);
+      width: 1em;
+      height: 1em;
+      color: $hero-ink;
+    }
+  }
+
+  &__guarantee-banner {
+    position: relative;
+    width: 100%;
+    margin-top: clamp(0.35rem, 1.5vw, 0.75rem);
+    padding-top: clamp(0.35rem, 1.5vw, 0.65rem);
+
+    @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.02px)) {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: $bp-lg) {
+      margin-top: 0.25rem;
+      padding-top: 0.5rem;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: -4%;
+      right: -4%;
+      top: -0.35rem;
+      bottom: -0.35rem;
+      pointer-events: none;
+      border-radius: 12px;
+      background: radial-gradient(
+        ellipse 120% 100% at 88% 55%,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.18) 45%,
+        transparent 72%
+      );
+    }
+  }
+
+  &__guarantee-banner-text {
+    margin: 0;
+    @include marea-heading-font;
+    font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $hero-ink;
+    text-align: left;
+    text-shadow: $hero-ink-legibility;
+    text-wrap: balance;
+
+    @media (min-width: $bp-md) {
+      font-size: clamp(0.88rem, 1.8vw, 1.1rem);
+    }
+
+    @media (min-width: $bp-lg) {
+      text-align: center;
+    }
+  }
+
+  &__guarantee-banner-title {
+    display: inline;
+
+    @media (min-width: $bp-sm) {
+      display: block;
+      margin-bottom: 0.15rem;
     }
   }
 
@@ -200,21 +290,21 @@ $landing-toolbar-h: 52px;
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border: 2px solid rgba(255, 255, 255, 0.55);
-    border-radius: 10px;
+    border: 2px solid $hero-ink;
+    border-radius: 4px;
     overflow: hidden;
-    background: rgba(0, 0, 0, 0.35);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    background: $marea-blanco;
+    box-shadow: 0 6px 22px rgba(0, 0, 114, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 
     &:hover {
-      transform: scale(1.01);
-      border-color: $marea-blanco;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 114, 0.18);
     }
 
     &:focus-within {
-      outline: 3px solid rgba(255, 255, 255, 0.85);
-      outline-offset: 2px;
+      outline: 2px solid $marea-celeste;
+      outline-offset: 3px;
     }
   }
 
@@ -292,110 +382,25 @@ $landing-toolbar-h: 52px;
     }
   }
 
-  &__trace {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.85rem 1rem;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: $marea-blanco;
-    text-decoration: none;
-    backdrop-filter: blur(8px);
-    transition: background 0.15s ease, border-color 0.15s ease;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.55);
-      color: $marea-blanco;
-      text-decoration: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $marea-blanco;
-      outline-offset: 2px;
-    }
-  }
-
-  &__trace-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background: $marea-blanco;
-    color: $marea-azul-profundo;
-    flex-shrink: 0;
-
-    mat-icon {
-      font-size: 28px;
-      width: 28px;
-      height: 28px;
-    }
-  }
-
-  &__trace-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-
-  &__trace-kicker {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-
-  &__trace-cta {
-    @include marea-heading-font;
-    font-size: 0.88rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  &__trace-note {
-    font-size: 0.78rem;
-    line-height: 1.35;
-    opacity: 0.88;
-  }
-
-  &__video-label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 10px;
-    text-align: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.95);
-    pointer-events: none;
-  }
-
   &__video-placeholder {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     width: 100%;
-    min-height: 48px;
+    min-height: 120px;
     padding: 0.75rem 1rem;
-    border-radius: 12px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.1);
-    color: $marea-blanco;
+    border-radius: 4px;
+    border: 2px solid $hero-ink;
+    background: $marea-blanco;
+    color: $hero-ink;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 114, 0.18);
     }
   }
 
@@ -428,7 +433,8 @@ $landing-toolbar-h: 52px;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.65);
+    color: $hero-ink-soft;
+    text-shadow: $hero-ink-legibility;
     cursor: pointer;
     transition: color 0.2s;
 

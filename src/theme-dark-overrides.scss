@@ -379,8 +379,90 @@ html.theme-dark app-landing .landing-social__lead {
   color: #94a3b8;
 }
 
+html.theme-dark app-landing .recipes-showcase {
+  h2 {
+    color: #e2e8f0;
+  }
+
+  .recipes-showcase__eyebrow {
+    color: #f6b1cf;
+  }
+
+  .recipes-showcase__lead,
+  .recipes-showcase__empty {
+    color: #94a3b8;
+  }
+
+  .recipes-showcase__rail {
+    background: #1e293b;
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+
+    &--active {
+      background: #334155;
+      border-color: #93c5fd;
+      color: #f1f5f9;
+    }
+  }
+
+  .recipes-showcase__chip {
+    background: #334155;
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+
+    &--active {
+      background: rgba(246, 177, 207, 0.18);
+      border-color: #f6b1cf;
+      color: #fce7f3;
+    }
+  }
+}
+
+html.theme-dark app-landing .marea-story {
+  background: #1e293b;
+}
+
+html.theme-dark app-landing .marea-story__body {
+  color: #94a3b8;
+}
+
+html.theme-dark app-landing .marea-story__author {
+  color: #e2e8f0;
+}
+
+html.theme-dark app-landing .marea-product {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.94) 50%),
+    url('/assets/images/brand/fondos/trama-olas-celeste.png') center / cover no-repeat;
+}
+
+html.theme-dark app-landing .marea-product__kicker {
+  color: #93c5fd;
+}
+
+html.theme-dark app-landing .marea-product__name,
+html.theme-dark app-landing .marea-product__export-note {
+  color: #e2e8f0;
+}
+
+html.theme-dark app-landing .marea-product__lead,
+html.theme-dark app-landing .marea-product__spec,
+html.theme-dark app-landing .marea-product__weight,
+html.theme-dark app-landing .marea-product__sizes {
+  color: #94a3b8;
+}
+
+html.theme-dark app-landing .marea-product__highlights {
+  color: #cbd5e1;
+}
+
+html.theme-dark app-landing .marea-product__badges li {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
 html.theme-dark app-landing .marea-values {
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, transparent 100%);
+  background: #0f172a;
 }
 
 html.theme-dark app-landing .marea-values__block + .marea-values__block {
@@ -400,9 +482,13 @@ html.theme-dark app-landing .marea-values__label {
   color: #94a3b8;
 }
 
+html.theme-dark app-landing .marea-values__icon {
+  color: #f6b1cf;
+}
+
 html.theme-dark app-landing .marea-values__card {
   background: #1e293b;
-  border-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.22);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -505,6 +591,52 @@ html.theme-dark app-landing .marea-story__quote p {
 
 html.theme-dark app-landing .marea-hero {
   color: #e2e8f0;
+
+  .marea-hero__title,
+  .marea-hero__guarantee-banner-text,
+  .marea-hero__video-kicker,
+  .marea-hero__trace-card-title,
+  .marea-hero__trace-heading {
+    color: #f1f5f9;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 4px 22px rgba(0, 0, 40, 0.4);
+  }
+
+  .marea-hero__video-caption,
+  .marea-hero__trace-caption {
+    color: rgba(226, 232, 240, 0.88);
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.45),
+      0 3px 14px rgba(0, 0, 40, 0.35);
+  }
+
+  .marea-hero__media::after {
+    background:
+      radial-gradient(ellipse 95% 75% at 12% 28%, rgba(15, 23, 42, 0.42) 0%, transparent 58%),
+      radial-gradient(ellipse 50% 45% at 92% 82%, rgba(15, 23, 42, 0.34) 0%, transparent 62%);
+  }
+
+  .marea-hero__guarantee-banner::before {
+    background: radial-gradient(
+      ellipse 120% 100% at 88% 55%,
+      rgba(15, 23, 42, 0.55) 0%,
+      rgba(15, 23, 42, 0.28) 45%,
+      transparent 72%
+    );
+  }
+
+  .marea-hero__trace-card,
+  .marea-hero__video-inline,
+  .marea-hero__video-placeholder {
+    border-color: rgba(226, 232, 240, 0.85);
+    background: rgba(30, 41, 59, 0.92);
+    color: #f1f5f9;
+  }
+
+  .marea-hero__trace-qr mat-icon {
+    color: #f1f5f9;
+  }
 }
 
 html.theme-dark app-landing .marea-final {
