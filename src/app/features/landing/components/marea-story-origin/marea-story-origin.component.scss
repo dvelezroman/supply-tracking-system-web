@@ -22,16 +22,6 @@
     box-shadow: none;
   }
 
-  &__photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 240px;
-    max-height: 520px;
-    object-fit: cover;
-    aspect-ratio: 4 / 5;
-  }
-
   &__kicker {
     margin: 0 0 0.5rem;
     font-family: $font-marea-body;

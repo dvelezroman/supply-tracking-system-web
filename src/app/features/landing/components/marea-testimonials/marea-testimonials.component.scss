@@ -127,15 +127,6 @@
     }
   }
 
-  &__avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 0.75rem;
-    border: 3px solid rgba(44, 116, 179, 0.25);
-  }
-
   &__stars {
     display: flex;
     gap: 2px;

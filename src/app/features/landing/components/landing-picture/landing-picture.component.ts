@@ -25,7 +25,13 @@ export type LandingPictureFit =
   styleUrl: './landing-picture.component.scss',
   host: {
     '[class.landing-picture--fill]': 'fillContainer()',
-    '[class]': 'fitHostClass()',
+    '[class.landing-picture--fit-intrinsic]': "fit() === 'intrinsic'",
+    '[class.landing-picture--fit-cover]': "fit() === 'cover'",
+    '[class.landing-picture--fit-contain]': "fit() === 'contain'",
+    '[class.landing-picture--fit-frame]': "fit() === 'frame'",
+    '[class.landing-picture--fit-thumb]': "fit() === 'thumb'",
+    '[class.landing-picture--fit-avatar]': "fit() === 'avatar'",
+    '[class.landing-picture--fit-trace-card]': "fit() === 'trace-card'",
     '[style.--lp-aspect-ratio]': 'aspectRatio()',
     '[style.--lp-max-height]': 'maxHeight()',
     '[style.--lp-max-width]': 'maxWidth()',
@@ -87,8 +93,6 @@ export class LandingPictureComponent {
 
   readonly displaySrc = computed(() => this.resolvedSrc() ?? this.src());
   readonly webpSrc = computed(() => companionWebpUrl(this.displaySrc()));
-
-  readonly fitHostClass = computed(() => `landing-picture--fit-${this.fit()}`);
 
   onImgError(): void {
     if (this.fallbackUsed) return;

@@ -1,13 +1,16 @@
 <section class="store-hero" aria-labelledby="store-hero-title">
   <div class="store-hero__media" aria-hidden="true">
-    <img
+    <app-landing-picture
       class="store-hero__photo"
+      fillContainer
+      fit="cover"
+      objectPosition="center 55%"
       [src]="heroImage"
       alt=""
-      width="1600"
-      height="900"
+      width="1920"
+      height="1080"
       loading="eager"
-      fetchpriority="high"
+      fetchPriority="high"
     />
     <div class="store-hero__veil"></div>
   </div>

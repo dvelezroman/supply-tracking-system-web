@@ -455,6 +455,7 @@
 .trace-footer__logo {
   display: block;
   width: auto;
+  max-width: min(180px, 55vw);
   height: 48px;
   object-fit: contain;
 }

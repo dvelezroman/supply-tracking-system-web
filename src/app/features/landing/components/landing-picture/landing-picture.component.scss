@@ -1,3 +1,6 @@
+// Image layout for landing + public store lives here (`fit` / `fillContainer` inputs).
+// Parent section SCSS cannot style the inner <img> (component encapsulation).
+
 :host {
   display: block;
   max-width: 100%;
