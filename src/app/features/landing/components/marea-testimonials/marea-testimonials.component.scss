@@ -2,7 +2,7 @@
 
 .marea-testimonials {
   padding: $section-pad-y 0;
-  background: $marea-gris-claro;
+  background: var(--marea-surface-section, #{$marea-gris-claro});
 
   &__header {
     @include marea-container;
@@ -22,14 +22,14 @@
     @include marea-heading-font;
     font-size: clamp(1.45rem, 3vw, 1.85rem);
     font-weight: 700;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
   }
 
   &__lead {
     margin: 0;
     font-family: $font-marea-body;
     font-size: 1rem;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
     line-height: 1.55;
   }
 
@@ -91,9 +91,9 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
     padding: 1.5rem 1.35rem;
-    background: $marea-blanco;
+    background: var(--marea-surface-panel, #{$marea-blanco});
     border-radius: 14px;
-    border: 1px solid rgba(20, 66, 114, 0.1);
+    border: 1px solid var(--marea-panel-border, rgba(20, 66, 114, 0.1));
     box-shadow: 0 6px 20px rgba(10, 38, 71, 0.07);
 
     @media (min-width: 640px) {
@@ -111,8 +111,8 @@
     translate: 0 -50%;
     z-index: 2;
     box-shadow: 0 4px 14px rgba(10, 38, 71, 0.18);
-    background: $marea-blanco !important;
-    color: $marea-azul-principal !important;
+    background: var(--marea-surface-panel, #{$marea-blanco}) !important;
+    color: var(--marea-accent, #{$marea-azul-principal}) !important;
 
     &--prev {
       left: 0;
@@ -149,7 +149,7 @@
       font-size: 1.05rem;
       font-style: italic;
       line-height: 1.65;
-      color: $marea-gris-oscuro;
+      color: var(--marea-quote, #{$marea-gris-oscuro});
     }
   }
 
@@ -163,10 +163,10 @@
 
   &__author {
     font-weight: 700;
-    color: $marea-azul-principal;
+    color: var(--marea-heading, #{$marea-azul-principal});
   }
 
   &__role {
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
   }
 }

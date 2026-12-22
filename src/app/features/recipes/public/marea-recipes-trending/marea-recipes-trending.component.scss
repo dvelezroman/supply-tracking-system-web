@@ -59,9 +59,9 @@
     gap: 0.35rem;
     padding: 0.55rem 1rem;
     border-radius: 12px;
-    border: 1px solid $border-ocean;
-    background: $marea-blanco;
-    color: $marea-azul-principal;
+    border: 1px solid var(--marea-panel-border, #{$border-ocean});
+    background: var(--marea-surface-panel, #{$marea-blanco});
+    color: var(--marea-accent, #{$marea-azul-principal});
     @include marea-heading-font;
     font-size: 0.9rem;
     font-weight: 600;
@@ -79,14 +79,14 @@
     }
 
     &:hover {
-      border-color: $marea-azul-claro;
+      border-color: var(--marea-kicker, #{$marea-azul-claro});
       transform: translateY(-1px);
     }
 
     &--active {
-      background: $marea-azul-principal;
-      border-color: $marea-azul-principal;
-      color: $marea-blanco;
+      background: var(--marea-rail-active-bg, #{$marea-azul-principal});
+      border-color: var(--marea-rail-active-bg, #{$marea-azul-principal});
+      color: var(--marea-rail-active-fg, #{$marea-blanco});
     }
   }
 
@@ -101,9 +101,9 @@
     appearance: none;
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
-    border: 1px solid rgba(20, 66, 114, 0.18);
-    background: $marea-gris-claro;
-    color: $marea-azul-principal;
+    border: 1px solid var(--marea-panel-border, rgba(20, 66, 114, 0.18));
+    background: var(--marea-surface-section, #{$marea-gris-claro});
+    color: var(--marea-accent, #{$marea-azul-principal});
     font-family: $font-marea-body;
     font-size: 0.82rem;
     font-weight: 600;
@@ -120,7 +120,7 @@
     &--active {
       background: rgba(255, 107, 107, 0.12);
       border-color: $marea-coral;
-      color: #c44545;
+      color: var(--marea-chip-active-fg, #c44545);
     }
   }
 

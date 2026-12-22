@@ -2,7 +2,7 @@
 
 .marea-story {
   padding: $section-pad-y 0;
-  background: $marea-gris-claro;
+  background: var(--marea-surface-section, #{$marea-gris-claro});
 
   &__grid {
     @include marea-container;

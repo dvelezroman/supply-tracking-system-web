@@ -34,7 +34,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: $marea-azul-claro;
+    color: var(--marea-kicker, #{$marea-azul-claro});
   }
 
   &__name {
@@ -52,7 +52,7 @@
     margin: 0 0 0.75rem;
     font-size: clamp(1rem, 2.2vw, 1.125rem);
     line-height: 1.55;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
     max-width: 42ch;
   }
 
@@ -64,7 +64,7 @@
     flex-direction: column;
     gap: 0.4rem;
     font-weight: 600;
-    color: $marea-azul-principal;
+    color: var(--marea-accent, #{$marea-azul-principal});
   }
 
   &__spec,
@@ -73,7 +73,7 @@
     margin: 0 0 0.5rem;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
     max-width: 42ch;
   }
 

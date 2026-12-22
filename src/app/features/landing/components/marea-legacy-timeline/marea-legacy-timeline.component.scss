@@ -2,7 +2,7 @@
 
 .marea-timeline {
   padding: $section-pad-y 0;
-  background: $marea-gris-claro;
+  background: var(--marea-surface-section, #{$marea-gris-claro});
   margin: 0;
 
   &__header {
@@ -20,14 +20,14 @@
     @include marea-heading-font;
     font-size: clamp(1.45rem, 3vw, 1.85rem);
     font-weight: 700;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
   }
 
   &__lead {
     margin: 0;
     font-family: $font-marea-body;
     font-size: 1rem;
-    color: $marea-gris-medio;
+    color: var(--marea-muted, #{$marea-gris-medio});
     max-width: 36rem;
     margin-inline: auto;
     line-height: 1.6;
@@ -66,15 +66,15 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: $marea-blanco;
-    border: 2px solid $marea-azul-claro;
+    background: var(--marea-surface-panel, #{$marea-blanco});
+    border: 2px solid var(--marea-kicker, #{$marea-azul-claro});
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
 
     mat-icon {
-      color: $marea-azul-principal;
+      color: var(--marea-accent, #{$marea-azul-principal});
       font-size: 24px;
       width: 24px;
       height: 24px;
@@ -97,7 +97,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: $marea-azul-claro;
+    color: var(--marea-kicker, #{$marea-azul-claro});
     margin-bottom: 0.35rem;
   }
 
@@ -107,7 +107,7 @@
     @include marea-heading-font;
     font-size: 1.1rem;
     font-weight: 600;
-    color: $marea-azul-profundo;
+    color: var(--marea-heading, #{$marea-azul-profundo});
   }
 
   &__desc {
@@ -116,6 +116,6 @@
     font-family: $font-marea-body;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: $marea-gris-oscuro;
+    color: var(--marea-body-emphasis, #{$marea-gris-oscuro});
   }
 }
