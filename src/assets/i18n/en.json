@@ -185,8 +185,9 @@
       "hero": {
         "promise": "This is our promise.",
         "guaranteeTitle": "Our guarantee, your peace of mind",
+        "guaranteeLead": "Premium 100% natural white shrimp, chemical-free, with full traceability.",
         "pillarTraceTitle": "Transparent traceability.",
-        "pillarTraceBody": "",
+        "pillarTraceBody": "Scan the pack QR to confirm origin, specifications, and verified lot history.",
         "pillarProduction": "Production in extensive, controlled systems with a focus on nutrition and biosecurity.",
         "pillarProcesses": "Production processes that preserve the shrimp’s natural flavor and character.",
         "pillarColdChain": "Strictly controlled cold chain to protect freshness, color, and natural taste.",

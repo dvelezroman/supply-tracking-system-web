@@ -20,28 +20,45 @@
     <div class="marea-hero__layout">
       <div class="marea-hero__copy">
         <h1 id="marea-hero-title" class="marea-hero__title">
-          {{ 'landing.marea.hero.guaranteeTitle' | transloco }}
+          <span class="marea-hero__title-line">{{ 'landing.marea.finalCta.line1' | transloco }}</span>
+          <span class="marea-hero__title-line marea-hero__title-line--accent">{{
+            'landing.marea.finalCta.line2' | transloco
+          }}</span>
         </h1>
         <p class="marea-hero__promise">{{ 'landing.marea.hero.promise' | transloco }}</p>
-
-        <ul class="marea-hero__pillars" role="list">
-          <li>
-            <strong>{{ 'landing.marea.hero.pillarTraceTitle' | transloco }}</strong>
-            {{ 'landing.marea.hero.pillarTraceBody' | transloco }}
-          </li>
-          <li>{{ 'landing.marea.hero.pillarProduction' | transloco }}</li>
-          <li>{{ 'landing.marea.hero.pillarProcesses' | transloco }}</li>
-          <li>{{ 'landing.marea.hero.pillarColdChain' | transloco }}</li>
-        </ul>
-
-        <ul class="marea-hero__badges marea-hero__badges--inline" role="list">
-          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeAntibiotics' | transloco }}</li>
-          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgePreservatives' | transloco }}</li>
-          <li class="marea-hero__badge">{{ 'landing.marea.hero.badgeSulfites' | transloco }}</li>
-        </ul>
       </div>
 
       <aside class="marea-hero__aside" [attr.aria-label]="'landing.marea.hero.asideAria' | transloco">
+        <article class="marea-hero__guarantee">
+          <h2 class="marea-hero__guarantee-title">{{ 'landing.marea.hero.guaranteeTitle' | transloco }}</h2>
+          <p class="marea-hero__guarantee-lead">{{ 'landing.marea.hero.guaranteeLead' | transloco }}</p>
+          <ul class="marea-hero__pillars" role="list">
+            <li class="marea-hero__pillar">
+              <h3 class="marea-hero__pillar-title">{{ 'landing.marea.hero.pillarTraceTitle' | transloco }}</h3>
+              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarTraceBody' | transloco }}</p>
+            </li>
+            <li class="marea-hero__pillar">
+              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarProduction' | transloco }}</p>
+            </li>
+            <li class="marea-hero__pillar">
+              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarProcesses' | transloco }}</p>
+            </li>
+            <li class="marea-hero__pillar">
+              <p class="marea-hero__pillar-body">{{ 'landing.marea.hero.pillarColdChain' | transloco }}</p>
+            </li>
+          </ul>
+          <ul class="marea-hero__badges" role="list">
+            <li class="marea-hero__badge marea-hero__badge--on-card">
+              {{ 'landing.marea.hero.badgeAntibiotics' | transloco }}
+            </li>
+            <li class="marea-hero__badge marea-hero__badge--on-card">
+              {{ 'landing.marea.hero.badgePreservatives' | transloco }}
+            </li>
+            <li class="marea-hero__badge marea-hero__badge--on-card">
+              {{ 'landing.marea.hero.badgeSulfites' | transloco }}
+            </li>
+          </ul>
+        </article>
         @if (showInlineVideo() && videoSrc()) {
           <div class="marea-hero__video-inline">
             <video

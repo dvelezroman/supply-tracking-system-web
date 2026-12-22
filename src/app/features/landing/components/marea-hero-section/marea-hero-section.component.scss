@@ -1,23 +1,19 @@
 @use '../../styles/marea-tokens' as *;
 
+$landing-toolbar-h: 52px;
+
 .marea-hero {
   position: relative;
   isolation: isolate;
-  min-height: min(88dvh, 960px);
-  min-height: calc(88dvh - env(safe-area-inset-top, 0px));
-
-  @media (min-width: $bp-md) {
-    min-height: min(100dvh, 960px);
-    min-height: calc(100dvh - env(safe-area-inset-top, 0px));
-  }
+  --marea-hero-chrome: calc(#{$landing-toolbar-h} + env(safe-area-inset-top, 0px));
+  min-height: calc(100svh - var(--marea-hero-chrome));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(1.25rem, 7vh, 2.5rem) 0 clamp(2rem, 5vh, 3rem);
+  padding: clamp(0.2rem, 1.25vh, 0.65rem) 0 clamp(1.25rem, 3.5vh, 2rem);
 
   @media (min-width: $bp-md) {
-    justify-content: center;
-    padding: clamp(2.5rem, 10vh, 5rem) 0 clamp(2.5rem, 8vh, 4rem);
+    padding-top: clamp(0.35rem, 2vh, 1rem);
   }
   margin: 0;
   overflow: hidden;
@@ -42,16 +38,21 @@
     z-index: 1;
     @include marea-container;
     animation: marea-hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @media (min-width: $bp-lg) {
+      margin-top: clamp(-0.5rem, -1.5vh, 0rem);
+    }
   }
 
   &__layout {
     display: grid;
-    gap: clamp(1.5rem, 4vw, 2rem);
-    align-items: center;
+    gap: clamp(1.25rem, 3vw, 1.75rem);
+    align-items: start;
 
     @media (min-width: $bp-lg) {
       grid-template-columns: minmax(0, 1.15fr) minmax(280px, 360px);
-      gap: clamp(1.25rem, 3vw, 2.5rem);
+      gap: clamp(1.25rem, 3vw, 2rem);
+      align-items: start;
     }
   }
 
@@ -72,37 +73,23 @@
     color: rgba(255, 255, 255, 0.98);
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    max-width: 16ch;
+    max-width: 22ch;
 
     @media (min-width: $bp-md) {
-      max-width: 18ch;
+      max-width: 26ch;
     }
   }
 
-  &__pillars {
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    max-width: 42ch;
-    font-size: clamp(0.9rem, 2.2vw, 1.02rem);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.88);
+  &__title-line {
+    display: block;
 
-    strong {
-      font-weight: 700;
-      color: $marea-blanco;
+    &--accent {
+      color: rgba(255, 255, 255, 0.96);
     }
-  }
-
-  &__badges--inline {
-    margin: 0;
   }
 
   &__promise {
-    margin: 0 0 1.25rem;
+    margin: 0;
     font-size: clamp(0.95rem, 2.4vw, 1.05rem);
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.82);
@@ -141,9 +128,42 @@
   }
 
   &__guarantee-lead {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.65rem;
     font-size: 0.82rem;
     line-height: 1.45;
+    color: $marea-gris-medio;
+  }
+
+  &__pillars {
+    margin: 0 0 0.75rem;
+    padding: 0.65rem 0 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 114, 0.1);
+  }
+
+  &__pillar {
+    margin: 0;
+    padding-left: 0.65rem;
+    border-left: 2px solid rgba(0, 0, 114, 0.2);
+  }
+
+  &__pillar-title {
+    margin: 0 0 0.12rem;
+    @include marea-heading-font;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: $marea-azul-profundo;
+  }
+
+  &__pillar-body {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.42;
     color: $marea-gris-medio;
   }
 
@@ -168,6 +188,12 @@
     font-weight: 600;
     letter-spacing: 0.02em;
     text-transform: uppercase;
+
+    &--on-card {
+      background: rgba(0, 0, 114, 0.08);
+      border-color: rgba(0, 0, 114, 0.14);
+      color: $marea-azul-profundo;
+    }
   }
 
   &__video-inline {
