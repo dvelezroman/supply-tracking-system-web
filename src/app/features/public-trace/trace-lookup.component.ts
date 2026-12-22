@@ -5,6 +5,7 @@ import {
   signal,
   ChangeDetectionStrategy,
   OnInit,
+  DestroyRef,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -40,7 +41,13 @@ import {
   type LookupPartialSelection,
 } from '../../core/lot-code/lookup-catalog-filter';
 import { MareaBrandAssets } from '../landing/marea-brand-assets';
+import { MareaMaryShrimpComponent } from '../../shared/components/marea-mary-shrimp/marea-mary-shrimp.component';
 import { PublicTraceService } from './services/public-trace.service';
+
+export type LookupMaryFeedback = 'none' | 'searching' | 'found' | 'notFound' | 'pickVariant';
+
+const MARY_FOUND_NAV_DELAY_MS = 1400;
+const AUTO_RESOLVE_DEBOUNCE_MS = 450;
 
 @Component({
   selector: 'app-trace-lookup',
@@ -59,6 +66,7 @@ import { PublicTraceService } from './services/public-trace.service';
     MatSelectModule,
     MatProgressSpinnerModule,
     MatExpansionModule,
+    MareaMaryShrimpComponent,
   ],
   templateUrl: './trace-lookup.component.html',
   styleUrl: './trace-lookup.component.scss',
@@ -67,7 +75,10 @@ export class TraceLookupComponent implements OnInit {
   private router = inject(Router);
   private publicTrace = inject(PublicTraceService);
   private transloco = inject(TranslocoService);
+  private destroyRef = inject(DestroyRef);
   protected branding = inject(PublicBrandingService);
+
+  private autoResolveTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly trustPills = [
     { icon: 'verified_user', key: 'traceLookup.trustVerified' },
@@ -105,6 +116,7 @@ export class TraceLookupComponent implements OnInit {
   selectedLotCode = signal('');
   resolveError = signal(false);
   resolving = signal(false);
+  maryFeedback = signal<LookupMaryFeedback>('none');
 
   private partialSelection = computed<LookupPartialSelection>(() => ({
     poolNumber: this.poolNumber(),
@@ -241,6 +253,12 @@ export class TraceLookupComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
+    this.destroyRef.onDestroy(() => {
+      if (this.autoResolveTimer != null) {
+        clearTimeout(this.autoResolveTimer);
+      }
+    });
+
     try {
       const res = await firstValueFrom(this.publicTrace.getLookupCatalog());
       this.catalog.set((res.entries ?? []) as LookupCatalogEntry[]);
@@ -344,13 +362,68 @@ export class TraceLookupComponent implements OnInit {
     this.matchedLotCodes.set([]);
     this.selectedLotCode.set('');
     this.resolveError.set(false);
+    this.maryFeedback.set('none');
+    this.queueAutoResolve();
   }
 
-  async submit(): Promise<void> {
+  onVariantChange(code: string): void {
+    this.selectedLotCode.set(code);
+    this.resolveError.set(false);
+    this.maryFeedback.set('none');
+    this.queueAutoResolve();
+  }
+
+  private queueAutoResolve(): void {
+    if (this.autoResolveTimer != null) {
+      clearTimeout(this.autoResolveTimer);
+    }
+    this.autoResolveTimer = setTimeout(() => {
+      this.autoResolveTimer = null;
+      void this.tryAutoResolve();
+    }, AUTO_RESOLVE_DEBOUNCE_MS);
+  }
+
+  private async tryAutoResolve(): Promise<void> {
+    if (this.resolving()) return;
+
+    const codes = this.matchedLotCodes();
+    const picked = this.selectedLotCode();
+    if (
+      this.selectionComplete() &&
+      codes.length > 1 &&
+      picked &&
+      codes.includes(picked)
+    ) {
+      await this.navigateToLot(picked);
+      return;
+    }
+
+    if (!this.canSubmit()) return;
+    await this.resolveAndNavigate();
+  }
+
+  private async presentFoundAndNavigate(target: string): Promise<void> {
+    this.maryFeedback.set('found');
+    await this.delay(MARY_FOUND_NAV_DELAY_MS);
+    await this.router.navigate(['/trace', target]);
+  }
+
+  private async navigateToLot(target: string): Promise<void> {
+    this.resolving.set(true);
+    this.resolveError.set(false);
+    try {
+      await this.presentFoundAndNavigate(target);
+    } finally {
+      this.resolving.set(false);
+    }
+  }
+
+  private async resolveAndNavigate(): Promise<void> {
     if (!this.selectionComplete() || this.resolving()) return;
 
     this.resolving.set(true);
     this.resolveError.set(false);
+    this.maryFeedback.set('searching');
 
     const poolNumber = this.poolNumber()!;
     const harvestMmyy = harvestMmyyFromParts(this.harvestMonth()!, this.harvestYear()!);
@@ -371,21 +444,33 @@ export class TraceLookupComponent implements OnInit {
 
       if (codes.length === 0) {
         this.resolveError.set(true);
+        this.maryFeedback.set('notFound');
         return;
       }
 
-      if (codes.length === 1) {
-        await this.router.navigate(['/trace', codes[0]]);
+      if (codes.length > 1 && !this.selectedLotCode()) {
+        this.maryFeedback.set('pickVariant');
         return;
       }
 
-      const picked = this.selectedLotCode();
-      if (picked && codes.includes(picked)) {
-        await this.router.navigate(['/trace', picked]);
+      const target =
+        codes.length === 1 ? codes[0] : this.selectedLotCode();
+      if (!target || !codes.includes(target)) {
+        this.maryFeedback.set('pickVariant');
+        return;
       }
+
+      await this.presentFoundAndNavigate(target);
+    } catch {
+      this.resolveError.set(true);
+      this.maryFeedback.set('notFound');
     } finally {
       this.resolving.set(false);
     }
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   useExample(): void {
@@ -394,9 +479,7 @@ export class TraceLookupComponent implements OnInit {
     this.harvestYear.set(2026);
     this.presentationSegment.set('PD');
     this.packagingSegment.set('IQF');
-    this.matchedLotCodes.set([]);
-    this.selectedLotCode.set('');
-    this.resolveError.set(false);
+    this.onSegmentChange();
   }
 
   private buildHarvestYearOptions(): number[] {

@@ -169,7 +169,7 @@
             }
           </ol>
         </div>
-        <form class="lookup-form" (submit)="$event.preventDefault(); submit()">
+        <form class="lookup-form" (submit)="$event.preventDefault()">
           <div class="lookup-fields">
             <mat-form-field appearance="outline">
               <mat-label>{{ 'traceLookup.poolLabel' | transloco }}</mat-label>
@@ -248,7 +248,7 @@
                 <mat-label>{{ 'traceLookup.variantLabel' | transloco }}</mat-label>
                 <mat-select
                   [ngModel]="selectedLotCode()"
-                  (ngModelChange)="selectedLotCode.set($event)"
+                  (ngModelChange)="onVariantChange($event)"
                   name="lotVariant"
                   required
                 >
@@ -271,24 +271,45 @@
             </div>
           }
 
-          @if (resolveError()) {
-            <p class="lookup-error" role="alert">{{ 'traceLookup.notFoundInline' | transloco }}</p>
+          @if (maryFeedback() !== 'none') {
+            <div
+              class="lookup-mary"
+              [class.lookup-mary--searching]="maryFeedback() === 'searching'"
+              [class.lookup-mary--found]="maryFeedback() === 'found'"
+              [class.lookup-mary--not-found]="maryFeedback() === 'notFound'"
+              [class.lookup-mary--variant]="maryFeedback() === 'pickVariant'"
+              role="status"
+              [attr.aria-live]="maryFeedback() === 'notFound' ? 'assertive' : 'polite'"
+            >
+              <div class="lookup-mary__figure" aria-hidden="true">
+                <app-marea-mary-shrimp
+                  size="lg"
+                  [decorative]="true"
+                  [animated]="maryFeedback() !== 'notFound'"
+                />
+                @if (maryFeedback() === 'searching') {
+                  <mat-spinner class="lookup-mary__spinner" diameter="28" />
+                }
+              </div>
+              <div class="lookup-mary__bubble">
+                @switch (maryFeedback()) {
+                  @case ('searching') {
+                    <p>{{ 'traceLookup.marySearching' | transloco }}</p>
+                  }
+                  @case ('found') {
+                    <p>{{ 'traceLookup.maryFound' | transloco }}</p>
+                  }
+                  @case ('notFound') {
+                    <p>{{ 'traceLookup.maryNotFound' | transloco }}</p>
+                    <p class="lookup-mary__hint">{{ 'traceLookup.maryNotFoundHint' | transloco }}</p>
+                  }
+                  @case ('pickVariant') {
+                    <p>{{ 'traceLookup.maryPickVariant' | transloco }}</p>
+                  }
+                }
+              </div>
+            </div>
           }
-
-          <button
-            mat-flat-button
-            color="primary"
-            type="submit"
-            class="lookup-submit"
-            [disabled]="!canSubmit()"
-          >
-            @if (resolving()) {
-              <mat-spinner diameter="22" />
-            } @else {
-              <mat-icon>verified</mat-icon>
-            }
-            {{ 'traceLookup.submit' | transloco }}
-          </button>
 
           <p class="lookup-example">
             {{ 'traceLookup.exampleLabel' | transloco }}

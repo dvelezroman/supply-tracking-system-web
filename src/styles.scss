@@ -229,3 +229,84 @@ app-recipe-search {
     padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+app-trace-lookup .lookup-mary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--st-border);
+  background: linear-gradient(165deg, var(--st-accent-soft-bg) 0%, var(--st-surface-elevated) 55%);
+}
+
+app-trace-lookup .lookup-mary__figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+app-trace-lookup .lookup-mary__spinner {
+  position: absolute;
+  right: calc(50% - 72px);
+  bottom: 4px;
+}
+
+app-trace-lookup .lookup-mary__bubble {
+  max-width: 340px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--st-surface-raised);
+  border: 1px solid var(--st-border);
+  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+app-trace-lookup .lookup-mary__bubble::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: var(--st-surface-raised);
+  border-left: 1px solid var(--st-border);
+  border-top: 1px solid var(--st-border);
+}
+
+app-trace-lookup .lookup-mary__bubble p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--st-text);
+}
+
+app-trace-lookup .lookup-mary__hint {
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--st-text-muted) !important;
+}
+
+app-trace-lookup .lookup-mary--not-found {
+  background: linear-gradient(165deg, rgba(198, 40, 40, 0.08) 0%, var(--st-surface-elevated) 60%);
+  border-color: rgba(198, 40, 40, 0.25);
+}
+
+app-trace-lookup .lookup-mary--not-found .lookup-mary__bubble p:first-child {
+  color: #c62828;
+}
+
+app-trace-lookup .lookup-mary--found .lookup-mary__bubble p {
+  color: var(--st-accent-mid);
+}
+
+app-trace-lookup .lookup-mary--variant .lookup-mary__bubble p {
+  color: var(--st-text-secondary);
+}

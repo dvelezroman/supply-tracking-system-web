@@ -297,15 +297,25 @@ html.theme-dark app-public-trace .error-state h2 {
   color: var(--st-text-muted);
 }
 
-html.theme-dark app-trace-lookup .lookup-submit.mat-mdc-unelevated-button:not(:disabled) {
-  --mdc-filled-button-container-color: #5c6bc0;
-  --mdc-filled-button-label-text-color: #ffffff;
-  --mat-filled-button-state-layer-color: #ffffff;
+html.theme-dark app-trace-lookup .lookup-mary__bubble {
+  background: var(--st-surface-elevated);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  &::before {
+    background: var(--st-surface-elevated);
+  }
+
+  p {
+    color: var(--st-text);
+  }
 }
 
-html.theme-dark app-trace-lookup .lookup-submit.mat-mdc-unelevated-button:disabled {
-  --mdc-filled-button-disabled-container-color: rgba(255, 255, 255, 0.12);
-  --mdc-filled-button-disabled-label-text-color: rgba(255, 255, 255, 0.45);
+html.theme-dark app-trace-lookup .lookup-mary--found .lookup-mary__bubble p {
+  color: #c5cae9;
+}
+
+html.theme-dark app-trace-lookup .lookup-mary--not-found .lookup-mary__bubble p:first-child {
+  color: #ef9a9a;
 }
 
 html.theme-dark app-trace-lookup mat-card-subtitle,
