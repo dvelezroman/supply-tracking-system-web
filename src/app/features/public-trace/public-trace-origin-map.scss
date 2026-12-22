@@ -38,9 +38,9 @@
 
     &__map {
       height: auto;
-      aspect-ratio: 16 / 10;
-      min-height: 10.75rem;
-      max-height: 13.5rem;
+      aspect-ratio: 21 / 9;
+      min-height: 7rem;
+      max-height: 8.75rem;
     }
 
     &__legend {
@@ -60,11 +60,11 @@
 
   @media (min-width: 600px) {
     &__map-wrap {
-      width: min(100%, 22rem);
+      width: min(100%, 20rem);
     }
 
     &__map {
-      height: 11rem;
+      height: 8rem;
     }
   }
 
