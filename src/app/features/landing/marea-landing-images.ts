@@ -1,5 +1,5 @@
 /**
- * Landing imagery — brand assets locally; S3 for story/trace where no local copy yet.
+ * Landing imagery — brand + bundled landing assets; S3 for trace/timeline where no local copy yet.
  */
 import { MareaBrandAssets } from './marea-brand-assets';
 
@@ -11,7 +11,7 @@ export const MareaLandingImages = {
   heroBackground: BRAND.fondos.heroCamaronRosado,
   /** Product shot — official empaque */
   heroProduct: BRAND.empaque,
-  story: 'https://marea-alta.s3.us-east-1.amazonaws.com/landing-images/Foto_pareja.png',
+  story: `${LANDING_ASSETS}/story-founders.png`,
   consumerPackageExample:
     'https://marea-alta.s3.us-east-1.amazonaws.com/landing-images/ejemplo_de_empaque.png',
   finalCtaMenu: `${LANDING_ASSETS}/final-cta-menu.png`,

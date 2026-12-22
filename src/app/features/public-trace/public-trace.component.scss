@@ -499,6 +499,36 @@
   color: var(--st-text-muted);
 }
 
+.timeline-card__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-right: 16px;
+}
+
+.timeline-card__header {
+  flex: 1 1 220px;
+  padding-bottom: 0;
+}
+
+.timeline-card__print {
+  flex-shrink: 0;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 600px) {
+  .timeline-card__intro {
+    padding-right: 0;
+  }
+
+  .timeline-card__print {
+    width: 100%;
+    margin: 0 16px 4px;
+  }
+}
+
 .timeline-mode {
   display: flex;
   gap: 8px;
@@ -838,19 +868,6 @@
 .trace-footer__social-link--tiktok {
   background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-// Print control on dark footer: Material light-theme defaults use dark ink — force white in bright app theme only
-:host-context(html:not(.theme-dark)) {
-  .trace-footer__print.mat-mdc-button {
-    color: #ffffff;
-    --mat-text-button-state-layer-color: rgba(255, 255, 255, 0.12);
-    --mdc-text-button-label-text-color: #ffffff;
-  }
-}
-
-:host-context(html:not(.theme-dark)) ::ng-deep .trace-footer__print .mat-icon {
-  color: #ffffff;
 }
 
 @media print {
