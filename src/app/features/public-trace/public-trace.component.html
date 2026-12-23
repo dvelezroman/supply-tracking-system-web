@@ -293,25 +293,18 @@
       </div>
 
       <mat-card class="timeline-card">
-        <div class="timeline-card__intro">
-          <mat-card-header class="timeline-card__header">
-            <mat-icon mat-card-avatar>route</mat-icon>
-            <mat-card-title>{{ 'publicTrace.timelineTitle' | transloco }}</mat-card-title>
-            <mat-card-subtitle>{{ 'publicTrace.timelineSubtitle' | transloco }}</mat-card-subtitle>
-          </mat-card-header>
-          <button
-            mat-flat-button
-            color="primary"
-            type="button"
-            class="timeline-card__print"
-            [disabled]="isPrintingPdf()"
-            (click)="printPage()"
-          >
-            <mat-icon>{{ isPrintingPdf() ? 'hourglass_empty' : 'picture_as_pdf' }}</mat-icon>
-            {{ 'publicTrace.print' | transloco }}
-          </button>
-        </div>
+        <mat-card-header class="timeline-card__header">
+          <mat-icon mat-card-avatar>route</mat-icon>
+          <mat-card-title>{{ 'publicTrace.timelineTitle' | transloco }}</mat-card-title>
+          <mat-card-subtitle>{{ 'publicTrace.timelineSubtitle' | transloco }}</mat-card-subtitle>
+        </mat-card-header>
         <mat-card-content>
+          <div class="timeline-card__toolbar">
+            <app-trace-report-pdf-download
+              [lotCode]="slug ? null : t.lot.lotCode"
+              [restaurantSlug]="slug ?? null"
+            />
+          </div>
           @if (t.events.length === 0) {
             <p class="timeline-empty">{{ 'traceability.timelineEmpty' | transloco }}</p>
           } @else {

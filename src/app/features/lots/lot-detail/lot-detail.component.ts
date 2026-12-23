@@ -46,6 +46,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { LotTraceTimelineComponent } from '../../traceability/lot-trace-timeline/lot-trace-timeline.component';
+import { TraceReportPdfDownloadComponent } from '../../../shared/components/trace-report-pdf-download/trace-report-pdf-download.component';
 import { TraceabilityService } from '../../traceability/services/traceability.service';
 import type { TraceabilityEvent } from '../../../core/models/traceability.model';
 
@@ -85,6 +86,7 @@ const SIZE_LABELS: Record<string, string | undefined> = {
     QrPdfDownloadComponent,
     RetailLabelPdfDownloadComponent,
     LotTraceTimelineComponent,
+    TraceReportPdfDownloadComponent,
   ],
   templateUrl: './lot-detail.component.html',
   styleUrl: './lot-detail.component.scss',

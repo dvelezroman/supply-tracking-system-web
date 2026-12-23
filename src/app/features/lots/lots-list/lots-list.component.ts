@@ -39,6 +39,7 @@ import { PageHeaderComponent } from '../../../shared/components/page-header/page
 import { QrPdfDownloadComponent } from '../../../shared/components/qr-pdf-download/qr-pdf-download.component';
 import { RetailLabelPdfDownloadComponent } from '../../../shared/components/retail-label-pdf-download/retail-label-pdf-download.component';
 import { LotTraceTimelineComponent } from '../../traceability/lot-trace-timeline/lot-trace-timeline.component';
+import { TraceReportPdfDownloadComponent } from '../../../shared/components/trace-report-pdf-download/trace-report-pdf-download.component';
 import type { TraceabilityEvent } from '../../../core/models/traceability.model';
 
 @Component({
@@ -66,6 +67,7 @@ import type { TraceabilityEvent } from '../../../core/models/traceability.model'
     QrPdfDownloadComponent,
     RetailLabelPdfDownloadComponent,
     LotTraceTimelineComponent,
+    TraceReportPdfDownloadComponent,
   ],
   templateUrl: './lots-list.component.html',
   styleUrl: './lots-list.component.scss',

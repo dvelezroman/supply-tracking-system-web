@@ -335,6 +335,9 @@
         <mat-panel-title>{{ 'lots.traceHistoryPanelTitle' | transloco }}</mat-panel-title>
         <mat-panel-description>{{ 'lots.traceHistoryPanelHint' | transloco }}</mat-panel-description>
       </mat-expansion-panel-header>
+      <div class="trace-history-panel__pdf">
+        <app-trace-report-pdf-download [lotCode]="l.lotCode" [block]="true" />
+      </div>
       <app-lot-trace-timeline
         [events]="historyEvents()"
         [isLoading]="historyLoading()"
